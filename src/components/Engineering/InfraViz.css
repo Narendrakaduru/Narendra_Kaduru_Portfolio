@@ -1,0 +1,303 @@
+/* Kubernetes, GitOps & Ansible Schematic Styles */
+
+.k8s-status-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  margin-bottom: 1.5rem;
+}
+
+.k8s-status-cell {
+  padding: 0.75rem 1rem;
+  border-right: 1px solid var(--line-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.k8s-status-cell:last-child {
+  border-right: none;
+}
+
+.k8s-topology-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.k8s-cluster-canvas {
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.k8s-layer-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0.9rem;
+}
+
+.k8s-plane-box {
+  border: 1px solid var(--line-hairline);
+  background: rgba(13, 17, 27, 0.9);
+  padding: 0.85rem 1rem;
+}
+
+.k8s-plane-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 0.55rem;
+}
+
+.k8s-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.k8s-chip {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line-hairline);
+  background: rgba(8, 11, 18, 0.9);
+  color: var(--text-muted);
+}
+
+.k8s-chip--active {
+  border-color: rgba(56, 189, 248, 0.4);
+  color: var(--accent-blue);
+}
+
+.k8s-nodes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.k8s-worker-node {
+  border: 1px solid var(--line-hairline);
+  background: rgba(13, 17, 27, 0.88);
+  padding: 0.85rem;
+}
+
+.k8s-worker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.k8s-pod-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.k8s-pod-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-void);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.k8s-pod-item--running {
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.k8s-pod-item--creating {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.k8s-pod-item--failed {
+  border-color: rgba(239, 68, 68, 0.65);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.k8s-cmd-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line-hairline);
+  background: rgba(13, 17, 27, 0.7);
+}
+
+.k8s-cmd-pill {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-void);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.k8s-cmd-pill:hover,
+.k8s-cmd-pill--active {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.k8s-terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--line-hairline);
+  background: rgba(13, 17, 27, 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.k8s-terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+/* ===================== GITOPS ===================== */
+.gitops-flow-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.gitops-node {
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  padding: 1rem 1.1rem;
+  position: relative;
+}
+
+.gitops-node--active {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.14);
+}
+
+.gitops-node--drift {
+  border-color: var(--accent-amber);
+}
+
+.gitops-node--synced {
+  border-color: var(--accent-green);
+}
+
+.gitops-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.gitops-diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.gitops-diff-col {
+  padding: 0.9rem 1rem;
+}
+
+.gitops-diff-col:first-child {
+  border-right: 1px solid var(--line-hairline);
+}
+
+/* ===================== ANSIBLE INFRA ===================== */
+.ansible-flow {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 1.5rem;
+}
+
+.ansible-targets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.ansible-host {
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  padding: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.ansible-host--running {
+  border-color: var(--accent-blue);
+}
+
+.ansible-host--ok {
+  border-color: var(--accent-green);
+}
+
+@media (max-width: 1080px) {
+  .k8s-topology-grid,
+  .gitops-split,
+  .ansible-flow {
+    grid-template-columns: 1fr;
+  }
+  .k8s-status-strip,
+  .gitops-flow-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .k8s-layer-row,
+  .k8s-nodes-grid,
+  .ansible-targets-grid,
+  .gitops-diff-grid {
+    grid-template-columns: 1fr;
+  }
+  .gitops-diff-col:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--line-hairline);
+  }
+  .k8s-status-strip,
+  .gitops-flow-bar {
+    grid-template-columns: 1fr;
+  }
+  .k8s-status-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--line-hairline);
+  }
+  .k8s-status-cell:last-child {
+    border-bottom: none;
+  }
+}
