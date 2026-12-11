@@ -1,22 +1,24 @@
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { HelmetProvider, Helmet } from "@dr.pogodin/react-helmet";
+import { Helmet } from "@dr.pogodin/react-helmet";
 import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm"; // <-- Import GFM plugin
-import blogs from "./posts.js"; // Make sure each blog has a 'slug'
+import remarkGfm from "remark-gfm";
+import { ArrowLeft, BookOpen } from "lucide-react";
+import blogs from "./posts.js";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
-import CodeBlock from "./CodeBlock"; // copyable code block component
+import CodeBlock from "./CodeBlock";
+import "./Blog.css";
 
 const BlogPost = () => {
-  const { id } = useParams(); // URL param, e.g., 'first-post'
-  const post = blogs.find((p) => p.slug === id); // match by slug
+  const { id } = useParams();
+  const post = blogs.find((p) => p.slug === id);
   const [content, setContent] = useState("");
 
   useEffect(() => {
     if (!post) return;
+    setContent("");
 
-    // Fetch markdown file from public/blogs/{slug}.md
     fetch(`/blogs/${post.slug}.md`)
       .then((res) => {
         const contentType = res.headers.get("content-type");
@@ -36,86 +38,116 @@ const BlogPost = () => {
       );
   }, [post]);
 
-  if (!post) return <h2>Post not found</h2>;
-
-  return (
-    <HelmetProvider>
+  if (!post) {
+    return (
       <>
-        <Helmet>
-          <title>{post.title} | Narendra's Blog</title>
-          <meta name="description" content={post.excerpt} />
-          <meta property="og:title" content={post.title} />
-          <meta property="og:image" content={post.image} />
-          <meta property="og:description" content={post.excerpt} />
-          <meta
-            property="og:url"
-            content={`https://narendra-kaduru-portfolio.netlify.app/blog/${post.slug}`}
-          />
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta property="og:type" content="website" />
-        </Helmet>
-
         <Navbar />
-        <div className="blog-post-container">
-          <div className="container">
-            <div className="row align-items-center">
-              <div className="container">
-                <div className="blog-post mt-7">
-                  <div className="post-container">
-                    {post.image && (
-                      <img
-                        src={post.image}
-                        alt={post.title}
-                        className="blog-feature-image"
-                      />
-                    )}
-
-                    {/* ✅ Loading skeleton before markdown renders */}
-                    {content === "" ? (
-                      <div className="animate-pulse p-4">
-                        <div className="h-6 bg-gray-300 rounded w-3/4 mb-4"></div>
-                        <div className="h-4 bg-gray-300 rounded w-full mb-2"></div>
-                        <div className="h-4 bg-gray-300 rounded w-5/6 mb-2"></div>
-                        <div className="h-4 bg-gray-300 rounded w-2/3"></div>
-                      </div>
-                    ) : (
-                      <ReactMarkdown
-                        children={content}
-                        remarkPlugins={[remarkGfm]}
-                        components={{
-                          code({ node, inline, className, children, ...props }) {
-                            const match =
-                              /language-(\w+)/.exec(className || "");
-                            if (!inline && match) {
-                              const lang = match[1];
-                              const copyLangs = ["bash", "sh", "shell", "console"];
-                              return (
-                                <CodeBlock
-                                  language={lang}
-                                  value={String(children).replace(/\n$/, "")}
-                                  showCopy={copyLangs.includes(lang)}
-                                />
-                              );
-                            }
-                            return (
-                              <code className={className} {...props}>
-                                {children}
-                              </code>
-                            );
-                          },
-                        }}
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
+        <main className="blog-post-container">
+          <div className="eng-shell">
+            <Link to="/blogs" className="blog-back-link">
+              <ArrowLeft size={14} />
+              <span>Back to Engineering Journal</span>
+            </Link>
+            <h2>Post not found</h2>
           </div>
-        </div>
+        </main>
         <Footer />
       </>
-    </HelmetProvider>
+    );
+  }
+
+  return (
+    <>
+      <Helmet>
+        <title>{post.title} | Narendra Kaduru</title>
+        <meta name="description" content={post.excerpt} />
+        <meta property="og:title" content={post.title} />
+        <meta property="og:image" content={post.image} />
+        <meta property="og:description" content={post.excerpt} />
+        <meta
+          property="og:url"
+          content={`https://narendra-kaduru-portfolio.netlify.app/blog/${post.slug}`}
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:type" content="website" />
+      </Helmet>
+
+      <Navbar />
+
+      <main className="blog-post-container">
+        <div className="eng-shell">
+          <div className="blog-post">
+            <Link to="/blogs" className="blog-back-link">
+              <ArrowLeft size={14} />
+              <span>Back to Engineering Journal</span>
+            </Link>
+
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "1rem",
+                alignItems: "center",
+                fontFamily: "var(--font-mono)",
+                fontSize: "0.75rem",
+                color: "#94A3B8",
+                marginBottom: "1.25rem",
+              }}
+            >
+              <span className="journal-tag">{post.tag}</span>
+              <span>{post.date}</span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                <BookOpen size={13} color="#38BDF8" />
+                {post.read_time} min read
+              </span>
+            </div>
+
+            <article className="post-container">
+              {post.image && (
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  className="blog-feature-image"
+                />
+              )}
+
+              {content === "" ? (
+                <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.85rem", color: "#94A3B8" }}>
+                  Loading article markdown...
+                </div>
+              ) : (
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    code({ inline, className, children, ...props }) {
+                      const match = /language-(\w+)/.exec(className || "");
+                      if (!inline && match) {
+                        return (
+                          <CodeBlock
+                            language={match[1]}
+                            value={String(children).replace(/\n$/, "")}
+                          />
+                        );
+                      }
+                      return (
+                        <code className={className} {...props}>
+                          {children}
+                        </code>
+                      );
+                    },
+                  }}
+                >
+                  {content}
+                </ReactMarkdown>
+              )}
+            </article>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </>
   );
 };
 

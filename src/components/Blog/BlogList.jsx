@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "@dr.pogodin/react-helmet";
+import { ArrowRight, BookOpen, Filter, Search, SortDesc } from "lucide-react";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
-import { HelmetProvider, Helmet } from '@dr.pogodin/react-helmet';
 import blogs from "./posts.js";
-import blog_user from "/blog_user.png";
 import "./Blog.css";
 
 const BlogList = () => {
@@ -12,71 +12,71 @@ const BlogList = () => {
   const [activeTag, setActiveTag] = useState("All");
   const [sortBy, setSortBy] = useState("date-desc");
 
-  // Dynamically extract unique tags from posts
-  const allTags = ["All", ...new Set(blogs.map(blog => blog.tag))];
+  const allTags = ["All", ...new Set(blogs.map((blog) => blog.tag))];
 
-  // Filter and sort blogs based on search, tag, and sort choices
   const filteredAndSortedBlogs = blogs
-    .filter(blog => {
-      const matchesSearch = blog.title.toLowerCase().includes(search.toLowerCase());
+    .filter((blog) => {
+      const q = search.toLowerCase();
+      const matchesSearch =
+        blog.title.toLowerCase().includes(q) ||
+        blog.excerpt.toLowerCase().includes(q) ||
+        blog.tag.toLowerCase().includes(q);
       const matchesTag = activeTag === "All" || blog.tag === activeTag;
       return matchesSearch && matchesTag;
     })
     .sort((a, b) => {
-      if (sortBy === "date-desc") {
-        return new Date(b.date) - new Date(a.date);
-      }
-      if (sortBy === "date-asc") {
-        return new Date(a.date) - new Date(b.date);
-      }
-      if (sortBy === "read-asc") {
-        return parseInt(a.read_time, 10) - parseInt(b.read_time, 10);
-      }
-      if (sortBy === "read-desc") {
-        return parseInt(b.read_time, 10) - parseInt(a.read_time, 10);
-      }
-      if (sortBy === "title-asc") {
-        return a.title.localeCompare(b.title);
-      }
-      if (sortBy === "title-desc") {
-        return b.title.localeCompare(a.title);
-      }
+      if (sortBy === "date-desc") return new Date(b.date) - new Date(a.date);
+      if (sortBy === "date-asc") return new Date(a.date) - new Date(b.date);
+      if (sortBy === "read-asc") return parseInt(a.read_time, 10) - parseInt(b.read_time, 10);
+      if (sortBy === "read-desc") return parseInt(b.read_time, 10) - parseInt(a.read_time, 10);
+      if (sortBy === "title-asc") return a.title.localeCompare(b.title);
+      if (sortBy === "title-desc") return b.title.localeCompare(a.title);
       return 0;
     });
 
   return (
     <>
-      <HelmetProvider>
-        <Helmet>
-          <title>Narendra | Blog</title>
-        </Helmet>
-      </HelmetProvider>
+      <Helmet>
+        <title>Notes From the Engineering Floor | Narendra Kaduru</title>
+      </Helmet>
       <Navbar />
 
-      <section className="blog-list">
-        <div className="container">
-          <div className="st-section-heading st-style1">
-            <h4 className="st-section-heading-title">Blogs</h4>
+      <main className="journal-page eng-grid-bg">
+        <div className="eng-shell">
+          <div className="eng-section-header">
+            <div className="eng-section-meta">
+              <span className="eng-section-index">Journal ·</span>
+              <span>{blogs.length} Articles</span>
+            </div>
+            <h1 className="eng-section-title">
+              Notes From the Engineering Floor.
+            </h1>
+            <p className="eng-section-subtitle">
+              Practical guides on Ansible automation, Vagrant infrastructure labs,
+              Linux networking, YAML, Docker workflows, and performance optimization.
+            </p>
           </div>
 
-          {/* Controls: Search & Sort */}
-          <div className="blog-search-sort-container">
-            <div className="search-bar-wrapper">
-              <i className="bi bi-search"></i>
+          {/* Search, Sort & Category Controls */}
+          <div className="journal-controls">
+            <div className="journal-input-wrap">
+              <Search size={15} className="journal-input-icon" />
               <input
                 type="text"
-                className="form-control"
-                placeholder="Search Blogs"
+                className="journal-input"
+                placeholder="Search articles, topics, or tools..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                aria-label="Search blog articles"
               />
             </div>
-            <div className="sort-dropdown-container">
-              <i className="bi bi-sort-down sort-icon"></i>
+
+            <div className="journal-input-wrap">
+              <SortDesc size={15} className="journal-input-icon" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="sort-select"
+                className="journal-select"
                 aria-label="Sort blogs"
               >
                 <option value="date-desc">Newest First</option>
@@ -87,60 +87,61 @@ const BlogList = () => {
                 <option value="title-desc">Title (Z-A)</option>
               </select>
             </div>
-            <div className="sort-dropdown-container">
-              <i className="bi bi-funnel filter-icon"></i>
+
+            <div className="journal-input-wrap">
+              <Filter size={15} className="journal-input-icon" />
               <select
                 value={activeTag}
                 onChange={(e) => setActiveTag(e.target.value)}
-                className="sort-select"
-                aria-label="Filter by tag"
+                className="journal-select"
+                aria-label="Filter by category"
               >
                 {allTags.map((tag) => (
-                  <option key={tag} value={tag}>{tag}</option>
+                  <option key={tag} value={tag}>
+                    Category: {tag}
+                  </option>
                 ))}
               </select>
             </div>
           </div>
 
-
-
-          <div className="row align-items-center mt-4 mb-5">
-            <div className="blog-grid">
-              {filteredAndSortedBlogs.length > 0 ? (
-                filteredAndSortedBlogs.map((blog) => (
-                  <div className="blog-card" key={blog.id}>
-                    <div className="blog-image-wrapper">
-                      <img src={blog.image} alt={blog.slug} className="blog-image" />
-                      <span className="blog-tag">{blog.tag}</span>
-                    </div>
-                    <div className="blog-body">
-                      <h3 className="blog-title">{blog.title}</h3>
-                      <p className="blog-date">{blog.date}</p>
-                      <div className="d-flex justify-content-between mb-3">
-                        <span>
-                          <img src={blog_user} alt="Blog User" className="blog-user" />
-                          &nbsp; Narendra
-                        </span>
-                        <span>
-                          <i className="bi bi-book"></i> {blog.read_time} min read
-                        </span>
-                      </div>
-                      <p className="blog-excerpt">{blog.excerpt}</p>
-                      <Link to={`/blog/${blog.slug}`} className="read-more">
-                        Read More &nbsp;<i className="bi bi-arrow-right-short"></i>
-                      </Link>
-                    </div>
+          <div className="journal-list">
+            {filteredAndSortedBlogs.length > 0 ? (
+              filteredAndSortedBlogs.map((blog) => (
+                <Link
+                  to={`/blog/${blog.slug}`}
+                  className="journal-row"
+                  key={blog.id}
+                >
+                  <div className="journal-meta-col">
+                    <span className="journal-tag">{blog.tag}</span>
+                    <span>{blog.date}</span>
                   </div>
-                ))
-              ) : (
-                <div className="text-center w-100 mt-5">
-                  <p className="fs-5 text-muted">No blogs found.</p>
-                </div>
-              )}
-            </div>
+
+                  <div>
+                    <h2 className="journal-row-title">{blog.title}</h2>
+                    <p className="journal-row-excerpt">{blog.excerpt}</p>
+                  </div>
+
+                  <div className="journal-read-time">
+                    <BookOpen size={14} color="#38BDF8" />
+                    <span>{blog.read_time} min read</span>
+                  </div>
+
+                  <span className="journal-arrow">
+                    <span>Read Article</span>
+                    <ArrowRight size={14} />
+                  </span>
+                </Link>
+              ))
+            ) : (
+              <div style={{ padding: "3rem 0", fontFamily: "var(--font-mono)", color: "#94A3B8" }}>
+                No articles matched your query.
+              </div>
+            )}
           </div>
         </div>
-      </section>
+      </main>
 
       <Footer />
     </>

@@ -1,0 +1,377 @@
+.philosophy-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 45% at 85% 25%, rgba(56, 189, 248, 0.06), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 10% 80%, rgba(139, 92, 246, 0.05), transparent 70%),
+    var(--bg-surface);
+  border-top: 1px solid var(--line-hairline);
+  padding: 6.5rem 0 5.5rem;
+}
+
+.philosophy-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto;
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+
+.philosophy-lead {
+  max-width: 860px;
+  font-size: clamp(1.6rem, 3.1vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.philosophy-lead-em {
+  background: linear-gradient(95deg, var(--accent-blue) 0%, #7dd3fc 50%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.philosophy-counter-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+}
+
+.philosophy-counter {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.philosophy-counter span {
+  color: var(--text-dim);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.philosophy-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 1px solid var(--line-hairline);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.philosophy-cycle-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* ===================== HORIZONTAL SIGNAL RAIL ===================== */
+.philosophy-rail {
+  position: relative;
+  margin-bottom: 2.75rem;
+}
+
+.philosophy-rail-svg {
+  width: 100%;
+  height: 28px;
+  display: block;
+}
+
+.philosophy-rail-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--line-hairline);
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.philosophy-rail-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--line-hairline);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+
+.philosophy-rail-tab:last-child {
+  border-right: none;
+}
+
+.philosophy-rail-tab:hover {
+  color: var(--text-primary);
+  background: rgba(56, 189, 248, 0.03);
+}
+
+.philosophy-rail-tab--active {
+  color: var(--accent-blue);
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.philosophy-rail-tab--active::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+}
+
+/* ===================== EDITORIAL SPLIT STAGE ===================== */
+.philosophy-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.philosophy-track {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.philosophy-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.5rem 0.5rem;
+  border-bottom: 1px solid var(--line-hairline);
+  background: transparent;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s ease, padding-left 0.25s ease;
+}
+
+.philosophy-row:hover,
+.philosophy-row--active {
+  background: rgba(56, 189, 248, 0.03);
+  padding-left: 1rem;
+}
+
+.philosophy-row-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.philosophy-row--active .philosophy-row-bar {
+  transform: scaleY(1);
+}
+
+.philosophy-index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  transition: color 0.2s ease;
+}
+
+.philosophy-row--active .philosophy-index {
+  color: var(--accent-blue);
+}
+
+.philosophy-phrase-mask {
+  overflow: hidden;
+}
+
+.philosophy-phrase {
+  font-size: clamp(1.75rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: #64748b;
+  margin: 0;
+  transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.philosophy-row:hover .philosophy-phrase {
+  color: #cbd5e1;
+}
+
+.philosophy-row--active .philosophy-phrase {
+  color: var(--text-primary);
+  transform: translateX(4px);
+}
+
+.philosophy-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.philosophy-row--active .philosophy-tag {
+  color: var(--accent-green);
+}
+
+/* ===================== RIGHT EDITORIAL INSPECTOR ===================== */
+.philosophy-spotlight {
+  position: sticky;
+  top: 5.5rem;
+  border-left: 1px solid var(--line-hairline);
+  padding-left: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.philosophy-spotlight-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-blue);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.philosophy-diagram-box {
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  padding: 1rem;
+}
+
+.philosophy-diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.philosophy-detail-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 0.6rem;
+}
+
+.philosophy-detail-copy {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 1.25rem;
+}
+
+.philosophy-practice-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.philosophy-practice-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-muted);
+}
+
+.philosophy-practice-item span:first-child {
+  color: var(--text-dim);
+}
+
+.philosophy-practice-item span:last-child {
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* ===================== MARQUEE STRIP ===================== */
+.philosophy-marquee-strip {
+  margin-top: 3.5rem;
+  overflow: hidden;
+  border-top: 1px dashed var(--line-hairline);
+  border-bottom: 1px dashed var(--line-hairline);
+  padding: 0.9rem 0;
+}
+
+.philosophy-marquee-inner {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .philosophy-stage {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+  .philosophy-spotlight {
+    position: static;
+    border-left: none;
+    border-top: 1px solid var(--line-hairline);
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .philosophy-section {
+    padding: 4.5rem 0;
+  }
+  .philosophy-top-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .philosophy-counter-wrap {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .philosophy-rail-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .philosophy-rail-tab {
+    border-bottom: 1px solid var(--line-hairline);
+  }
+  .philosophy-row {
+    grid-template-columns: 38px 1fr;
+    gap: 0.5rem 0.75rem;
+    padding: 1.15rem 0.25rem;
+  }
+  .philosophy-tag {
+    grid-column: 2;
+  }
+}

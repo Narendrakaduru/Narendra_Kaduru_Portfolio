@@ -1,0 +1,116 @@
+.obs-pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  margin-bottom: 1.5rem;
+}
+
+.obs-source-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.obs-wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-hairline);
+  border-left: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+}
+
+.obs-metric-cell {
+  padding: 1.15rem;
+  border-right: 1px solid var(--line-hairline);
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.obs-metric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 0.65rem;
+}
+
+.obs-metric-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.obs-spark-svg {
+  width: 100%;
+  height: 74px;
+  display: block;
+  background: linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 100% 24px;
+}
+
+.obs-metric-foot {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-dim);
+  margin-top: 0.5rem;
+}
+
+.obs-lower-strip {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.obs-status-panel {
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  padding: 1.1rem;
+}
+
+.obs-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.obs-kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.obs-kv-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+@media (max-width: 1120px) {
+  .obs-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .obs-lower-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .obs-wall {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="nkMarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <polygon
+    points="7,2 29,2 34,7 34,29 29,34 7,34 2,29 2,7"
+    fill="#0D111B"
+    stroke="url(#nkMarkGrad)"
+    stroke-width="1.8"
+  />
+  <path
+    d="M10 25V11L17.5 23.5V11"
+    fill="none"
+    stroke="#F1F5F9"
+    stroke-width="2.4"
+    stroke-linecap="square"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M21 11V25M27 11L21.5 18L27.5 25"
+    fill="none"
+    stroke="#38BDF8"
+    stroke-width="2.4"
+    stroke-linecap="square"
+    stroke-linejoin="round"
+  />
+  <circle cx="28" cy="9" r="2.2" fill="#22C55E" />
+</svg>

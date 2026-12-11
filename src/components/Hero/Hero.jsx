@@ -1,106 +1,417 @@
-import React, { useEffect, useRef } from "react";
-import photo from '../../assets/Narendra_Portfolio_3.png';
-import "bootstrap/dist/css/bootstrap.min.css";
+import { useEffect, useMemo, useState } from "react";
+import { HashLink } from "react-router-hash-link";
+import { motion as Motion } from "motion/react";
+import { ArrowRight, Download, Pause, Play, RotateCcw, Terminal } from "lucide-react";
+import portraitPhoto from "../../assets/Narendra_Portfolio_3.png";
 import "./Hero.css";
 
+const PIPELINE_NODES = [
+  { id: "developer", label: "Developer", sub: "git commit", x: 85, y: 78, row: 0 },
+  { id: "github", label: "GitHub", sub: "push main", x: 245, y: 78, row: 0 },
+  { id: "jenkins", label: "Jenkins", sub: "build #418", x: 405, y: 78, row: 0 },
+  { id: "build", label: "Build", sub: "test 142/142", x: 565, y: 78, row: 0 },
+  { id: "sonarqube", label: "SonarQube", sub: "gate: pass", x: 565, y: 218, row: 1 },
+  { id: "security", label: "Security Scan", sub: "0 critical", x: 405, y: 218, row: 1 },
+  { id: "docker", label: "Docker", sub: "img v2.4.1", x: 245, y: 218, row: 1 },
+  { id: "helm", label: "Helm", sub: "chart rev14", x: 85, y: 218, row: 1 },
+  { id: "argocd", label: "Argo CD", sub: "gitops sync", x: 85, y: 358, row: 2 },
+  { id: "kubernetes", label: "Kubernetes", sub: "pods 3/3", x: 315, y: 358, row: 2 },
+  { id: "production", label: "Production", sub: "200 OK live", x: 555, y: 358, row: 2 },
+];
+
+const STAGE_LOGS = [
+  "Developer commits feat/zero-downtime-rollout (8f4a21c)",
+  "GitHub webhook triggers Jenkins pipeline on branch main",
+  "Jenkins agent provisioned — running Maven build & tests",
+  "Build progress 100% — 142 unit tests passed, 0 failed",
+  "SonarQube Quality Gate evaluated: coverage 88.4% (Passed)",
+  "Fortify SAST & Black Duck SCA completed — 0 critical issues",
+  "Docker image built & pushed: registry/app:v2.4.1",
+  "Helm chart packaged & upgraded to release rev-14",
+  "Argo CD detected manifest diff and synced cluster state",
+  "Kubernetes rolling update healthy — 3/3 pods running",
+  "Production endpoint serving live traffic smoothly",
+];
+
+const TRACE_PATH =
+  "M 85 78 L 565 78 L 565 218 L 85 218 L 85 358 L 555 358";
+
+const NODE_DISTANCES = [0, 160, 320, 480, 620, 780, 940, 1100, 1240, 1470, 1710];
+const TOTAL_TRACE = 1710;
+
 const Hero = () => {
-  const typingRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [buildPct, setBuildPct] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    const texts = [
-      "DevOps Engineer",
-      "Cloud Engineer",
-      "SRE Engineer",
-      "DevSecOps Engineer",
-      "Freelancer"
-    ];
-    const typingSpeed = 120;       
-    const deletingSpeed = 80; 
-    const pauseAfterTyping = 1500;
-    const pauseAfterDeleting = 500;
+    if (isPaused) return undefined;
 
-    let textIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let timeoutId;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function type() {
-      const el = typingRef.current;
-      if (!el) return;
-
-      const currentText = texts[textIndex];
-
-      if (!isDeleting) {
-        // Typing
-        el.textContent = currentText.slice(0, charIndex + 1);
-        charIndex++;
-        if (charIndex === currentText.length) {
-          isDeleting = true;
-          timeoutId = setTimeout(type, pauseAfterTyping);
-          return;
-        }
-        timeoutId = setTimeout(type, typingSpeed);
-      } else {
-        // Deleting
-        el.textContent = currentText.slice(0, charIndex - 1);
-        charIndex--;
-        if (charIndex === 0) {
-          isDeleting = false;
-          textIndex = (textIndex + 1) % texts.length;
-          timeoutId = setTimeout(type, pauseAfterDeleting);
-          return;
-        }
-        timeoutId = setTimeout(type, deletingSpeed);
-      }
+    if (prefersReduced) {
+      setActiveIndex(10);
+      setBuildPct(100);
+      return undefined;
     }
 
-    type();
-    return () => clearTimeout(timeoutId);
-  }, []);
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % PIPELINE_NODES.length);
+    }, 1500);
+
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  useEffect(() => {
+    if (activeIndex < 2) {
+      setBuildPct(0);
+    } else if (activeIndex === 2) {
+      setBuildPct(42);
+      const timer = setTimeout(() => setBuildPct(78), 650);
+      return () => clearTimeout(timer);
+    } else {
+      setBuildPct(100);
+    }
+    return undefined;
+  }, [activeIndex]);
+
+  const activeNode = PIPELINE_NODES[activeIndex];
+  const progressRatio = NODE_DISTANCES[activeIndex] / TOTAL_TRACE;
+  const podCount = activeIndex >= 9 ? 3 : activeIndex === 8 ? 2 : 0;
+
+  const packetPos = useMemo(() => {
+    return { x: activeNode.x, y: activeNode.y };
+  }, [activeNode]);
+
+  const handleRestart = () => {
+    setActiveIndex(0);
+    setBuildPct(0);
+    setIsPaused(false);
+  };
 
   return (
-    <section className="hero-section d-flex align-items-center" id="home">
-      <div className="container">
-        <div className="row align-items-center mx-5">
-          {/* Left Content */}
-          <div className="col-lg-6 col-md-12 hero-text px-5">
-            <h3 className="mb-2">Hello, I’m</h3>
-            <h1 className="mb-3">
-              Narendra <br /> Kaduru
+    <section className="hero-command eng-grid-bg" id="home">
+      <div className="eng-shell">
+        <div className="hero-grid">
+          {/* Left Side: Portrait + Identity + Headline */}
+          <Motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="hero-profile-lockup">
+              <div className="hero-portrait-frame">
+                <img
+                  src={portraitPhoto}
+                  alt="Narendra Kaduru"
+                  className="hero-portrait-img"
+                />
+              </div>
+
+              <div className="hero-identity">
+                <div className="hero-eyebrow">
+                  <span className="hero-eyebrow-dot" aria-hidden="true" />
+                  <span>DevOps &amp; Cloud Engineer</span>
+                </div>
+                <p className="hero-name">Narendra Kaduru</p>
+                <p className="hero-role">
+                  Senior Software Engineer | DevOps | Cloud | DevSecOps
+                </p>
+              </div>
+            </div>
+
+            <h1 className="hero-headline">
+              I Engineer the Journey{" "}
+              <span className="hero-headline-accent">From Code to Production.</span>
             </h1>
-            <h2 className="mb-4">
-              <span id="typing" ref={typingRef}></span>
-            </h2>
-            <div className="hero-buttons">
-              <a href="#contact" className="btn-hero">
-                Hire Me
-              </a>
+
+            <p className="hero-description">
+              Building reliable delivery pipelines, automating infrastructure,
+              integrating security into CI/CD, and orchestrating scalable
+              cloud-native deployments.
+            </p>
+
+            <div className="hero-actions">
+              <HashLink smooth to="/#engineering" className="eng-btn eng-btn--primary">
+                <span>Explore My Engineering Work</span>
+                <ArrowRight size={15} />
+              </HashLink>
+
+              <HashLink smooth to="/#contact" className="eng-btn">
+                <span>Let&apos;s Connect</span>
+              </HashLink>
+
               <a
                 href="/resume/Narendra_Kaduru_DevOps_Resume_2026.docx"
-                className="btn-hero btn-hero-outline"
+                className="hero-resume-link"
                 download
                 onClick={() => {
                   if (window.gtag) {
                     window.gtag("event", "download_resume", {
                       event_category: "engagement",
-                      event_label: "Narendra Kaduru Resume 2025",
+                      event_label: "Narendra Kaduru Resume 2026",
                     });
                   }
                 }}
               >
-                <i className="bi bi-arrow-bar-down"></i>&nbsp; Resume
+                <Download size={13} />
+                <span>Resume (.docx)</span>
               </a>
             </div>
-          </div>
 
-          {/* Right Image */}
-          <div className="col-lg-6 col-md-12 text-center hero-image">
-            <img
-              src={photo}
-              alt="Hero"
-              className="img-fluid rounded"
-            />
-          </div>
+            <div className="hero-telemetry-strip">
+              <div>
+                <span className="hero-telemetry-label">Delivery</span>
+                <span className="hero-telemetry-value">Jenkins · GitHub Actions · Argo CD</span>
+              </div>
+              <div>
+                <span className="hero-telemetry-label">Security</span>
+                <span className="hero-telemetry-value">SonarQube · Fortify · Black Duck</span>
+              </div>
+              <div>
+                <span className="hero-telemetry-label">Infrastructure</span>
+                <span className="hero-telemetry-value">Kubernetes · Helm · Ansible</span>
+              </div>
+            </div>
+          </Motion.div>
+
+          {/* Right Side: Custom Animated SVG Delivery Pipeline */}
+          <Motion.div
+            className="hero-schematic"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            aria-label="Animated DevOps delivery pipeline from Developer to Production"
+          >
+            <div className="hero-schematic-header">
+              <div className="hero-schematic-title">
+                <Terminal size={13} color="#38BDF8" />
+                <span>Release Pipeline</span>
+                <span className="eng-sim-badge">Interactive Demo</span>
+              </div>
+              <div className="hero-schematic-controls">
+                <button
+                  type="button"
+                  className="hero-mini-btn"
+                  onClick={() => setIsPaused((p) => !p)}
+                  aria-label={isPaused ? "Resume pipeline animation" : "Pause pipeline animation"}
+                >
+                  {isPaused ? <Play size={11} /> : <Pause size={11} />}
+                  <span>{isPaused ? "Resume" : "Pause"}</span>
+                </button>
+                <button
+                  type="button"
+                  className="hero-mini-btn"
+                  onClick={handleRestart}
+                  aria-label="Restart pipeline animation"
+                >
+                  <RotateCcw size={11} />
+                </button>
+              </div>
+            </div>
+
+            <div className="hero-svg-wrap">
+              <svg
+                viewBox="0 0 650 440"
+                className="hero-svg"
+                role="img"
+                aria-label="Interactive CI/CD pipeline trace"
+              >
+                <defs>
+                  <linearGradient id="heroTraceActive" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#38BDF8" />
+                    <stop offset="55%" stopColor="#8B5CF6" />
+                    <stop offset="100%" stopColor="#22C55E" />
+                  </linearGradient>
+                  <filter id="heroGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <text x="20" y="24" fill="#64748B" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+                  01–04 · Source &amp; Build
+                </text>
+                <text x="20" y="164" fill="#64748B" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+                  05–08 · Quality, Security &amp; Packaging
+                </text>
+                <text x="20" y="304" fill="#64748B" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+                  09–11 · GitOps &amp; Production
+                </text>
+
+                <path
+                  d={TRACE_PATH}
+                  fill="none"
+                  stroke="rgba(148, 163, 184, 0.18)"
+                  strokeWidth="2"
+                  strokeDasharray="4 4"
+                />
+
+                <path
+                  d={TRACE_PATH}
+                  fill="none"
+                  stroke="url(#heroTraceActive)"
+                  strokeWidth="2.5"
+                  strokeDasharray={TOTAL_TRACE}
+                  strokeDashoffset={TOTAL_TRACE * (1 - progressRatio)}
+                  style={{ transition: "stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1)" }}
+                />
+
+                <g
+                  transform={`translate(${packetPos.x}, ${packetPos.y})`}
+                  style={{ transition: "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)" }}
+                >
+                  <circle r="11" fill="rgba(56, 189, 248, 0.14)" />
+                  <circle r="4.5" fill="#38BDF8" filter="url(#heroGlow)" />
+                </g>
+
+                {PIPELINE_NODES.map((node, idx) => {
+                  const isDone = idx < activeIndex || (idx === 10 && activeIndex === 10);
+                  const isCurrent = idx === activeIndex;
+                  const strokeColor = isDone
+                    ? "#22C55E"
+                    : isCurrent
+                    ? "#38BDF8"
+                    : "rgba(148, 163, 184, 0.25)";
+                  const fillColor = isCurrent
+                    ? "#111A2E"
+                    : isDone
+                    ? "#0A1718"
+                    : "#0A0E18";
+
+                  return (
+                    <g
+                      key={node.id}
+                      transform={`translate(${node.x}, ${node.y})`}
+                      onClick={() => {
+                        setActiveIndex(idx);
+                        setIsPaused(true);
+                      }}
+                      style={{ cursor: "pointer" }}
+                    >
+                      {isCurrent && (
+                        <rect
+                          x="-58"
+                          y="-29"
+                          width="116"
+                          height="58"
+                          rx="4"
+                          fill="none"
+                          stroke="#38BDF8"
+                          strokeWidth="1"
+                          opacity="0.45"
+                        />
+                      )}
+
+                      <rect
+                        x="-54"
+                        y="-25"
+                        width="108"
+                        height="50"
+                        rx="3"
+                        fill={fillColor}
+                        stroke={strokeColor}
+                        strokeWidth={isCurrent ? "1.6" : "1.1"}
+                      />
+
+                      <circle
+                        cx="-41"
+                        cy="-12"
+                        r="3"
+                        fill={isDone ? "#22C55E" : isCurrent ? "#38BDF8" : "#475569"}
+                      />
+
+                      <text
+                        x="44"
+                        y="-10"
+                        textAnchor="end"
+                        fill="#64748B"
+                        fontSize="8.5"
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </text>
+
+                      <text
+                        x="-42"
+                        y="5"
+                        fill="#F1F5F9"
+                        fontSize="11"
+                        fontWeight="600"
+                        fontFamily="Inter, sans-serif"
+                      >
+                        {node.label}
+                      </text>
+
+                      <text
+                        x="-42"
+                        y="18"
+                        fill={isDone ? "#22C55E" : isCurrent ? "#38BDF8" : "#94A3B8"}
+                        fontSize="8.5"
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        {node.id === "build" && isCurrent
+                          ? `build ${buildPct}%`
+                          : node.id === "kubernetes"
+                          ? `pods ${podCount}/3`
+                          : node.sub}
+                      </text>
+
+                      {node.id === "kubernetes" && (
+                        <g transform="translate(22, 14)">
+                          {[0, 1, 2].map((p) => (
+                            <rect
+                              key={p}
+                              x={p * 8}
+                              y="-5"
+                              width="5"
+                              height="5"
+                              rx="1"
+                              fill={p < podCount ? "#22C55E" : "#334155"}
+                            />
+                          ))}
+                        </g>
+                      )}
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+
+            <div className="hero-schematic-footer">
+              <div className="hero-stage-readout">
+                <div className="hero-stage-readout-top">
+                  <span>{String(activeIndex + 1).padStart(2, "0")}/11</span>
+                  <span>{activeNode.label}</span>
+                  <span style={{ color: activeIndex === 10 ? "#22C55E" : "#38BDF8" }}>
+                    {activeIndex === 10 ? "Live" : "Running"}
+                  </span>
+                </div>
+                <span className="hero-stage-readout-sub">
+                  {STAGE_LOGS[activeIndex]}
+                </span>
+              </div>
+
+              <div className="hero-progress-meta">
+                <div className="hero-progress-row">
+                  <span>Build Progress</span>
+                  <span>{buildPct}%</span>
+                </div>
+                <div className="hero-progress-track">
+                  <div
+                    className="hero-progress-fill"
+                    style={{ width: `${Math.round(((activeIndex + 1) / PIPELINE_NODES.length) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </Motion.div>
         </div>
       </div>
     </section>
