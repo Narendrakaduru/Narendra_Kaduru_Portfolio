@@ -218,12 +218,12 @@ const K8sThreeTopology = ({ nodes }) => {
     observer.observe(container);
 
     let rafId = null;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const animate = () => {
       if (isVisible) {
         syncPods();
-        const t = clock.getElapsedTime();
+        const t = (performance.now() - startTime) / 1000;
 
         if (!reduced && !orbit.drag) {
           orbit.targetYaw += 0.0018;

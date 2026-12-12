@@ -146,11 +146,11 @@ const HeroThreeCanvas = ({ activeStage = 0 }) => {
     observer.observe(container);
 
     let rafId = null;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const renderFrame = () => {
       if (isVisible) {
-        const t = clock.getElapsedTime();
+        const t = (performance.now() - startTime) / 1000;
 
         // Smooth camera parallax
         const targetCamX = pointer.x * 0.9;
