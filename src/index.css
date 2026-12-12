@@ -315,3 +315,82 @@ body {
     margin-bottom: 2.25rem;
   }
 }
+
+/* ===================== GENJUTSU / DESIGN-DNA OPTICAL LAYER ===================== */
+.optical-cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.065) 0%,
+    rgba(139, 92, 246, 0.03) 38%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(-999px, -999px, 0);
+  will-change: transform;
+}
+
+.genjutsu-frame {
+  position: relative;
+  border: 1px solid var(--line-hairline);
+  background: linear-gradient(180deg, rgba(13, 17, 27, 0.9) 0%, rgba(6, 9, 16, 0.96) 100%);
+}
+
+.genjutsu-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(56, 189, 248, 0.08) 0%,
+    transparent 35%,
+    transparent 65%,
+    rgba(139, 92, 246, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+.webgl-stage-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-terminal);
+  border: 1px solid var(--line-hairline);
+}
+
+.webgl-hud-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 55%, rgba(6, 9, 16, 0.65) 100%);
+}
+
+.webgl-badge-bar {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .optical-cursor-aura {
+    display: none;
+  }
+}
+

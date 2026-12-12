@@ -16,6 +16,15 @@
     radial-gradient(ellipse 55% 45% at 75% 35%, rgba(56, 189, 248, 0.08), transparent 70%),
     radial-gradient(ellipse 40% 40% at 20% 75%, rgba(139, 92, 246, 0.06), transparent 70%);
   pointer-events: none;
+  z-index: 0;
+}
+
+.hero-three-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.78;
 }
 
 .hero-grid {

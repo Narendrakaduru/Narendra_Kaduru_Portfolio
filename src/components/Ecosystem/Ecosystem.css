@@ -87,6 +87,32 @@
   border-bottom: none;
 }
 
+.eco-3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.eco-3d-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--text-primary);
+  background: rgba(8, 11, 18, 0.78);
+  padding: 0.14rem 0.42rem;
+  border: 1px solid var(--line-hairline);
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.eco-3d-tag--active {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
 @media (max-width: 1040px) {
   .eco-layout {
     grid-template-columns: 1fr;

@@ -1,8 +1,14 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "../Navbar/Navbar";
 import Hero from "../Hero/Hero";
 import Philosophy from "../Philosophy/Philosophy";
 import Footer from "../Footer/Footer";
+import { OpticalCursorField } from "../Motion/OpticalPrimitives";
+import { prefersReducedMotion } from "../../design/designDNA";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CicdSimulator = lazy(() => import("../Engineering/CicdSimulator"));
 const DevSecOpsGate = lazy(() => import("../Engineering/DevSecOpsGate"));
@@ -36,13 +42,40 @@ function SectionPlaceholder() {
 }
 
 function Home() {
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+
+    const ctx = gsap.context(() => {
+      const headers = gsap.utils.toArray(".eng-section-header");
+      headers.forEach((header) => {
+        gsap.from(header, {
+          y: 22,
+          opacity: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: header,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <>
+      <OpticalCursorField />
       <a href="#main-content" className="sr-only-focusable">
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" ref={mainRef} style={{ position: "relative", zIndex: 1 }}>
         <Hero />
         <Philosophy />
         <Suspense fallback={<SectionPlaceholder />}>

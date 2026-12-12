@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { RefreshCw, Server, Terminal, Zap } from "lucide-react";
 import "./InfraViz.css";
+
+const K8sThreeTopology = lazy(() => import("./K8sThreeTopology"));
 
 const INITIAL_NODES = [
   {
@@ -349,49 +351,8 @@ const KubernetesCluster = () => {
         </div>
 
         <div className="k8s-topology-grid">
-          {/* Cluster Schematic */}
+          {/* Left: Worker Nodes Grid + Control Plane Schematic */}
           <div className="k8s-cluster-canvas">
-            <div className="k8s-layer-row">
-              <div className="k8s-plane-box">
-                <div className="k8s-plane-title">
-                  <span>Control Plane</span>
-                  <span style={{ color: "#22C55E" }}>v1.31 READY</span>
-                </div>
-                <div className="k8s-chips">
-                  <span className="k8s-chip k8s-chip--active">kube-apiserver</span>
-                  <span className="k8s-chip">etcd</span>
-                  <span className="k8s-chip">kube-scheduler</span>
-                  <span className="k8s-chip">controller-manager</span>
-                </div>
-              </div>
-
-              <div className="k8s-plane-box">
-                <div className="k8s-plane-title">
-                  <span>Networking &amp; Config</span>
-                  <span style={{ color: "#38BDF8" }}>HELM REV 14</span>
-                </div>
-                <div className="k8s-chips">
-                  <span className="k8s-chip k8s-chip--active">Ingress: app.prod</span>
-                  <span className="k8s-chip k8s-chip--active">Svc: ClusterIP</span>
-                  <span className="k8s-chip">ConfigMap</span>
-                  <span className="k8s-chip">Secret</span>
-                  <span className="k8s-chip">PVC / PV</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Animated Ingress Traffic SVG Bridge */}
-            <svg viewBox="0 0 600 34" style={{ width: "100%", height: "28px" }} aria-hidden="true">
-              <line x1="300" y1="0" x2="300" y2="14" stroke="#38BDF8" strokeWidth="1.5" />
-              <line x1="95" y1="14" x2="505" y2="14" stroke="rgba(56,189,248,0.45)" strokeWidth="1.2" />
-              <line x1="95" y1="14" x2="95" y2="34" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
-              <line x1="300" y1="14" x2="300" y2="34" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
-              <line x1="505" y1="14" x2="505" y2="34" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
-              <circle cx="95" cy="14" r="2.5" fill="#38BDF8" />
-              <circle cx="300" cy="14" r="2.5" fill="#38BDF8" />
-              <circle cx="505" cy="14" r="2.5" fill="#38BDF8" />
-            </svg>
-
             {/* 3 Worker Nodes */}
             <div className="k8s-nodes-grid">
               {nodes.map((node) => (
@@ -430,13 +391,15 @@ const KubernetesCluster = () => {
 
                       return (
                         <div className={`k8s-pod-item k8s-pod-item--${podMod}`} key={pod.id}>
-                          <div>
-                            <div style={{ color: "#F1F5F9" }}>{pod.id}</div>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ color: "#F1F5F9", overflow: "hidden", textOverflow: "ellipsis" }}>
+                              {pod.id}
+                            </div>
                             <div style={{ color: "#64748B", fontSize: "0.62rem" }}>
                               {pod.version}
                             </div>
                           </div>
-                          <span style={{ color: statusColor }}>{pod.status}</span>
+                          <span style={{ color: statusColor, flexShrink: 0 }}>{pod.status}</span>
                         </div>
                       );
                     })}
@@ -444,49 +407,96 @@ const KubernetesCluster = () => {
                 </div>
               ))}
             </div>
+
+            {/* Animated Ingress Traffic SVG Bridge */}
+            <svg viewBox="0 0 600 34" style={{ width: "100%", height: "28px" }} aria-hidden="true">
+              <line x1="300" y1="0" x2="300" y2="14" stroke="#38BDF8" strokeWidth="1.5" />
+              <line x1="95" y1="14" x2="505" y2="14" stroke="rgba(56,189,248,0.45)" strokeWidth="1.2" />
+              <line x1="95" y1="14" x2="95" y2="34" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
+              <line x1="300" y1="14" x2="300" y2="34" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
+              <line x1="505" y1="14" x2="505" y2="34" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
+              <circle cx="95" cy="14" r="2.5" fill="#38BDF8" />
+              <circle cx="300" cy="14" r="2.5" fill="#38BDF8" />
+              <circle cx="505" cy="14" r="2.5" fill="#38BDF8" />
+            </svg>
+
+            <div className="k8s-layer-row">
+              <div className="k8s-plane-box">
+                <div className="k8s-plane-title">
+                  <span>Control Plane</span>
+                  <span style={{ color: "#22C55E" }}>v1.31 READY</span>
+                </div>
+                <div className="k8s-chips">
+                  <span className="k8s-chip k8s-chip--active">kube-apiserver</span>
+                  <span className="k8s-chip">etcd</span>
+                  <span className="k8s-chip">kube-scheduler</span>
+                  <span className="k8s-chip">controller-manager</span>
+                </div>
+              </div>
+
+              <div className="k8s-plane-box">
+                <div className="k8s-plane-title">
+                  <span>Networking &amp; Config</span>
+                  <span style={{ color: "#38BDF8" }}>HELM REV 14</span>
+                </div>
+                <div className="k8s-chips">
+                  <span className="k8s-chip k8s-chip--active">Ingress: app.prod</span>
+                  <span className="k8s-chip k8s-chip--active">Svc: ClusterIP</span>
+                  <span className="k8s-chip">ConfigMap</span>
+                  <span className="k8s-chip">Secret</span>
+                  <span className="k8s-chip">PVC / PV</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Interactive Simulated kubectl/helm Terminal */}
-          <div className="eng-terminal" style={{ display: "flex", flexDirection: "column" }}>
-            <div className="eng-terminal-bar">
-              <span>kubectl — Simulated Cluster</span>
-              <Terminal size={13} />
-            </div>
+          {/* Right: 3D WebGL Cluster Mesh + Interactive kubectl/helm Terminal */}
+          <div className="k8s-right-stack">
+            <Suspense fallback={<div className="webgl-stage-wrap" style={{ height: "240px" }} />}>
+              <K8sThreeTopology nodes={nodes} />
+            </Suspense>
 
-            <div className="k8s-cmd-pills">
-              {Object.keys(COMMAND_OUTPUTS).map((cmd) => (
-                <button
-                  type="button"
-                  key={cmd}
-                  onClick={() => runCommand(cmd)}
-                  className={`k8s-cmd-pill ${activeCmd === cmd ? "k8s-cmd-pill--active" : ""}`}
-                >
-                  {cmd}
-                </button>
-              ))}
-            </div>
-
-            <div
-              className="eng-terminal-body"
-              style={{ flex: 1, whiteSpace: "pre", fontSize: "0.73rem", minHeight: "230px" }}
-            >
-              <div style={{ color: "#38BDF8", marginBottom: "0.5rem" }}>
-                $ {activeCmd}
+            <div className="eng-terminal" style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <div className="eng-terminal-bar">
+                <span>kubectl — Simulated Cluster</span>
+                <Terminal size={13} />
               </div>
-              <div style={{ color: "#CBD5E1" }}>{terminalOut}</div>
-            </div>
 
-            <form className="k8s-terminal-input-row" onSubmit={handleSubmitCmd}>
-              <span style={{ color: "#22C55E" }}>$</span>
-              <input
-                type="text"
-                className="k8s-terminal-input"
-                value={cmdInput}
-                onChange={(e) => setCmdInput(e.target.value)}
-                placeholder="Type a kubectl or helm command (e.g. help)..."
-                aria-label="Simulated kubectl command input"
-              />
-            </form>
+              <div className="k8s-cmd-pills">
+                {Object.keys(COMMAND_OUTPUTS).map((cmd) => (
+                  <button
+                    type="button"
+                    key={cmd}
+                    onClick={() => runCommand(cmd)}
+                    className={`k8s-cmd-pill ${activeCmd === cmd ? "k8s-cmd-pill--active" : ""}`}
+                  >
+                    {cmd}
+                  </button>
+                ))}
+              </div>
+
+              <div
+                className="eng-terminal-body"
+                style={{ flex: 1, whiteSpace: "pre", fontSize: "0.73rem", minHeight: "190px" }}
+              >
+                <div style={{ color: "#38BDF8", marginBottom: "0.5rem" }}>
+                  $ {activeCmd}
+                </div>
+                <div style={{ color: "#CBD5E1" }}>{terminalOut}</div>
+              </div>
+
+              <form className="k8s-terminal-input-row" onSubmit={handleSubmitCmd}>
+                <span style={{ color: "#22C55E" }}>$</span>
+                <input
+                  type="text"
+                  className="k8s-terminal-input"
+                  value={cmdInput}
+                  onChange={(e) => setCmdInput(e.target.value)}
+                  placeholder="Type a kubectl or helm command (e.g. help)..."
+                  aria-label="Simulated kubectl command input"
+                />
+              </form>
+            </div>
           </div>
         </div>
       </div>

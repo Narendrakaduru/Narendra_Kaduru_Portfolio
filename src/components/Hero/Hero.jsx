@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { HashLink } from "react-router-hash-link";
 import { motion as Motion } from "motion/react";
 import { ArrowRight, Download, Pause, Play, RotateCcw, Terminal } from "lucide-react";
-import portraitPhoto from "../../assets/Narendra_Portfolio_3.png";
+import portraitPhoto from "../../assets/Narendra_Portrait_web.png";
+import { DecryptText } from "../Motion/OpticalPrimitives";
 import "./Hero.css";
+
+const HeroThreeCanvas = lazy(() => import("./HeroThreeCanvas"));
 
 const PIPELINE_NODES = [
   { id: "developer", label: "Developer", sub: "git commit", x: 85, y: 78, row: 0 },
@@ -94,6 +97,9 @@ const Hero = () => {
 
   return (
     <section className="hero-command eng-grid-bg" id="home">
+      <Suspense fallback={null}>
+        <HeroThreeCanvas activeStage={activeIndex} />
+      </Suspense>
       <div className="eng-shell">
         <div className="hero-grid">
           {/* Left Side: Portrait + Identity + Headline */}
@@ -114,7 +120,9 @@ const Hero = () => {
               <div className="hero-identity">
                 <div className="hero-eyebrow">
                   <span className="hero-eyebrow-dot" aria-hidden="true" />
-                  <span>DevOps &amp; Cloud Engineer</span>
+                  <span>
+                    <DecryptText text="DevOps & Cloud Engineer" />
+                  </span>
                 </div>
                 <p className="hero-name">Narendra Kaduru</p>
                 <p className="hero-role">

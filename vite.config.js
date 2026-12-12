@@ -8,6 +8,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.includes('node_modules/three')) {
+            return 'three';
+          }
           if (id.includes('react-syntax-highlighter') || id.includes('refractor') || id.includes('prismjs')) {
             return 'syntax-highlighter';
           }
