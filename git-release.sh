@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 set -e
@@ -17,47 +16,77 @@ fi
 
 echo "Current branch: $BRANCH"
 
-# Check for changes
-if [ -z "$(git status --porcelain)" ]; then
-    echo "No changes detected. Nothing to commit."
+# Feature branch mode: commit & push to feature branch, do not tag
+if [ "$BRANCH" != "main" ]; then
+    if [ -n "$(git status --porcelain)" ]; then
+        read -rp "Enter commit message: " COMMIT_MSG
+
+        if [ -z "$COMMIT_MSG" ]; then
+            echo "Error: Commit message cannot be empty."
+            exit 1
+        fi
+
+        git add .
+        git commit -m "$COMMIT_MSG"
+
+        echo ""
+        echo "Pushing branch: $BRANCH"
+        git push origin "$BRANCH"
+    else
+        echo "Working tree clean."
+    fi
+
+    echo ""
+    echo "Releases can only be created from 'main'."
+    echo "Next: merge '$BRANCH' into 'main' via Pull Request, then switch to 'main' and run this script to tag."
     exit 0
 fi
 
-# Ask for commit message
-read -rp "Enter commit message: " COMMIT_MSG
-
-if [ -z "$COMMIT_MSG" ]; then
-    echo "Error: Commit message cannot be empty."
+# Main branch mode (branch-protection safe: never pushes directly to main)
+if [ -n "$(git status --porcelain)" ]; then
+    echo "Error: Working tree has uncommitted changes on 'main'."
+    echo "Commit and merge changes via a feature branch PR first."
     exit 1
 fi
 
-# Stage and commit
-git add .
-git commit -m "$COMMIT_MSG"
+echo "Syncing local 'main' with origin/main..."
+git fetch origin main
+git pull --ff-only origin main
 
-# Push current branch
-echo ""
-echo "Pushing branch: $BRANCH"
-git push origin "$BRANCH"
+LOCAL_SHA=$(git rev-parse HEAD)
+REMOTE_SHA=$(git rev-parse origin/main)
+if [ "$LOCAL_SHA" != "$REMOTE_SHA" ]; then
+    echo "Error: Local 'main' ($LOCAL_SHA) does not match origin/main ($REMOTE_SHA)."
+    echo "Ensure all commits on 'main' are merged via PR before releasing."
+    exit 1
+fi
 
 # Ask for release tag
 read -rp "Enter release tag (e.g., v1.0.2): " TAG
 
 if [ -z "$TAG" ]; then
-    echo "No tag entered. Commit and branch push completed."
+    echo "No tag entered. Exiting without creating a release."
     exit 0
 fi
 
-# Check if tag already exists
+if ! echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+    echo "Error: Tag '$TAG' must match semantic version format vX.Y.Z (e.g., v1.0.2)."
+    exit 1
+fi
+
+# Check if tag already exists locally or on origin
 if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
     echo "Error: Tag $TAG already exists locally."
     exit 1
 fi
 
-# Create tag on latest commit
-git tag "$TAG" HEAD
+if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+    echo "Error: Tag $TAG already exists on origin."
+    exit 1
+fi
 
-# Push tag
+# Create tag on synced origin/main commit and push ONLY the tag
+git tag "$TAG" HEAD
 git push origin "$TAG"
 
 echo ""
