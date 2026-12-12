@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Semantic version tag to release (e.g. v1.0.0)"
+        description: "Semantic version tag to release from main (e.g. v1.0.0)"
         required: true
         type: string
 
@@ -26,15 +26,33 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Resolve release tag & lowercase GHCR repo
+      - name: Enforce main-only release & resolve metadata
         id: resolve_meta
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+              echo "::error::Manual releases must be dispatched from the 'main' branch (got ${{ github.ref }})."
+              exit 1
+            fi
             TAG="${{ inputs.version }}"
           else
             TAG="${GITHUB_REF_NAME}"
           fi
+
+          if ! echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Release tag '$TAG' must match semantic version format vX.Y.Z (e.g. v1.0.0)."
+            exit 1
+          fi
+
+          git fetch origin main
+          if ! git merge-base --is-ancestor "${{ github.sha }}" origin/main; then
+            echo "::error::Release commit ${{ github.sha }} is not on 'main'. Create release tags from 'main' only."
+            exit 1
+          fi
+
           REPO_LOWER="$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "image_repo=ghcr.io/${REPO_LOWER}" >> "$GITHUB_OUTPUT"
