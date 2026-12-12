@@ -25,9 +25,15 @@
 
 .k8s-topology-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.95fr;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: stretch;
+}
+
+.k8s-right-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .k8s-cluster-canvas {
@@ -37,6 +43,7 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
 }
 
 .k8s-layer-row {
@@ -93,6 +100,7 @@
   border: 1px solid var(--line-hairline);
   background: rgba(13, 17, 27, 0.88);
   padding: 0.85rem;
+  min-width: 0;
 }
 
 .k8s-worker-head {
@@ -114,8 +122,10 @@
 
 .k8s-pod-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.35rem;
   padding: 0.4rem 0.55rem;
   border: 1px solid var(--line-hairline);
   background: var(--bg-void);
@@ -186,54 +196,116 @@
 }
 
 /* ===================== GITOPS ===================== */
+.gitops-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.95fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.gitops-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.gitops-schematic-panel {
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  overflow: hidden;
+}
+
+.gitops-svg-wrap {
+  padding: 0.65rem 0.9rem 0.25rem;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.gitops-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .gitops-flow-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line-hairline);
 }
 
 .gitops-node {
-  border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
-  padding: 1rem 1.1rem;
+  padding: 0.7rem 0.85rem;
+  border-right: 1px solid var(--line-hairline);
   position: relative;
+  transition: background-color 0.25s ease;
+}
+
+.gitops-node:last-child {
+  border-right: none;
 }
 
 .gitops-node--active {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.14);
+  background: rgba(56, 189, 248, 0.06);
 }
 
 .gitops-node--drift {
-  border-color: var(--accent-amber);
+  background: rgba(245, 158, 11, 0.07);
 }
 
 .gitops-node--synced {
-  border-color: var(--accent-green);
+  background: rgba(34, 197, 94, 0.035);
 }
 
-.gitops-split {
+.gitops-resources-strip {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: rgba(13, 17, 27, 0.72);
+}
+
+.gitops-resource-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.55rem 0.8rem;
+  border-right: 1px solid var(--line-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.gitops-resource-cell:last-child {
+  border-right: none;
+}
+
+.gitops-diff-panel {
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  display: flex;
+  flex-direction: column;
 }
 
 .gitops-diff-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  line-height: 1.6;
 }
 
 .gitops-diff-col {
-  padding: 0.9rem 1rem;
+  padding: 0.75rem 0.95rem;
 }
 
 .gitops-diff-col:first-child {
   border-right: 1px solid var(--line-hairline);
+}
+
+.gitops-log-body {
+  flex: 1;
+  font-size: 0.73rem;
+  height: 360px;
+  max-height: 360px;
+  overflow-y: auto;
 }
 
 /* ===================== ANSIBLE INFRA ===================== */
@@ -268,13 +340,18 @@
 
 @media (max-width: 1080px) {
   .k8s-topology-grid,
-  .gitops-split,
+  .gitops-workspace-grid,
   .ansible-flow {
     grid-template-columns: 1fr;
   }
   .k8s-status-strip,
-  .gitops-flow-bar {
+  .gitops-flow-bar,
+  .gitops-resources-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gitops-node,
+  .gitops-resource-cell {
+    border-bottom: 1px solid var(--line-hairline);
   }
 }
 
@@ -290,7 +367,8 @@
     border-bottom: 1px solid var(--line-hairline);
   }
   .k8s-status-strip,
-  .gitops-flow-bar {
+  .gitops-flow-bar,
+  .gitops-resources-strip {
     grid-template-columns: 1fr;
   }
   .k8s-status-cell {

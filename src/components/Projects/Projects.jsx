@@ -1,4 +1,6 @@
+import { motion as Motion } from "motion/react";
 import { ArrowUpRight, Globe } from "lucide-react";
+import { DESIGN_DNA } from "../../design/designDNA";
 import "./Projects.css";
 
 const CASE_STUDIES = [
@@ -196,8 +198,19 @@ export default function Projects() {
         </div>
 
         <div className="cases-list">
-          {CASE_STUDIES.map((study) => (
-            <article className="case-entry" key={study.title}>
+          {CASE_STUDIES.map((study, idx) => (
+            <Motion.article
+              className="case-entry"
+              key={study.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: DESIGN_DNA.motion.durationReveal,
+                delay: (idx % 3) * 0.05,
+                ease: DESIGN_DNA.motion.easeEditorial,
+              }}
+            >
               <div className="case-header-row">
                 <span className="case-index">{study.index}</span>
                 <h3 className="case-title">{study.title}</h3>
@@ -253,7 +266,7 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <div className="eng-terminal" style={{ alignSelf: "start" }}>
+                <div className="eng-terminal genjutsu-frame" style={{ alignSelf: "start" }}>
                   <div className="eng-terminal-bar">
                     <span>CLI Example</span>
                     <span>GitHub</span>
@@ -271,7 +284,7 @@ export default function Projects() {
                   </pre>
                 </div>
               </div>
-            </article>
+            </Motion.article>
           ))}
         </div>
       </div>

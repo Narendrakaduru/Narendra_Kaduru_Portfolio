@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import "./Ecosystem.css";
+
+const EcosystemThreeGraph = lazy(() => import("./EcosystemThreeGraph"));
 
 const DOMAINS = [
   {
@@ -127,15 +129,6 @@ const TechEcosystem = () => {
 
   const activeDomain = DOMAINS.find((d) => d.id === activeDomainId) || DOMAINS[0];
 
-  const isConnected = (domainId) => {
-    if (domainId === activeDomainId) return true;
-    return EDGES.some(
-      (e) =>
-        (e.from === activeDomainId && e.to === domainId) ||
-        (e.to === activeDomainId && e.from === domainId)
-    );
-  };
-
   return (
     <section
       className="eng-section eng-section--surface"
@@ -181,97 +174,19 @@ const TechEcosystem = () => {
         </div>
 
         <div className="eco-layout">
-          {/* Interactive SVG Constellation */}
-          <div className="eco-canvas">
-            <svg
-              viewBox="0 0 640 500"
-              className="eco-svg"
-              role="img"
-              aria-label="Interactive DevOps technical ecosystem graph"
-            >
-              {/* Edges */}
-              {EDGES.map((edge) => {
-                const fromNode = DOMAINS.find((d) => d.id === edge.from);
-                const toNode = DOMAINS.find((d) => d.id === edge.to);
-                if (!fromNode || !toNode) return null;
-                const active =
-                  edge.from === activeDomainId || edge.to === activeDomainId;
-
-                return (
-                  <line
-                    key={`${edge.from}-${edge.to}`}
-                    x1={fromNode.x}
-                    y1={fromNode.y}
-                    x2={toNode.x}
-                    y2={toNode.y}
-                    stroke={active ? "#38BDF8" : "rgba(148, 163, 184, 0.16)"}
-                    strokeWidth={active ? "1.8" : "1"}
-                    strokeDasharray={active ? "5 3" : undefined}
-                  />
-                );
-              })}
-
-              {/* Nodes */}
-              {DOMAINS.map((node) => {
-                const selected = node.id === activeDomainId;
-                const related = isConnected(node.id);
-
-                return (
-                  <g
-                    key={node.id}
-                    transform={`translate(${node.x}, ${node.y})`}
-                    onClick={() => {
-                      setActiveDomainId(node.id);
-                      setHoveredTool(null);
-                    }}
-                    style={{ cursor: "pointer" }}
-                  >
-                    <rect
-                      x="-74"
-                      y="-24"
-                      width="148"
-                      height="48"
-                      rx="3"
-                      fill={selected ? "#111C33" : "#0B101B"}
-                      stroke={
-                        selected
-                          ? node.color
-                          : related
-                          ? "rgba(56, 189, 248, 0.45)"
-                          : "rgba(148, 163, 184, 0.2)"
-                      }
-                      strokeWidth={selected ? "1.8" : "1"}
-                      opacity={related ? 1 : 0.45}
-                    />
-                    <circle
-                      cx="-58"
-                      cy="-7"
-                      r="3.2"
-                      fill={node.color}
-                    />
-                    <text
-                      x="-48"
-                      y="-3"
-                      fill="#F1F5F9"
-                      fontSize="11"
-                      fontWeight="600"
-                      fontFamily="Inter, sans-serif"
-                    >
-                      {node.label}
-                    </text>
-                    <text
-                      x="-58"
-                      y="13"
-                      fill="#94A3B8"
-                      fontSize="8.5"
-                      fontFamily="JetBrains Mono, monospace"
-                    >
-                      {node.tools.slice(0, 2).join(" · ")}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+          {/* Interactive 3D Three.js Constellation */}
+          <div className="eco-canvas" style={{ padding: 0, border: "none", background: "transparent" }}>
+            <Suspense fallback={<div style={{ height: "440px", background: "#060910" }} />}>
+              <EcosystemThreeGraph
+                domains={DOMAINS}
+                edges={EDGES}
+                activeDomainId={activeDomainId}
+                onSelectDomain={(id) => {
+                  setActiveDomainId(id);
+                  setHoveredTool(null);
+                }}
+              />
+            </Suspense>
           </div>
 
           {/* Domain Architectural Inspector */}
