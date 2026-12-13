@@ -114,4 +114,4 @@ That’s it! You’ve successfully installed Vagrant on Ubuntu. You can now use 
 
 👉 In future blogs, we’ll cover **Vagrant with Docker provider**, **multi-machine Vagrantfiles**, and **provisioning with Ansible**.  
 
-Post: [Vagrant Command-Line Interface](https://narendra-kaduru-portfolio.netlify.app/blog/vagrant-cli)
+Post: [Vagrant Command-Line Interface](https://narendra-kaduru.netlify.app/blog/vagrant-cli)
