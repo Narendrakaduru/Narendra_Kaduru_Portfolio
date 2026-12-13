@@ -62,7 +62,7 @@ const BlogList = () => {
         <meta property="og:url" content={`${SITE_URL}/blogs`} />
         <meta
           property="og:image"
-          content={`${SITE_URL}/preview.png`}
+          content={`${SITE_URL}/preview_v1.0.6.png`}
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
@@ -75,7 +75,7 @@ const BlogList = () => {
         />
         <meta
           name="twitter:image"
-          content={`${SITE_URL}/preview.png`}
+          content={`${SITE_URL}/preview_v1.0.6.png`}
         />
       </Helmet>
       <Navbar />
