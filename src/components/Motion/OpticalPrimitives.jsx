@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion as Motion } from "motion/react";
-import { DESIGN_DNA, prefersReducedMotion } from "../../design/designDNA";
+import { prefersReducedMotion } from "../../design/designDNA";
 
 /**
  * Genjutsu Optical Cursor Aura — subtle GPU-composited radial field
@@ -44,32 +43,12 @@ export function OpticalCursorField() {
   return <div ref={auraRef} className="optical-cursor-aura" aria-hidden="true" />;
 }
 
-/**
- * Masked editorial reveal container following DesignDNA easing.
- */
-export function KineticReveal({ children, delay = 0, className = "" }) {
-  return (
-    <div style={{ overflow: "hidden" }} className={className}>
-      <Motion.div
-        initial={{ y: "100%", opacity: 0 }}
-        whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{
-          duration: DESIGN_DNA.motion.durationReveal,
-          delay,
-          ease: DESIGN_DNA.motion.easeEditorial,
-        }}
-      >
-        {children}
-      </Motion.div>
-    </div>
-  );
-}
-
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-";
 
 /**
  * Subtle cryptographic glyph-resolve effect for technical eyebrows and telemetry labels.
+ * The animated glyphs are hidden from assistive technology; a stable,
+ * visually-hidden copy of the final text is always available.
  */
 export function DecryptText({ text, triggerKey }) {
   const [display, setDisplay] = useState(text);
@@ -102,5 +81,10 @@ export function DecryptText({ text, triggerKey }) {
     return () => clearInterval(id);
   }, [text, triggerKey]);
 
-  return <>{display}</>;
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{display}</span>
+    </>
+  );
 }

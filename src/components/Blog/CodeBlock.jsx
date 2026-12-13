@@ -1,20 +1,81 @@
-import { useState } from "react";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { atomDark } from "react-syntax-highlighter/dist/esm/styles/prism";
-import copy from "copy-to-clipboard";
+import { useEffect, useRef, useState } from "react";
+import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
+import yaml from "react-syntax-highlighter/dist/esm/languages/prism/yaml";
+import javascript from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
+import sql from "react-syntax-highlighter/dist/esm/languages/prism/sql";
+import ini from "react-syntax-highlighter/dist/esm/languages/prism/ini";
+import ruby from "react-syntax-highlighter/dist/esm/languages/prism/ruby";
+import markup from "react-syntax-highlighter/dist/esm/languages/prism/markup";
+import atomDark from "react-syntax-highlighter/dist/esm/styles/prism/atom-dark";
+import { copyToClipboard } from "../../utils/clipboard";
+
+// Only register the languages used by the journal. PrismLight keeps the rest
+// of the Prism language bundle out of the production build.
+const REGISTERED_LANGUAGES = {
+  bash,
+  yaml,
+  javascript,
+  sql,
+  ini,
+  ruby,
+  markup,
+};
+
+Object.entries(REGISTERED_LANGUAGES).forEach(([name, syntax]) => {
+  SyntaxHighlighter.registerLanguage(name, syntax);
+});
+
+const LANGUAGE_ALIASES = {
+  sh: "bash",
+  shell: "bash",
+  zsh: "bash",
+  console: "bash",
+  yml: "yaml",
+  js: "javascript",
+  jsx: "javascript",
+  ts: "javascript",
+  typescript: "javascript",
+  html: "markup",
+  xml: "markup",
+  svg: "markup",
+  apex: "text",
+  plaintext: "text",
+  plain: "text",
+  txt: "text",
+};
+
+function normalizeLanguage(language) {
+  const requested = String(language || "text").toLowerCase();
+  const resolved = LANGUAGE_ALIASES[requested] || requested;
+  return REGISTERED_LANGUAGES[resolved] ? resolved : "text";
+}
 
 const CodeBlock = ({ language, value }) => {
   const [copied, setCopied] = useState(false);
+  const resetTimer = useRef(null);
+  const highlighterLanguage = normalizeLanguage(language);
 
-  const cleanedValue = value
+  // Preserve intentional blank lines and leading indentation. Only trailing
+  // newlines (added by the markdown fenced block) are removed.
+  const cleanedValue = String(value ?? "")
     .replace(/\r\n/g, "\n")
-    .trim()
-    .replace(/\n\s*\n/g, "\n");
+    .replace(/\n+$/, "");
 
-  const handleCopy = () => {
-    copy(cleanedValue);
+  useEffect(
+    () => () => {
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    },
+    []
+  );
+
+  const handleCopy = async () => {
+    const success = await copyToClipboard(cleanedValue);
+    if (!success) return;
+
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -38,28 +99,27 @@ const CodeBlock = ({ language, value }) => {
           color: "#94A3B8",
         }}
       >
-        <span>{language || "text"}</span>
-        {language !== "text" && (
-          <button
-            type="button"
-            onClick={handleCopy}
-            style={{
-              background: "transparent",
-              color: copied ? "#22C55E" : "#38BDF8",
-              border: "1px solid rgba(56, 189, 248, 0.3)",
-              padding: "0.18rem 0.5rem",
-              borderRadius: "2px",
-              cursor: "pointer",
-              fontSize: "0.68rem",
-              fontFamily: "var(--font-mono)",
-            }}
-          >
-            {copied ? "COPIED" : "COPY"}
-          </button>
-        )}
+        <span>{highlighterLanguage === "markup" ? "html" : language || "text"}</span>
+        <button
+          type="button"
+          onClick={handleCopy}
+          style={{
+            background: "transparent",
+            color: copied ? "#22C55E" : "#38BDF8",
+            border: "1px solid rgba(56, 189, 248, 0.3)",
+            padding: "0.18rem 0.5rem",
+            borderRadius: "2px",
+            cursor: "pointer",
+            fontSize: "0.68rem",
+            fontFamily: "var(--font-mono)",
+          }}
+        >
+          {copied ? "COPIED" : "COPY"}
+        </button>
       </div>
+
       <SyntaxHighlighter
-        language={language}
+        language={highlighterLanguage}
         style={atomDark}
         customStyle={{
           margin: 0,
@@ -70,6 +130,10 @@ const CodeBlock = ({ language, value }) => {
       >
         {cleanedValue}
       </SyntaxHighlighter>
+
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? "Code copied to clipboard" : ""}
+      </span>
     </div>
   );
 };

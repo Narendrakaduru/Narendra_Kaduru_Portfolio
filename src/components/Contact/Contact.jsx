@@ -1,7 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 import { ArrowUpRight, Send, Terminal } from "lucide-react";
 import "./Contact.css";
+
+const EMAILJS_SERVICE_ID =
+  import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_8ei1rhg";
+const EMAILJS_TEMPLATE_ID =
+  import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_wtpf6hn";
+const EMAILJS_PUBLIC_KEY =
+  import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "FF_ZQCa33pdeMrO0s";
+
+const MIN_FILL_TIME_MS = 2500;
+const SUBMIT_COOLDOWN_MS = 60_000;
+const CONTACT_COOLDOWN_KEY = "portfolio:contact-last-submit";
 
 const TERMINAL_LINES = [
   "$ git status",
@@ -11,6 +22,7 @@ const TERMINAL_LINES = [
 
 export default function Contact() {
   const formRef = useRef(null);
+  const formReadyAt = useRef(Date.now());
   const [sending, setSending] = useState(false);
   const [replyEmail, setReplyEmail] = useState("");
   const [status, setStatus] = useState(null); // { type: 'ok' | 'err', text: string }
@@ -38,16 +50,50 @@ export default function Contact() {
 
   const sendEmail = (e) => {
     e.preventDefault();
+    if (sending) return;
+
+    const form = e.target;
+    const honeypot = form.elements.namedItem("website");
+    if (honeypot && honeypot.value) {
+      // Silently accept bot submissions without calling EmailJS.
+      setStatus({
+        type: "ok",
+        text: "[200 OK] Message dispatched successfully. I will respond shortly.",
+      });
+      form.reset();
+      setReplyEmail("");
+      return;
+    }
+
+    if (Date.now() - formReadyAt.current < MIN_FILL_TIME_MS) {
+      setStatus({
+        type: "err",
+        text: "[ERR] Please take a moment to complete the form before sending.",
+      });
+      return;
+    }
+
+    let lastSubmit = 0;
+    try {
+      lastSubmit = Number(window.localStorage.getItem(CONTACT_COOLDOWN_KEY)) || 0;
+    } catch {
+      lastSubmit = 0;
+    }
+    if (Date.now() - lastSubmit < SUBMIT_COOLDOWN_MS) {
+      setStatus({
+        type: "err",
+        text: "[ERR] A message was just sent. Please wait a minute before trying again.",
+      });
+      return;
+    }
+
     setSending(true);
     setStatus(null);
 
     emailjs
-      .sendForm(
-        "service_8ei1rhg",
-        "template_wtpf6hn",
-        formRef.current,
-        "FF_ZQCa33pdeMrO0s"
-      )
+      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      })
       .then(
         () => {
           setSending(false);
@@ -55,8 +101,14 @@ export default function Contact() {
             type: "ok",
             text: "[200 OK] Message dispatched successfully. I will respond shortly.",
           });
-          e.target.reset();
+          form.reset();
           setReplyEmail("");
+          formReadyAt.current = Date.now();
+          try {
+            window.localStorage.setItem(CONTACT_COOLDOWN_KEY, String(Date.now()));
+          } catch {
+            // Storage can be unavailable in private browsing modes.
+          }
         },
         (error) => {
           console.error(error?.text || error);
@@ -209,6 +261,7 @@ export default function Contact() {
                   id="name"
                   name="name"
                   placeholder="Your Name"
+                  autoComplete="name"
                   required
                 />
               </div>
@@ -223,6 +276,7 @@ export default function Contact() {
                   id="email"
                   name="email"
                   placeholder="you@company.com"
+                  autoComplete="email"
                   value={replyEmail}
                   onChange={(e) => setReplyEmail(e.target.value)}
                   required
@@ -259,6 +313,17 @@ export default function Contact() {
 
               <input type="hidden" name="reply_to" value={replyEmail} />
 
+              <div className="contact-honeypot" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               <button
                 type="submit"
                 className="eng-btn eng-btn--primary"
@@ -271,7 +336,8 @@ export default function Contact() {
               {status && (
                 <div
                   className={`contact-status-msg contact-status-msg--${status.type}`}
-                  role="status"
+                  role={status.type === "err" ? "alert" : "status"}
+                  aria-live={status.type === "err" ? "assertive" : "polite"}
                 >
                   {status.text}
                 </div>

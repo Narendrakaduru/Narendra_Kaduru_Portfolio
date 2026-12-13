@@ -31,9 +31,9 @@ Rather than a static resume grid, this portfolio showcases DevOps delivery workf
 ## Tech Stack
 
 - **Core:** React 19, Vite 7, React Router DOM 7, `react-router-hash-link`
-- **Motion & Icons:** Motion (`motion/react`), GSAP (`ScrollTrigger`), Lucide React, Bootstrap 5
-- **Blog & Markdown:** `react-markdown`, `remark-gfm`, `react-syntax-highlighter`, `copy-to-clipboard`
-- **SEO, Analytics & Contact:** `@dr.pogodin/react-helmet`, Google Analytics (`gtag.js`), `emailjs-com`
+- **Motion & Icons:** Motion (`motion/react`), GSAP (`ScrollTrigger`), Lucide React, inline SVG brand icons
+- **Blog & Markdown:** `react-markdown`, `remark-gfm`, `react-syntax-highlighter` (PrismLight)
+- **SEO, Analytics & Contact:** `@dr.pogodin/react-helmet`, Google Analytics (`gtag.js`), `@emailjs/browser`
 
 ---
 
@@ -43,9 +43,11 @@ Rather than a static resume grid, this portfolio showcases DevOps delivery workf
 my-portfolio/
 ├── public/
 │   ├── _redirects           # Netlify SPA fallback routing
+│   ├── 404.html             # Static not-found fallback
 │   ├── favicon.svg          # Custom NK SVG favicon
-│   ├── blogs/               # Markdown articles & images
+│   ├── blogs/               # Markdown articles & WebP images
 │   └── resume/              # Downloadable resume (.docx)
+├── scripts/                 # Blog verification + static page/sitemap generation
 ├── src/
 │   ├── assets/              # Portrait and media assets
 │   ├── components/
@@ -58,10 +60,14 @@ my-portfolio/
 │   │   ├── Hero/            # Hero command center and pipeline SVG
 │   │   ├── Home/            # Main landing composition with lazy-loaded sections
 │   │   ├── Navbar/          # Fixed navigation bar with scroll progress indicator
+│   │   ├── NotFound/        # Client-side 404 route
 │   │   ├── Philosophy/      # Editorial engineering principles section
 │   │   └── Projects/        # Case studies with live & GitHub links
+│   ├── config/
+│   │   └── site.js          # Canonical URL and site-wide metadata
 │   ├── hooks/
-│   │   └── usePageTracking.tsx
+│   │   └── usePageTracking.js
+│   ├── utils/               # Clipboard and date helpers
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
@@ -76,7 +82,7 @@ my-portfolio/
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 20.19+ (or 22 LTS) and npm 10+
 
 ### Installation & Local Development
 
@@ -91,14 +97,22 @@ npm run dev
 | --- | --- |
 | `npm run dev` | Start Vite development server |
 | `npm run lint` | Run ESLint across the repository |
-| `npm run build` | Build production bundle into `dist/` |
+| `npm run verify:blogs` | Check every post has matching markdown/image assets |
+| `npm run build` | Build production bundle, blog pages, sitemap and robots into `dist/` |
 | `npm run preview` | Preview the production build locally |
 
 ---
 
 ## Deployment
 
-Configured for **Netlify** static hosting with SPA routing handled by `public/_redirects` (`/* /index.html 200`).
+Configured for **Netlify** static hosting with SPA routing handled by `public/_redirects` (`/* /index.html 200`) and security/cache headers in `netlify.toml`.
 
 - **Build command:** `npm run build`
 - **Publish directory:** `dist`
+
+A container image is also available. Nginx runs unprivileged on port `8080`:
+
+```bash
+docker build -t narendra-portfolio .
+docker run -d -p 8080:8080 narendra-portfolio
+```

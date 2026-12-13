@@ -251,6 +251,12 @@
   display: block;
 }
 
+.hero-svg g[role="button"]:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+}
+
 .hero-schematic-footer {
   display: grid;
   grid-template-columns: 1.3fr 1fr;

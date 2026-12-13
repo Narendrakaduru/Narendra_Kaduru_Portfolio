@@ -133,6 +133,7 @@ jobs:
           ignore-unfixed: true
           severity: HIGH,CRITICAL
           format: table
+          exit-code: "1"
 
   create-github-release:
     name: Create GitHub Release
@@ -162,7 +163,7 @@ jobs:
             ### Container Package (GitHub Packages / GHCR)
             ```bash
             docker pull ${{ needs.build-release-bundle.outputs.image_repo }}:${{ needs.build-release-bundle.outputs.release_tag }}
-            docker run -d -p 8080:80 ${{ needs.build-release-bundle.outputs.image_repo }}:${{ needs.build-release-bundle.outputs.release_tag }}
+            docker run -d -p 8080:8080 ${{ needs.build-release-bundle.outputs.image_repo }}:${{ needs.build-release-bundle.outputs.release_tag }}
             ```
 
             ### Static Bundle Checksums

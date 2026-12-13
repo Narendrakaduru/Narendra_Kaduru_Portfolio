@@ -110,6 +110,20 @@
   border-color: var(--accent-blue);
 }
 
+.contact-input:focus-visible,
+.contact-textarea:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .contact-status-msg {
   margin-top: 1rem;
   padding: 0.65rem 0.85rem;

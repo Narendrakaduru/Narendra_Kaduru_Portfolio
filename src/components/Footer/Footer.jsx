@@ -1,11 +1,16 @@
 import { Link } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 import { ArrowUp, ArrowUpRight, Download } from "lucide-react";
+import { prefersReducedMotion } from "../../design/designDNA";
+import { hashScroll } from "../../utils/scroll";
 import "./Footer.css";
 
 const Footer = () => {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   };
 
   return (
@@ -14,7 +19,7 @@ const Footer = () => {
         <div className="eng-footer-top">
           {/* Column 1: Brand & Summary */}
           <div className="eng-footer-brand-col">
-            <HashLink smooth to="/#home" className="eng-footer-brand">
+            <HashLink scroll={hashScroll} timeout={8000} to="/#home" className="eng-footer-brand">
               <img
                 src="/favicon.svg"
                 alt=""
@@ -50,13 +55,13 @@ const Footer = () => {
           <nav className="eng-footer-col" aria-label="Footer navigation">
             <h3 className="eng-footer-heading">Explore</h3>
             <ul className="eng-footer-list eng-footer-list--two-col">
-              <li><HashLink smooth to="/#home">Home</HashLink></li>
-              <li><HashLink smooth to="/#philosophy">Philosophy</HashLink></li>
-              <li><HashLink smooth to="/#engineering">CI/CD</HashLink></li>
-              <li><HashLink smooth to="/#kubernetes">Kubernetes</HashLink></li>
-              <li><HashLink smooth to="/#experience">Experience</HashLink></li>
-              <li><HashLink smooth to="/#technologies">Technologies</HashLink></li>
-              <li><HashLink smooth to="/#projects">Projects</HashLink></li>
+              <li><HashLink scroll={hashScroll} timeout={8000} to="/#home">Home</HashLink></li>
+              <li><HashLink scroll={hashScroll} timeout={8000} to="/#philosophy">Philosophy</HashLink></li>
+              <li><HashLink scroll={hashScroll} timeout={8000} to="/#engineering">CI/CD</HashLink></li>
+              <li><HashLink scroll={hashScroll} timeout={8000} to="/#kubernetes">Kubernetes</HashLink></li>
+              <li><HashLink scroll={hashScroll} timeout={8000} to="/#experience">Experience</HashLink></li>
+              <li><HashLink scroll={hashScroll} timeout={8000} to="/#technologies">Technologies</HashLink></li>
+              <li><HashLink scroll={hashScroll} timeout={8000} to="/#projects">Projects</HashLink></li>
               <li><Link to="/blogs">Blog</Link></li>
             </ul>
           </nav>
