@@ -91,39 +91,50 @@ const Navbar = () => {
           onClick={closeMenu}
         >
           <span className="eng-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 36 36" className="eng-brand-svg">
+            <svg viewBox="0 0 48 48" className="eng-brand-svg">
               <defs>
-                <linearGradient id="nkMarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient
+                  id="nkMarkGrad"
+                  x1="23"
+                  y1="33"
+                  x2="33"
+                  y2="18"
+                  gradientUnits="userSpaceOnUse"
+                >
                   <stop offset="0%" stopColor="#38BDF8" />
                   <stop offset="100%" stopColor="#8B5CF6" />
                 </linearGradient>
               </defs>
-              {/* Chamfered architectural outer frame */}
-              <polygon
-                points="7,2 29,2 34,7 34,29 29,34 7,34 2,29 2,7"
-                fill="#0D111B"
-                stroke="url(#nkMarkGrad)"
-                strokeWidth="1.4"
+              {/* Terminal frame */}
+              <rect
+                x="2.5"
+                y="5.5"
+                width="43"
+                height="37"
+                rx="7"
+                fill="#0B1220"
+                stroke="#334155"
+                strokeWidth="1.8"
               />
-              {/* Interlocking geometric N + K strokes */}
+              {/* NK ligature sharing one stem */}
               <path
-                d="M10 25V11L17.5 23.5V11"
+                d="M13 33V18l10 15V18"
                 fill="none"
                 stroke="#F1F5F9"
-                strokeWidth="2.1"
-                strokeLinecap="square"
+                strokeWidth="4.2"
                 strokeLinejoin="round"
+                strokeLinecap="square"
               />
+              {/* Deploy / monitor branches with a wide, open angle */}
               <path
-                d="M21 11V25M27 11L21.5 18L27.5 25"
+                d="M23 25.5l9-7M23 25.5l9 7"
                 fill="none"
-                stroke="#38BDF8"
-                strokeWidth="2.1"
-                strokeLinecap="square"
-                strokeLinejoin="round"
+                stroke="url(#nkMarkGrad)"
+                strokeWidth="4.2"
+                strokeLinecap="round"
               />
-              {/* Pipeline completion vertex */}
-              <circle cx="28" cy="9" r="2" fill="#22C55E" />
+              <circle cx="32" cy="18.5" r="2.4" fill="#22C55E" />
+              <circle cx="32" cy="32.5" r="2.4" fill="#38BDF8" />
             </svg>
           </span>
           <span className="eng-brand-text">
