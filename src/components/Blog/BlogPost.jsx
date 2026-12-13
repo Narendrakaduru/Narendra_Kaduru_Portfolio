@@ -8,7 +8,10 @@ import blogs from "./posts.js";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
 import CodeBlock from "./CodeBlock";
+import ShareBar from "./ShareBar";
 import "./Blog.css";
+
+const SITE_URL = "https://narendra-kaduru.netlify.app";
 
 const BlogPost = () => {
   const { id } = useParams();
@@ -63,20 +66,20 @@ const BlogPost = () => {
         <meta name="description" content={post.excerpt} />
         <link
           rel="canonical"
-          href={`https://narendra-kaduru.netlify.app/blog/${post.slug}`}
+          href={`${SITE_URL}/blog/${post.slug}`}
         />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={post.title} />
         {post.image ? (
           <meta
             property="og:image"
-            content={`https://narendra-kaduru.netlify.app${post.image}`}
+            content={`${SITE_URL}${post.image}`}
           />
         ) : null}
         <meta property="og:description" content={post.excerpt} />
         <meta
           property="og:url"
-          content={`https://narendra-kaduru.netlify.app/blog/${post.slug}`}
+          content={`${SITE_URL}/blog/${post.slug}`}
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={post.title} />
@@ -84,7 +87,7 @@ const BlogPost = () => {
         {post.image ? (
           <meta
             name="twitter:image"
-            content={`https://narendra-kaduru.netlify.app${post.image}`}
+            content={`${SITE_URL}${post.image}`}
           />
         ) : null}
       </Helmet>
@@ -118,6 +121,13 @@ const BlogPost = () => {
                 {post.read_time} min read
               </span>
             </div>
+
+            <ShareBar
+              title={post.title}
+              description={post.excerpt}
+              url={`${SITE_URL}/blog/${post.slug}`}
+              variant="strip"
+            />
 
             <article className="post-container">
               {post.image && (
@@ -158,6 +168,14 @@ const BlogPost = () => {
                 </ReactMarkdown>
               )}
             </article>
+
+            <ShareBar
+              title={post.title}
+              description={post.excerpt}
+              url={`${SITE_URL}/blog/${post.slug}`}
+              label="Share this article"
+              variant="card"
+            />
           </div>
         </div>
       </main>
