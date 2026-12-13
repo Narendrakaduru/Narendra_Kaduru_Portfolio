@@ -94,7 +94,7 @@ writePage("blogs", {
   title: `Notes From the Engineering Floor | ${SITE_NAME}`,
   description:
     "Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization.",
-  image: `${SITE_URL}/preview.png`,
+  image: `${SITE_URL}/preview_v1.0.6.png`,
   url: `${SITE_URL}/blogs`,
   type: "website",
 });

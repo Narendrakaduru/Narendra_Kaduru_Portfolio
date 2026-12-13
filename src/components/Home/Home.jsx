@@ -91,7 +91,7 @@ function Home() {
         <meta property="og:url" content="https://narendra-kaduru.netlify.app/" />
         <meta
           property="og:image"
-          content="https://narendra-kaduru.netlify.app/preview.png"
+          content="https://narendra-kaduru.netlify.app/preview_v1.0.6.png"
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
@@ -104,7 +104,7 @@ function Home() {
         />
         <meta
           name="twitter:image"
-          content="https://narendra-kaduru.netlify.app/preview.png"
+          content="https://narendra-kaduru.netlify.app/preview_v1.0.6.png"
         />
       </Helmet>
       <OpticalCursorField />
