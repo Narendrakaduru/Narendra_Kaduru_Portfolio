@@ -26,5 +26,3 @@ dist-ssr
 # salesforce cli related
 *.sf
 .catalog.json
-
-Check github release
