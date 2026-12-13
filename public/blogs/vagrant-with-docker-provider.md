@@ -11,7 +11,7 @@ In this guide, we’ll explore how to use **Vagrant with the Docker provider** o
 Before you begin, make sure you have:
 - Ubuntu system (20.04/22.04) with sudo access  
 - [Docker installed](https://docs.docker.com/engine/install/ubuntu/) and running  
-- Vagrant installed (see our [Install Vagrant on Ubuntu Guide](https://narendra-kaduru-portfolio.netlify.app/blog/vagrant-installation-on-ubuntu))  
+- Vagrant installed (see our [Install Vagrant on Ubuntu Guide](https://narendra-kaduru.netlify.app/blog/vagrant-installation-on-ubuntu))  
 
 Test Docker with:
 

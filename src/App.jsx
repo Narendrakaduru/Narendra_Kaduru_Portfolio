@@ -60,11 +60,11 @@ function App() {
           />
           <meta
             property="og:image"
-            content="https://narendra-kaduru-portfolio.netlify.app/preview.png"
+            content="https://narendra-kaduru.netlify.app/preview.png"
           />
           <meta
             property="og:url"
-            content="https://narendra-kaduru-portfolio.netlify.app/"
+            content="https://narendra-kaduru.netlify.app/"
           />
           <meta property="og:type" content="website" />
 
@@ -76,7 +76,7 @@ function App() {
           />
           <meta
             name="twitter:image"
-            content="https://narendra-kaduru-portfolio.netlify.app/preview.png"
+            content="https://narendra-kaduru.netlify.app/preview.png"
           />
 
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
