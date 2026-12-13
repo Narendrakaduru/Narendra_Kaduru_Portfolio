@@ -61,6 +61,11 @@ const BlogPost = () => {
       <Helmet>
         <title>{post.title} | Narendra Kaduru</title>
         <meta name="description" content={post.excerpt} />
+        <link
+          rel="canonical"
+          href={`https://narendra-kaduru.netlify.app/blog/${post.slug}`}
+        />
+        <meta property="og:type" content="article" />
         <meta property="og:title" content={post.title} />
         {post.image ? (
           <meta
@@ -73,9 +78,15 @@ const BlogPost = () => {
           property="og:url"
           content={`https://narendra-kaduru.netlify.app/blog/${post.slug}`}
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content={post.title} />
+        <meta name="twitter:description" content={post.excerpt} />
+        {post.image ? (
+          <meta
+            name="twitter:image"
+            content={`https://narendra-kaduru.netlify.app${post.image}`}
+          />
+        ) : null}
       </Helmet>
 
       <Navbar />

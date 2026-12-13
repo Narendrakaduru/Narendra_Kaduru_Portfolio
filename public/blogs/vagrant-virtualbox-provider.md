@@ -6,7 +6,8 @@ In this guide, we’ll walk through setting up **Vagrant with the VirtualBox pro
 
 ---
 
-### ✅ Prerequisites
+## ✅ Prerequisites
+
 Before you start, ensure you have:
 - Ubuntu system (20.04/22.04) with sudo access  
 - [VirtualBox installed](https://www.virtualbox.org/wiki/Linux_Downloads)  
@@ -19,7 +20,7 @@ vagrant --version
 virtualbox --help
 ```
 
-### Step 1: Create a Project Directory
+## Step 1: Create a Project Directory
 
 Start by creating a folder for your Vagrant project:
 
@@ -27,7 +28,7 @@ Start by creating a folder for your Vagrant project:
 mkdir vagrant_virtualbox && cd vagrant_virtualbox
 ```
 
-### Step 2: Initialize Vagrant
+## Step 2: Initialize Vagrant
 
 Initialize a Vagrant project with a base box:
 
@@ -35,7 +36,7 @@ Initialize a Vagrant project with a base box:
 vagrant init ubuntu/bionic64
 ```
 
-### Step 3: Configure VirtualBox Provider
+## Step 3: Configure VirtualBox Provider
 
 Open the Vagrantfile and configure VirtualBox settings if needed. Example:
 
@@ -53,7 +54,7 @@ end
 
 This sets the VM name, RAM, and CPU cores. 
 
-### Step 4: Start the VM
+## Step 4: Start the VM
 
 Run the following command to boot up the VM:
 
@@ -63,7 +64,7 @@ vagrant up
 
 Vagrant will download the Ubuntu box if it’s not already available and launch the VirtualBox VM.
 
-### Step 5: Connect to the VM
+## Step 5: Connect to the VM
 
 SSH into the VM:
 
@@ -73,7 +74,7 @@ vagrant ssh
 
 You now have a fully functional Ubuntu environment inside VirtualBox.
 
-### Step 6: Manage the VM
+## Step 6: Manage the VM
 
 Stop the VM:
 
@@ -93,7 +94,7 @@ Destroy the VM:
 vagrant destroy -f
 ```
 
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 Using Vagrant with VirtualBox provides a complete, isolated virtual machine for testing, development, or experimenting with different OS setups. It’s a simple way to ensure consistent environments across teams.
 

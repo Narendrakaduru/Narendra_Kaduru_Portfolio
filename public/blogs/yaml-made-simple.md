@@ -1,4 +1,5 @@
 # YAML Made Simple: The Complete Beginner’s Guide
+
 ---
 
 If you’ve worked with **Ansible**, **Docker Compose**, or **Kubernetes**, you’ve definitely seen files ending with `.yml` or `.yaml`. That’s YAML - a clean, human-friendly way to describe configurations.
@@ -7,7 +8,7 @@ But for many beginners, YAML can feel tricky because of its strict indentation r
 
 This guide will take you from **YAML basics** to **advanced features** in one go - easy to read, easy to follow.
 
-### What is YAML?
+## What is YAML?
 
 YAML stands for “**YAML Ain’t Markup Language**”.
 It’s used to represent structured data in a way that is:
@@ -16,16 +17,16 @@ It’s used to represent structured data in a way that is:
 - **Widely adopted** - Ansible, Kubernetes, Docker, GitHub Actions, and more
 - **Flexible** - Works with lists, dictionaries, variables, and even loops (via tools like Ansible)
 
-### YAML Basics
+## YAML Basics
 
-#### 1. Key-Value Pairs
+### 1. Key-Value Pairs
 
 ```bash
 name: Ansible
 type: Automation Tool
 ```
 
-#### 2. Nested Data (Indentation Matters!)
+### 2. Nested Data (Indentation Matters!)
 
 ```bash
 server:
@@ -34,7 +35,7 @@ server:
 ```
 ⚠️ Always use spaces, never tabs.
 
-#### 3. Lists
+### 3. Lists
 
 ```bash
 languages:
@@ -43,7 +44,7 @@ languages:
   - Go
 ```
 
-#### 4. Dictionaries Inside Lists
+### 4. Dictionaries Inside Lists
 
 ```bash
 employees:
@@ -53,16 +54,16 @@ employees:
     role: Tester
 ```
 
-#### 5. Comments
+### 5. Comments
 
 ```bash
 # This is a comment
 app: MyApp
 ```
 
-### Advanced YAML Concepts
+## Advanced YAML Concepts
 
-#### 1. Variables
+### 1. Variables
 
 YAML itself doesn’t have “variables,” but tools like **Ansible** extend it.
 
@@ -86,7 +87,7 @@ Use them in playbooks:
         msg: "Deploying {{ app_name }} version {{ version }}"
 ```
 
-#### 2. Anchors & Aliases (Reuse Data)
+### 2. Anchors & Aliases (Reuse Data)
 
 YAML allows you to reuse values with **anchors (&)** and **aliases (*)** :
 
@@ -106,7 +107,7 @@ server2:
 
 Here, both servers inherit from default_settings.
 
-#### 3. Loops (via Ansible)
+### 3. Loops (via Ansible)
 
 Plain YAML doesn’t have loops, but Ansible lets you loop over lists.
 
@@ -127,7 +128,7 @@ Plain YAML doesn’t have loops, but Ansible lets you loop over lists.
 
 This will install `git`, `curl`, and `vim` one by one.
 
-#### 4. Conditionals (When)
+### 4. Conditionals (When)
 
 You can also apply conditions in YAML (Ansible style):
 
@@ -139,7 +140,7 @@ You can also apply conditions in YAML (Ansible style):
   when: ansible_os_family == "Debian"
 ```
 
-#### 5. Multi-Line Strings
+### 5. Multi-Line Strings
 
 ```bash
 description: |
@@ -147,7 +148,7 @@ description: |
   It keeps line breaks.
 ```
 
-#### 6. Boolean, Null, Numbers
+### 6. Boolean, Null, Numbers
 
 ```bash
 enabled: true
@@ -156,9 +157,9 @@ nothing: null
 count: 5
 ```
 
-### YAML in Action (Real Examples)
+## YAML in Action (Real Examples)
 
-#### ✅ Ansible Playbook
+### ✅ Ansible Playbook
 
 ```bash
 - name: Install Nginx
@@ -171,7 +172,7 @@ count: 5
         state: present
 ```
 
-#### ✅ Docker Compose
+### ✅ Docker Compose
 
 ```bash
 version: "3"
@@ -182,7 +183,7 @@ services:
       - "80:80"
 ```
 
-#### ✅ Kubernetes Deployment
+### ✅ Kubernetes Deployment
 
 ```bash
 apiVersion: apps/v1
@@ -206,7 +207,7 @@ spec:
             - containerPort: 8080
 ```
 
-### Common Mistakes to Avoid
+## Common Mistakes to Avoid
 
 - ❌ Using tabs instead of spaces (always use spaces).
 - ❌ Inconsistent indentation (stick to 2 or 4 spaces consistently).
@@ -216,7 +217,7 @@ spec:
 password: "My$ecret!"
 ```
 
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 YAML is the backbone of modern DevOps and cloud-native ecosystems. From **defining Ansible playbooks** to **deploying Kubernetes workloads** and **orchestrating containers with Docker Compose**, YAML is everywhere.
 

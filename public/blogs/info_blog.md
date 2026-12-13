@@ -1,7 +1,5 @@
 # Getting Started with DevOps
 
-*Published on August 18, 2025*
-
 DevOps is a set of practices that combines **software development (Dev)** and **IT operations (Ops)** to shorten the development lifecycle, improve quality, and automate workflows.  
 
 This guide will take you through the **first steps in DevOps**, focusing on **Linux, Vagrant, Docker**, and essential tools for modern automation.
@@ -31,6 +29,7 @@ Most DevOps tools run best on **Linux-based environments**. You can either:
 **Recommended Linux distribution:** Ubuntu 22.04 LTS  
 
 ### Installing Basic Packages
+
 ```bash
 sudo apt update
 sudo apt install -y git curl wget build-essential
@@ -61,9 +60,7 @@ _This is italic text_ [I'm an inline-style link](https://www.google.com)
 
 ~~Strikethrough~~
 
-
 ![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
-
 
 ```
 using System.IO.Compression;
@@ -83,8 +80,6 @@ namespace MyApplication
     }
 }
 ```
-
-
 
 | Tables        | Are           | Cool  |
 | ------------- |:-------------:| -----:|

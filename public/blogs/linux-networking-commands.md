@@ -1,15 +1,16 @@
 # 20 Essential Linux Networking Commands for Beginners
+
 ---
 
 Learn the Basics to Check, Fix, and Understand Your Network
 
-### 🌟 Introduction
+## 🌟 Introduction
 
 If you are new to Linux system administration or just getting started with networking, learning some basic commands will make your life much easier. These commands help you check network settings, test connections, transfer files, and even troubleshoot issues.
 
 In this guide, we'll go through **20 must-know networking commands** with simple explanations and examples so you can practice them right away.
 
-#### 1\. `ip a` (or `ifconfig`)
+### 1\. `ip a` (or `ifconfig`)
 
 **What it does:** Shows your computer's network interfaces and IP addresses.
 
@@ -21,7 +22,7 @@ ip a
 
 👉 Use this when you want to know **your system's IP address**.
 
-#### 2\. `ping`
+### 2\. `ping`
 
 **What it does:** Tests if another computer/website is reachable.
 
@@ -35,7 +36,7 @@ ping google.com
 ping -c 5 google.com
 ```
 
-#### 3\. `traceroute` (or `tracepath`)
+### 3\. `traceroute` (or `tracepath`)
 
 **What it does:** Shows the path your data takes to reach a server.
 
@@ -43,7 +44,7 @@ ping -c 5 google.com
 traceroute google.com
 ```
 
-#### `ss` (modern replacement for `netstat`)
+### `ss` (modern replacement for `netstat`)
 
 **What it does:** Lists active network connections and open ports.
 
@@ -55,7 +56,7 @@ ss -tuln
 
 👉 Great for checking which ports your system is listening on.
 
-#### 5\. `dig` (or `nslookup`)
+### 5\. `dig` (or `nslookup`)
 
 **What it does:** Checks DNS records of a website.
 
@@ -65,7 +66,7 @@ dig openai.com
 
 **Tip:** 👉 Use dig +short for a simple output.
 
-#### 6\. `hostname -I`
+### 6\. `hostname -I`
 
 **What it does:** Shows your system's IP address.
 
@@ -73,7 +74,7 @@ dig openai.com
 hostname -I
 ```
 
-#### 7. ip route
+### 7. ip route
 
 What it does: Displays the routing table (how your system sends traffic).
 
@@ -81,7 +82,7 @@ What it does: Displays the routing table (how your system sends traffic).
 ip route show
 ```
 
-#### 8\. `nmap`
+### 8\. `nmap`
 
 **What it does:** Scans networks to find live hosts and open ports.
 
@@ -93,7 +94,7 @@ nmap -sP 192.168.1.0/24
 
 **Warning:** Requires root; use responsibly.
 
-#### 9\. `curl` / `wget`
+### 9\. `curl` / `wget`
 
 **What it does:** Downloads data from a URL.
 
@@ -101,7 +102,7 @@ nmap -sP 192.168.1.0/24
 curl -I https://example.com
 ```
 
-#### 10\. `tcpdump`
+### 10\. `tcpdump`
 
 **Purpose:** Capture and analyze network packets.
 
@@ -111,7 +112,7 @@ tcpdump -i eth0
 
 **Tip:** 👉 Use filters (like `port 80`) to avoid too much output.
 
-#### 11\. `ethtool`
+### 11\. `ethtool`
 
 **What it does:** Shows details of a network card.
 
@@ -119,7 +120,7 @@ tcpdump -i eth0
 ethtool eth0
 ```
 
-#### 12\. `nmcli`
+### 12\. `nmcli`
 
 **What it does:** Manages connections using NetworkManager.
 
@@ -127,7 +128,7 @@ ethtool eth0
 nmcli device status
 ```
 
-#### 13\. `systemctl status ssh`
+### 13\. `systemctl status ssh`
 
 **What it does:** Checks if SSH service is running.
 
@@ -135,7 +136,7 @@ nmcli device status
 systemctl status ssh
 ```
 
-#### 14\. `ufw` (or `iptables`)
+### 14\. `ufw` (or `iptables`)
 
 **What it does:** Manages firewall rules.
 
@@ -149,7 +150,7 @@ iptables -L
 ufw status verbose
 ```
 
-#### 15\. `ip link`
+### 15\. `ip link`
 
 **What it does:** Shows details of all network interfaces.
 
@@ -157,7 +158,7 @@ ufw status verbose
 ip link show
 ```
 
-#### 16\. `netplan` (Ubuntu 18+)
+### 16\. `netplan` (Ubuntu 18+)
 
 **What it does:** Applies network configuration changes.
 
@@ -165,7 +166,7 @@ ip link show
 netplan apply
 ```
 
-#### 17\. `whois`
+### 17\. `whois`
 
 **What it does:** Shows info about domain ownership.
 
@@ -173,7 +174,7 @@ netplan apply
 whois openai.com
 ```
 
-#### 18\. `scp` / `rsync`
+### 18\. `scp` / `rsync`
 
 **What it does:** Copies files securely between computers.
 
@@ -181,7 +182,7 @@ whois openai.com
 scp file.txt user@server:/path
 ```
 
-#### 19\. `ip neigh` (or `arp`)
+### 19\. `ip neigh` (or `arp`)
 
 **What it does:** Displays the ARP table (nearby devices).
 
@@ -189,7 +190,7 @@ scp file.txt user@server:/path
 ip neigh
 ```
 
-#### 20\. `nc` (netcat)
+### 20\. `nc` (netcat)
 
 **What it does:** Checks open ports or creates quick TCP connections.
 
@@ -199,6 +200,6 @@ nc -zv example.com 80
 
 **Tip:** 👉 Can also be used as a simple server or client.
 
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 These 20 commands are the **building blocks of Linux networking**. As a beginner, don't worry about memorizing everything at once---just start practicing one by one. Over time, you'll naturally remember the most useful ones and feel more confident troubleshooting or managing networks.

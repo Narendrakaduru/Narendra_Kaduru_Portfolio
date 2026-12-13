@@ -1,11 +1,12 @@
 # Building a Multi-VM Lab Environment with Vagrant
+
 ---
 
 When working in DevOps, cloud, or systems engineering, you often need **multiple servers** to simulate production-like environments. Instead of spinning up expensive cloud resources, you can use **Vagrant + VirtualBox** to quickly create a cluster of VMs on your laptop.
 
 In this guide, we’ll build a **multi-VM lab** with Ubuntu and Windows machines, provisioned automatically with shell scripts.
 
-### 🔧 What is Vagrant?
+## 🔧 What is Vagrant?
 
 Vagrant is an **open-source tool** for building and managing virtual machine environments. It uses simple configuration files (Vagrantfile) and providers like VirtualBox, VMware, or Hyper-V.
 
@@ -15,12 +16,12 @@ With Vagrant, you can:
 - Automate provisioning (e.g., install Docker, configure users)
 - Reproduce environments across different machines
 
-### Prerequisites
+## Prerequisites
 
 - VirtualBox
 - Vagrant
 
-### Multi-VM Setup
+## Multi-VM Setup
 
 We’ll define 4 servers:
 
@@ -35,7 +36,7 @@ Each server has:
 - A hostname (like vldocsrv091)
 - VirtualBox customizations (memory, CPU, clipboard, VRAM, etc.)
 
-### Vagrantfile
+## Vagrantfile
 
 Here’s a simplified version of the Vagrantfile for multiple VMs:
 
@@ -108,7 +109,7 @@ vagrant up srv1
 vagrant ssh srv1
 ```
 
-### 🌐 Networking
+## 🌐 Networking
 
 We’re using public_network with static IPs, so VMs are accessible from the host machine (and other devices on the same LAN). Example:
 
@@ -121,13 +122,13 @@ You can ssh into them directly:
 ssh vagrant@192.168.1.91
 ```
 
-### 🚀 Why Use Multi-VM Vagrant?
+## 🚀 Why Use Multi-VM Vagrant?
 
 - **Learning & Labs** - Create a small Kubernetes cluster, test Ansible playbooks, or practice DevOps tools
 - **CI/CD Testing** - Reproduce production-like setups locally
 - **Consistency** - Same configuration on any machine, anywhere
 
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 With Vagrant, setting up 10+ servers locally is just a matter of a few lines of Ruby in a Vagrantfile. You can create Linux, Windows, and Desktop environments side by side, fully provisioned with Docker and custom users - perfect for DevOps labs, testing, and development.
 

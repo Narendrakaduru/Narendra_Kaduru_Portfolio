@@ -4,8 +4,7 @@ When working with *Vagrant*, provisioning is one of the key features that makes 
 
 The File Provisioner helps you *copy files and directories* from your host machine to the guest VM. This is useful when you need to transfer configuration files, scripts, application code, or any resources that your VM setup requires.
 
-
-### What is Vagrant File Provisioner?
+## What is Vagrant File Provisioner?
 
 The File Provisioner copies files or directories from the host (your local system) to the guest VM (the machine managed by Vagrant). It’s handy when you want to:
 
@@ -19,7 +18,7 @@ The File Provisioner copies files or directories from the host (your local syste
 
 Unlike synced folders (which create a two-way sync between host and guest), the File Provisioner does a one-time copy during provisioning.
 
-### Example: Copying a File
+## Example: Copying a File
 
 Here’s a simple Vagrantfile that copies a single file:
 
@@ -39,7 +38,7 @@ In this example:
 
 When you run vagrant up, the file is automatically transferred.
 
-### Example: Copying a Directory
+## Example: Copying a Directory
 
 You can also copy entire directories:
 
@@ -57,7 +56,7 @@ Here:
 - The local `configs/` folder is copied into `/home/vagrant/configs` inside the VM.
 - Great for moving configuration sets, scripts, or application files.
 
-### Combining File and Shell Provisioners
+## Combining File and Shell Provisioners
 
 A common pattern is to first copy a script or config file into the VM using the File Provisioner, and then run it with the Shell Provisioner.
 
@@ -73,12 +72,12 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-### This way:
+## This way:
 
 - setup.sh is moved from your host to the VM.
 - Then it’s executed inside the VM to configure software or services.
 
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 The Vagrant File Provisioner is a simple but powerful way to move files and directories from your host machine into your guest VM. Whether you’re transferring scripts, configuration files, or small resources, this provisioner helps automate VM setup efficiently.
 

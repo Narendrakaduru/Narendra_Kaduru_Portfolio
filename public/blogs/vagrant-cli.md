@@ -1,10 +1,11 @@
 # Vagrant Command-Line Interface
+
 ---
 This quick tutorial is going to cover about *Vagrant Command-Line interface* through which almost all interaction with Vagrant is done.
 
-### 1. Common Vagrant Commands
+## 1. Common Vagrant Commands
 
-#### 1.1. Get Vagrant version
+### 1.1. Get Vagrant version
 
 ```bash
 vagrant --version
@@ -24,7 +25,7 @@ Vagrant 2.4.6
 
 These commands also can be to check whether Vagrant is ready to work in our environment or not.
 
-#### 1.2. Get status of all Vagrant machines
+### 1.2. Get status of all Vagrant machines
 
 ```bash
 vagrant global-status
@@ -46,13 +47,13 @@ To prune all invalid machines, we can use the command with -prune option:
 vagrant global-status --prune
 ```
 
-#### 1.3. Add a box
+### 1.3. Add a box
 
 ```text
 vagrant box add ADDRESS
 ```
 
-##### 1.3.1. A shorthand name of box
+#### 1.3.1. A shorthand name of box
 
 If we start the VM, Vagrant will download the box from the [public catalog of available Vagrant images](https://portal.cloud.hashicorp.com/vagrant/discover)
 
@@ -60,19 +61,19 @@ If we start the VM, Vagrant will download the box from the [public catalog of av
 vagrant box add bento/ubuntu-22.04
 ```
 
-##### 1.3.2. Add a remote box specified by URL
+#### 1.3.2. Add a remote box specified by URL
 
 ```bash
 vagrant box add https://portal.cloud.hashicorp.com/vagrant/discover/bento/ubuntu-22.04
 ```
 
-##### 1.3.3. Add a local box
+#### 1.3.3. Add a local box
 
 ```bash
 vagrant box add jfrog file:///D:/Vagrant/Boxes/boxes/artifactory.box
 ```
 
-#### 1.4. Remove a box
+### 1.4. Remove a box
 
 ```bash
 vagrant box remove bento/ubuntu-22.04
@@ -94,25 +95,23 @@ drifty/ionic-android                   (virtualbox, 0.1.1)
 gusztavvargadr/ubuntu-desktop-2204-lts (virtualbox, 2506.0.0, (amd64))
 ```
 
-##### 1.4.1. Remove a box with shorthand name
+#### 1.4.1. Remove a box with shorthand name
 
 ```bash
 vagrant box remove bento/ubuntu-22.04
 ```
 
-##### 1.4.2. Remove a box with specific version
+#### 1.4.2. Remove a box with specific version
 
 ```bash
 vagrant box remove bento/ubuntu-22.04 -box-version=202206.13.0
 ```
 
-
-
-### 2. Vagrant commands used for boxes
+## 2. Vagrant commands used for boxes
 
 This section covers some basic Vagrant commands that can be used to manage Vagrant boxes.
 
-#### 2.1. List all boxes
+### 2.1. List all boxes
 
 We may need to list all the boxes on our PCs, even just to know the names.
 
@@ -128,11 +127,11 @@ drifty/ionic-android                   (virtualbox, 0.1.1)
 gusztavvargadr/ubuntu-desktop-2204-lts (virtualbox, 2506.0.0, (amd64))
 ```
 
-### 3. Vagrant commands  used for virtual machines
+## 3. Vagrant commands  used for virtual machines
 
 This section list all Vagrant commands that can be used to manage Vagrant virtual machines which were created from Vagrant Boxes.
 
-#### 3.1. Initialize a new VM
+### 3.1. Initialize a new VM
 
 ```bash
 vagrant init bento/ubuntu-22.04
@@ -148,7 +147,7 @@ end
 
 When we start Vagrant in this directory, Vagrant will download the box: bento/ubuntu-22.04 from the internet to local and use it as the image of the VM.
 
-#### 3.2. Start a VM
+### 3.2. Start a VM
 
 ```bash
 vagrant up
@@ -173,7 +172,7 @@ tualbox
     default: Progress: 0% (Rate: 0/s, Estimated time remaining: --:--:--):--)
 ```
 
-#### 3.3. Get state of a VM
+### 3.3. Get state of a VM
 
 ```bash	
 vagrant status
@@ -181,13 +180,13 @@ vagrant status
 
 The above command reports the state of a machine in the current directory.
 
-#### 3.4. SSH to a VM
+### 3.4. SSH to a VM
 
 ```bash	
 vagrant ssh
 ```
 
-#### 3.5. Shutdown the VM
+### 3.5. Shutdown the VM
 
 Simply go to the folder has the Vagrantfile and issue below command
 
@@ -195,8 +194,7 @@ Simply go to the folder has the Vagrantfile and issue below command
 vagrant halt
 ```
 
-#### 3.6. Destroy the VM
-
+### 3.6. Destroy the VM
 
 ```bash	
 vagrant destroy
@@ -204,7 +202,7 @@ vagrant destroy
 
 This command will stop the VM and destroy all resources that were created during the machine creation process.
 
-#### 3.7. Suspend a VM
+### 3.7. Suspend a VM
 
 ```bash	
 vagrant suspend
@@ -212,8 +210,7 @@ vagrant suspend
 
 The command will suspend the VM and remember its state.
 
-#### 3.8. Resume a VM
-
+### 3.8. Resume a VM
 
 ```bash	
 vagrant resume
@@ -221,7 +218,7 @@ vagrant resume
 
 The above Vagrant command will resume a suspended machine. Note that the *vagrant up* command will work the same in this case.
 
-#### 3.9. Reload a VM
+### 3.9. Reload a VM
 
 ```bash	
 vagrant reload
@@ -234,6 +231,6 @@ vagrant halt
 vagrant up
 ```
 
-### 4. Conclusions
+## 4. Conclusions
 
 The tutorial has shown us about Vagrant Command-Line Interface which can be used to interact with Vagrant.

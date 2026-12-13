@@ -1,9 +1,10 @@
 # Ansible Roles & Galaxy: Structuring and Reusing Automation 🔄⭐
+
 ---
 
 As your playbooks grow, managing them in one file becomes messy. That's where **Roles** step in. Roles help you break automation into reusable, well-structured components. And with **Ansible Galaxy**, you can share or download pre-built roles, saving hours of effort.
 
-### Why Roles? 🤔
+## Why Roles? 🤔
 
 Roles are like **modules for playbooks**. Instead of repeating tasks across multiple projects, you can package tasks, handlers, templates, and variables neatly in a role.
 
@@ -14,7 +15,7 @@ Roles are like **modules for playbooks**. Instead of repeating tasks across mult
 -   Makes automation portable across teams and projects
 -   Works seamlessly with Ansible Galaxy
 
-### Role Directory Structure 📂
+## Role Directory Structure 📂
 
 When you create a role with `ansible-galaxy init`, you get a **standardized structure**. Here's what your project looks like:
 
@@ -46,7 +47,7 @@ ansible-galaxy-roles
 
 This structure ensures your automation is modular and reusable.
 
-### Creating a Role 🛠️
+## Creating a Role 🛠️
 
 To generate the skeleton:
 
@@ -54,9 +55,9 @@ To generate the skeleton:
 ansible-galaxy init nginx_role
 ```
 
-### Example: Nginx Role 🚀
+## Example: Nginx Role 🚀
 
-##### `tasks/main.yml`
+### `tasks/main.yml`
 
 ```yaml
 ---
@@ -74,7 +75,7 @@ ansible-galaxy init nginx_role
     enabled: true
 ```
 
-##### `handlers/main.yml`
+### `handlers/main.yml`
 
 ```yaml
 ---
@@ -84,7 +85,7 @@ ansible-galaxy init nginx_role
     state: restarted
 ```
 
-##### `templates/index.html.j2`
+### `templates/index.html.j2`
 
 ```yaml
 <html>
@@ -95,7 +96,7 @@ ansible-galaxy init nginx_role
 </html>
 ```
 
-##### `site.yml`
+### `site.yml`
 
 ```yaml
 ---
@@ -105,29 +106,30 @@ ansible-galaxy init nginx_role
     - nginx_role
 ```
 
-### ✅ **Outcome**:
+## ✅ **Outcome**:
 
 -   Installs Nginx
 -   Ensures it runs as a service
 -   Deploys a custom homepage from the template
 -   Restarts Nginx when config or template changes
 
-### Using Ansible Galaxy ⭐
+## Using Ansible Galaxy ⭐
 
 **Ansible Galaxy** is a public repository of roles. Instead of writing everything yourself, you can reuse battle-tested roles from the community.
 
-##### 1️⃣ Search for roles
+### 1️⃣ Search for roles
 
 ```bash
 ansible-galaxy search nginx
 ```
 
-##### 2️⃣ Install a role
+### 2️⃣ Install a role
 
 ```bash
 ansible-galaxy install geerlingguy.nginx
 ```
-##### 3️⃣ Use installed role
+
+### 3️⃣ Use installed role
 
 ```yaml
 - hosts: ubuntu
@@ -135,7 +137,7 @@ ansible-galaxy install geerlingguy.nginx
     - geerlingguy.nginx
 ```
 
-### Final Thoughts ✨
+## Final Thoughts ✨
 
 With **Roles**, your automation becomes modular, reusable, and easy to manage. Combine this with **Ansible Galaxy**, and you get access to thousands of pre-built roles, accelerating your automation journey.
 

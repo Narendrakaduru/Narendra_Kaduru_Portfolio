@@ -6,7 +6,7 @@ That’s where the Ansible Provisioner comes in.
 
 Ansible is a popular open-source automation tool that makes it easy to install software, configure systems, and orchestrate infrastructure with simple, human-readable YAML files. By combining Vagrant with Ansible, you can automate the entire setup of your VM in a clean, reusable way.
 
-### What is Vagrant Ansible Provisioner?
+## What is Vagrant Ansible Provisioner?
 
 The Ansible Provisioner in Vagrant runs an Ansible playbook against your VM during provisioning. This allows you to:
 
@@ -20,7 +20,7 @@ The Ansible Provisioner in Vagrant runs an Ansible playbook against your VM duri
 
 With Ansible, you define your configuration once and reuse it across multiple environments.
 
-### Requirements
+## Requirements
 
 - **Ansible installed on the host machine** (control node)
 
@@ -28,9 +28,9 @@ With Ansible, you define your configuration once and reuse it across multiple en
 
 - A playbook file (.yml) with the configuration instructions
 
-### Example: Simple Ansible Provisioning
+## Example: Simple Ansible Provisioning
 
-#### Project Structure
+### Project Structure
 
 ```text
 vagrant-ansible-provisioner/
@@ -38,7 +38,7 @@ vagrant-ansible-provisioner/
 └── playbook.yml
 ```
 
-#### Vagrantfile
+### Vagrantfile
 
 ```bash
 Vagrant.configure("2") do |config|
@@ -51,7 +51,7 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-#### playbook.yml
+### playbook.yml
 
 ```bash
 ---
@@ -82,8 +82,7 @@ In this example:
 
 - Ensures the service is enabled and running.
 
-
-### Running Provisioners
+## Running Provisioners
 
 When you bring up your VM:
 
@@ -99,7 +98,7 @@ vagrant provision
 
 Ansible will automatically apply the playbook to configure the VM.
 
-### Benefits of Using Ansible with Vagrant
+## Benefits of Using Ansible with Vagrant
 
 - ✅ Clean, reusable, and version-controlled configuration
 - ✅ Scales better than shell scripts
@@ -109,7 +108,7 @@ Ansible will automatically apply the playbook to configure the VM.
 - ❌ Requires Ansible installed on the host
 - ❌ Slightly more setup than basic shell provisioning
 
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 The Vagrant Ansible Provisioner is a powerful way to bring automation and consistency to your VM environments. Instead of long shell scripts, you can use Ansible playbooks that are easier to read, maintain, and reuse.
 

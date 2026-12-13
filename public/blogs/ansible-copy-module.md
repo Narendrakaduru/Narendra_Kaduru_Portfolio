@@ -1,4 +1,5 @@
 # Copying Files Across Servers with Ansible Copy Module 📂
+
 ---
 
 Managing files is one of the most common tasks in server administration. Whether you're deploying configuration files, distributing scripts, or updating application assets, you need a reliable and repeatable way to copy files across multiple servers.
@@ -7,7 +8,7 @@ Traditionally, you might use tools like **scp** or **rsync**, but these require 
 
 The **`ansible.builtin.copy` module** provides a simple, automated, and idempotent way to manage files across servers, making your automation predictable and consistent.
 
-### What is the Ansible Copy Module?
+## What is the Ansible Copy Module?
 
 The **Ansible copy module** is used to transfer files from your **control node (local machine)** to **managed nodes (remote servers)**. It's simple yet powerful, and ensures automation stays reliable and repeatable.
 
@@ -20,7 +21,7 @@ Key features:
 
 👉 In short, using the copy module is a **best-practice** alternative to `scp` or manual transfers, ensuring consistency and automation.
 
-### Basic Syntax
+## Basic Syntax
 
 ```yaml
 - name: Copy a file to remote server
@@ -32,7 +33,7 @@ Key features:
     mode: '0644'
 ```
 
-### Parameters explained:
+## Parameters explained:
 
 | Parameter | Description |
 | --- | --- |
@@ -44,10 +45,9 @@ Key features:
 | `content` | Inline text instead of a file |
 | `backup` | Backup existing file before replacing |
 
+## Real-Time Examples
 
-### Real-Time Examples
-
-##### 1️⃣ Copy a Configuration File
+### 1️⃣ Copy a Configuration File
 
 ```yaml
 - name: Deploy Nginx configuration
@@ -65,7 +65,7 @@ Key features:
 
 ✅ Ensures all web servers have the same config file with the right permissions.
 
-##### 2️⃣ Copy Inline Content
+### 2️⃣ Copy Inline Content
 
 Instead of a file, you can provide content directly:
 
@@ -84,7 +84,7 @@ Instead of a file, you can provide content directly:
 
 ✅ Useful for quick configuration files or text banners.
 
-##### 3️⃣ Backup Before Overwriting
+### 3️⃣ Backup Before Overwriting
 
 ```yaml
 - name: Copy with backup enabled
@@ -99,7 +99,7 @@ Instead of a file, you can provide content directly:
 
 ✅ Keeps a backup of the existing file before replacing it.
 
-##### 4️⃣ Setting Permissions
+### 4️⃣ Setting Permissions
 
 ```yaml
 - name: Copy script with executable permission
@@ -114,7 +114,7 @@ Instead of a file, you can provide content directly:
 
 ✅ Ensures the script is copied with execute permission.
 
-##### 5️⃣ Copy Files to Multiple Hosts
+### 5️⃣ Copy Files to Multiple Hosts
 
 Since Ansible is multi-host by design, you can copy files to many servers at once:
 
@@ -131,7 +131,7 @@ Since Ansible is multi-host by design, you can copy files to many servers at onc
 
 ✅ Makes it easy to distribute SSH keys or common files across all nodes.
 
-##### 6️⃣ Using `remote_src` for Remote-to-Remote Copies
+### 6️⃣ Using `remote_src` for Remote-to-Remote Copies
 
 By default, the `copy` module looks for files **on your local Ansible control node** and transfers them to the remote server. But sometimes, the file is **already present on the remote host** (e.g., downloaded or generated there). That's where `remote_src` comes in.
 
@@ -174,7 +174,7 @@ By default, the `copy` module looks for files **on your local Ansible control no
 -   Use **`remote_src: no` (default)** when the file lives on your local machine.
 -   Use **`remote_src: yes`** when the file already exists on the target system.
 
-##### 7️⃣ Handling Symlinks with `follow`
+### 7️⃣ Handling Symlinks with `follow`
 
 When working with configuration files, you may encounter **symbolic links (symlinks)** instead of actual files. The `follow` option in the **copy module** controls whether Ansible should copy the **real file** or the **symlink itself**.
 
@@ -217,19 +217,19 @@ When working with configuration files, you may encounter **symbolic links (symli
 -   Use `follow: yes` (default) if you want the **actual file**.
 -   Use `follow: no` if you want to **preserve the symlink** itself.
 
-### Copy vs Template
+## Copy vs Template
 
 -   Use **copy** → when you just need to copy static files.
 -   Use **template** → when files need variables (`{{ }}`) or dynamic rendering with Jinja2.
 
-### 📝 Key Notes
+## 📝 Key Notes
 
 -   The `copy` module is **idempotent** -- files are updated only if changes occur.
 -   Always define **permissions (mode)** for sensitive files (e.g., SSH keys).
 -   Use `backup: yes` for critical files.
 -   Use `template` instead of `copy` when variables or logic are needed.
 
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 The Ansible Copy Module is one of the simplest yet most powerful tools for automation engineers. By ensuring consistency, correct permissions, and idempotency, it removes the risks of manual file transfers and makes large-scale file management easy.
 

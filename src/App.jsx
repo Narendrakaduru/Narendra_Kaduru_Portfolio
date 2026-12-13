@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { HelmetProvider, Helmet } from "@dr.pogodin/react-helmet";
+import { HelmetProvider } from "@dr.pogodin/react-helmet";
 import { MotionConfig } from "motion/react";
 import usePageTracking from "./hooks/usePageTracking";
 
@@ -51,37 +51,6 @@ function App() {
       <HelmetProvider>
         <PageTracker />
         <ScrollManager />
-
-        <Helmet>
-          <meta property="og:title" content="Narendra Kaduru - DevOps, Cloud & DevSecOps Engineer" />
-          <meta
-            property="og:description"
-            content="Senior Software Engineer & DevOps Architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms."
-          />
-          <meta
-            property="og:image"
-            content="https://narendra-kaduru.netlify.app/preview.png"
-          />
-          <meta
-            property="og:url"
-            content="https://narendra-kaduru.netlify.app/"
-          />
-          <meta property="og:type" content="website" />
-
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content="Narendra Kaduru - DevOps, Cloud & DevSecOps Engineer" />
-          <meta
-            name="twitter:description"
-            content="Senior Software Engineer & DevOps Architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms."
-          />
-          <meta
-            name="twitter:image"
-            content="https://narendra-kaduru.netlify.app/preview.png"
-          />
-
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-          <title>Narendra Kaduru | DevOps, Cloud & DevSecOps Engineer</title>
-        </Helmet>
 
         <Suspense fallback={<RouteFallback />}>
           <Routes>

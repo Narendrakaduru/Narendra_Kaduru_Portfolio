@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef } from "react";
+import { Helmet } from "@dr.pogodin/react-helmet";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "../Navbar/Navbar";
@@ -70,6 +71,42 @@ function Home() {
 
   return (
     <>
+      <Helmet>
+        <title>Narendra Kaduru | DevOps, Cloud & DevSecOps Engineer</title>
+        <meta
+          name="description"
+          content="Senior Software Engineer & DevOps Architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms."
+        />
+        <link rel="canonical" href="https://narendra-kaduru.netlify.app/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Narendra Kaduru" />
+        <meta
+          property="og:title"
+          content="Narendra Kaduru - DevOps, Cloud & DevSecOps Engineer"
+        />
+        <meta
+          property="og:description"
+          content="Senior Software Engineer & DevOps Architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms."
+        />
+        <meta property="og:url" content="https://narendra-kaduru.netlify.app/" />
+        <meta
+          property="og:image"
+          content="https://narendra-kaduru.netlify.app/preview.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Narendra Kaduru - DevOps, Cloud & DevSecOps Engineer"
+        />
+        <meta
+          name="twitter:description"
+          content="Senior Software Engineer & DevOps Architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms."
+        />
+        <meta
+          name="twitter:image"
+          content="https://narendra-kaduru.netlify.app/preview.png"
+        />
+      </Helmet>
       <OpticalCursorField />
       <a href="#main-content" className="sr-only-focusable">
         Skip to main content

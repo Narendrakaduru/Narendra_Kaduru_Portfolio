@@ -1,4 +1,5 @@
 # Ansible Archive vs Unarchive: Automating Compression & Extraction 📦📂
+
 ---
 
 File compression and extraction are everyday tasks in system administration --- whether you're **backing up configs, packaging applications, or deploying releases**. Instead of manually running `tar`, `gzip`, or `unzip` commands, Ansible provides two purpose-built modules:
@@ -8,15 +9,14 @@ File compression and extraction are everyday tasks in system administration --- 
 
 Think of them as **pack vs unpack** in your automation toolkit.
 
-
-### 🔑 Quick Difference
+## 🔑 Quick Difference
 
 -   **Archive**: Create `.tar`, `.gz`, `.bz2`, `.xz`, or `.zip` files.
 -   **Unarchive**: Extract contents from those files.
 
 In short: **Archive = Backup/Package → Unarchive = Deploy/Restore**.
 
-### 📊 Archive vs Unarchive Comparison
+## 📊 Archive vs Unarchive Comparison
 
 | Feature | `archive` | `unarchive` |
 | --- | --- | --- |
@@ -28,10 +28,9 @@ In short: **Archive = Backup/Package → Unarchive = Deploy/Restore**.
 | **Remote handling** | Creates archives directly on remote hosts | Can extract from control node or from files already on remote |
 | **Use cases** | Backups, packaging, log archives | Deployments, restores, config extraction |
 
-### Archive Module 📦
+## Archive Module 📦
 
-
-#### 🔹 What is the Archive Module?
+### 🔹 What is the Archive Module?
 
 The **archive** module compresses files or directories on a remote host.\
 It's the reverse of **unarchive**, designed for **backups, packaging, and transfers**.
@@ -42,7 +41,7 @@ It's the reverse of **unarchive**, designed for **backups, packaging, and transf
 -   Package applications before deployment.
 -   Compress large directories for efficient transfer.
 
-##### Key Benefits
+#### Key Benefits
 
 ✅ Supports multiple formats (`tar`, `gz`, `bz2`, `xz`, `zip`).\
 ✅ Idempotent --- archives are only recreated if files change.\
@@ -50,7 +49,7 @@ It's the reverse of **unarchive**, designed for **backups, packaging, and transf
 ✅ Saves storage and bandwidth.\
 ✅ Works natively on remote servers (no manual `scp`).
 
-##### Basic Example: Create a Tarball
+#### Basic Example: Create a Tarball
 
 ```yaml
 - name: Archive /etc configs into tar.gz
@@ -62,7 +61,7 @@ It's the reverse of **unarchive**, designed for **backups, packaging, and transf
 
 👉 This creates `/tmp/etc-backup.tar.gz` containing all files under `/etc`.
 
-##### Archive with Remove Option
+#### Archive with Remove Option
 
 ```yaml
 - name: Archive logs and clean up originals
@@ -76,7 +75,7 @@ It's the reverse of **unarchive**, designed for **backups, packaging, and transf
 ✅ Compresses the logs.\
 ✅ Deletes the original log files after archiving.
 
-##### Create a Zip Archive
+#### Create a Zip Archive
 
 ```yaml
 - name: Package app into a zip file
@@ -88,7 +87,7 @@ It's the reverse of **unarchive**, designed for **backups, packaging, and transf
 
 👉 Ideal for systems or environments where `.zip` is preferred.
 
-##### Exclude Files or Folders While Archiving
+#### Exclude Files or Folders While Archiving
 
 ```yaml
 - name: Archive app but exclude cache and temp files
@@ -109,24 +108,23 @@ It's the reverse of **unarchive**, designed for **backups, packaging, and transf
 
 👉 Perfect when you want a **clean backup or package** without clutter from temporary files, caches, or logs.
 
-##### Common Use Cases
+#### Common Use Cases
 
 1️⃣ Backing up `/etc`, `/home`, or `/var/log` directories.\
 2️⃣ Packaging web apps before deployment.\
 3️⃣ Archiving reports before sending to storage.\
 4️⃣ Compressing data sets for migration.
 
-##### Best Practices
+#### Best Practices
 
 ✔ Always specify `format` (`gz`, `bz2`, `xz`, or `zip`) to match your needs.\
 ✔ Use `remove: yes` only if you're certain originals can be safely deleted.\
 ✔ Store archives in `/tmp` or `/var/backups/`.\
 ✔ Combine with **unarchive** for end-to-end workflows (backup → restore).
 
+## Unarchive Module 📂
 
-### Unarchive Module 📂
-
-#### 🔹 What is the Unarchive Module?
+### 🔹 What is the Unarchive Module?
 
 The **unarchive** module extracts compressed files on remote servers.\
 Think of it as the reverse of the **archive** module
@@ -137,7 +135,7 @@ Think of it as the reverse of the **archive** module
 -   Extract configs and static assets.
 -   Install software from vendor archives.
 
-##### Key Benefits
+#### Key Benefits
 
 ✅ Supports multiple formats (`tar`, `zip`, `gz`, `bz2`).\
 ✅ Works with files from local control node **or** existing files on remote hosts.\
@@ -146,7 +144,7 @@ Think of it as the reverse of the **archive** module
 ✅ Supports checksum validation for file integrity.\
 ✅ Can apply ownership and permissions during extraction.
 
-##### Basic Example: Extract a Tarball
+#### Basic Example: Extract a Tarball
 
 ```yaml
 - name: Extract app archive to /opt directory
@@ -158,7 +156,7 @@ Think of it as the reverse of the **archive** module
 
 Here, `remote_src: yes` means the archive already exists on the remote host (`/tmp/app-release.tar.gz`).
 
-##### Copy and Extract in One Step
+#### Copy and Extract in One Step
 
 If the archive is on your **local control node**, Ansible can copy it and extract in a single task:
 
@@ -172,7 +170,7 @@ If the archive is on your **local control node**, Ansible can copy it and extrac
 
 👉 Perfect for deploying builds directly from your laptop or CI/CD pipeline.
 
-##### Extract with Permissions
+#### Extract with Permissions
 
 ```yaml
 - name: Extract configs with proper ownership
@@ -186,7 +184,7 @@ If the archive is on your **local control node**, Ansible can copy it and extrac
 
 Ensures extracted files are owned and accessible as expected.
 
-##### How `extra_opts` Works
+#### How `extra_opts` Works
 
 -   If the archive is a **tarball** → options are passed to the `tar` command.
 -   If the archive is a **zip** → options are passed to the `unzip` command.
@@ -209,21 +207,21 @@ Extract Only Specific Directory from Archive
 👉 In short:\
 `extra_opts` = **pass extra arguments to tar/unzip** for advanced extraction control.
 
-##### Common Use Cases
+#### Common Use Cases
 
 1️⃣ Deploying pre-packaged applications (WordPress, Tomcat, etc.).\
 2️⃣ Extracting SSL certificates into `/etc/ssl/`.\
 3️⃣ Distributing reports or logs packed as `.tar.gz` or `.zip`.\
 4️⃣ Installing third-party software from vendor archives.
 
-##### Best Practices
+#### Best Practices
 
 ✔ Use `remote_src: yes` when the archive is already present on the remote host (saves bandwidth).\
 ✔ Always use `checksum` in production for integrity.\
 ✔ Combine with **get_url** or **copy** module for downloading/distributing archives.\
 ✔ Run with `become: yes` when writing to system directories.
 
-### 🚀 Putting It All Together
+## 🚀 Putting It All Together
 
 - **Archive** = Backup, package, compress  
 - **Unarchive** = Restore, deploy, extract  

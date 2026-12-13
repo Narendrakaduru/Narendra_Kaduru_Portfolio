@@ -1,11 +1,12 @@
 # A Systematic Approach to Server Naming Conventions
+
 ---
 
 In any IT infrastructure, a consistent server naming convention is critical for quick identification, streamlined management, and easier troubleshooting. A good naming convention encodes key details about the server directly into its name, helping teams immediately understand the system’s purpose, location, and type.
 
 This guide outlines a standardized naming format used in enterprise environments.
 
-### Naming Format
+## Naming Format
 
 Sample:
 
@@ -19,9 +20,9 @@ This name is structured as:
 [Physical/Virtual][OS Brand][Device Function][Device Number]
 ```
 
-### Components
+## Components
 
-#### 1. Physical or Virtual
+### 1. Physical or Virtual
 
 - P - Physical
 
@@ -29,8 +30,7 @@ This name is structured as:
 
 This helps quickly identify whether a server is deployed on bare-metal hardware or a virtualized environment.
 
-#### 2. OS Brand
-
+### 2. OS Brand
 
 | Code | OS / Device Type        |
 |------|--------------------------|
@@ -47,7 +47,7 @@ This helps quickly identify whether a server is deployed on bare-metal hardware 
 | W    | Windows                 |
 | X    | Force 10                |
 
-#### 3. Device Functions
+### 3. Device Functions
 
 | Code   | Description                     |
 |--------|---------------------------------|
@@ -70,14 +70,13 @@ This helps quickly identify whether a server is deployed on bare-metal hardware 
 | UPS    | Uninterruptible Power Supply    |
 | WEBSRV | Web Server                      |
 
-
-#### 4. Device Number
+### 4. Device Number
 
 A three-digit number uniquely identifies the device that matches the first three parts of the naming scheme.
 
 Example: 003 means this is the third instance of this type of server.
 
-### Example Breakdown
+## Example Breakdown
 
 ```text
 PWAPPSRV003
@@ -94,8 +93,7 @@ PWAPPSRV003
 This indicates:
 👉 The third physical Windows-based Application Server in the environment.
 
-
-### Benefits of Naming Convention
+## Benefits of Naming Convention
 
 - Consistency - Easy to read and understand across teams.
 
@@ -105,10 +103,8 @@ This indicates:
 
 - Troubleshooting - Helps identify roles, platforms, and functions instantly.
 
-
 This format can be applied across different environments (on-prem, cloud, hybrid) to keep your infrastructure organized and predictable.
 
-
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 Establishing a clear server naming convention ensures consistency, easier management, and faster troubleshooting across the infrastructure. By standardizing codes for OS/Device types and Server roles, administrators and engineers can quickly identify a system’s purpose and platform at a glance. This reduces confusion, improves communication between teams, and supports scalability as the environment grows.
