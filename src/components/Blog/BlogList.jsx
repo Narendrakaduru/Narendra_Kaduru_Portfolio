@@ -38,6 +38,42 @@ const BlogList = () => {
     <>
       <Helmet>
         <title>Notes From the Engineering Floor | Narendra Kaduru</title>
+        <meta
+          name="description"
+          content="Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization."
+        />
+        <link
+          rel="canonical"
+          href="https://narendra-kaduru.netlify.app/blogs"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Narendra Kaduru" />
+        <meta
+          property="og:title"
+          content="Notes From the Engineering Floor | Narendra Kaduru"
+        />
+        <meta
+          property="og:description"
+          content="Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization."
+        />
+        <meta property="og:url" content="https://narendra-kaduru.netlify.app/blogs" />
+        <meta
+          property="og:image"
+          content="https://narendra-kaduru.netlify.app/preview.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Notes From the Engineering Floor | Narendra Kaduru"
+        />
+        <meta
+          name="twitter:description"
+          content="Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization."
+        />
+        <meta
+          name="twitter:image"
+          content="https://narendra-kaduru.netlify.app/preview.png"
+        />
       </Helmet>
       <Navbar />
 

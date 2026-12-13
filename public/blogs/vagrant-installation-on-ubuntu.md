@@ -6,7 +6,8 @@ In this guide, we’ll walk you through installing **Vagrant on Ubuntu (20.04/22
 
 ---
 
-### ✅ Prerequisites
+## ✅ Prerequisites
+
 Before you start, ensure you have:
 - A system running Ubuntu 20.04/22.04
 - A user account with **sudo** privileges
@@ -14,7 +15,8 @@ Before you start, ensure you have:
 
 ---
 
-### Step 1: Update Your System
+## Step 1: Update Your System
+
 It’s always best to update your package lists before installing new software:
 
 ```bash
@@ -23,7 +25,8 @@ sudo apt update && sudo apt upgrade -y
 
 ---
 
-### Step 2: Install Dependencies
+## Step 2: Install Dependencies
+
 Vagrant requires some basic dependencies. Install them with:
 
 ```bash
@@ -32,7 +35,8 @@ sudo apt install -y curl gnupg software-properties-common
 
 ---
 
-### Step 3: Add HashiCorp GPG Key & Repository
+## Step 3: Add HashiCorp GPG Key & Repository
+
 HashiCorp provides an official repository for Vagrant. Add the GPG key:
 
 ```bash
@@ -53,7 +57,8 @@ sudo apt update
 
 ---
 
-### Step 4: Install Vagrant
+## Step 4: Install Vagrant
+
 Now install Vagrant:
 
 ```bash
@@ -62,7 +67,8 @@ sudo apt install vagrant -y
 
 ---
 
-### Step 5: Verify Installation
+## Step 5: Verify Installation
+
 Check if Vagrant was installed successfully:
 
 ```bash
@@ -77,7 +83,8 @@ Vagrant 2.4.1
 
 ---
 
-### Step 6: (Optional) Install a Provider
+## Step 6: (Optional) Install a Provider
+
 Vagrant itself needs a provider. The most common one is **VirtualBox**:
 
 ```bash
@@ -86,7 +93,8 @@ sudo apt install virtualbox -y
 
 ---
 
-### Step 7: Test Vagrant Setup
+## Step 7: Test Vagrant Setup
+
 Create a test project:
 
 ```bash
@@ -109,7 +117,8 @@ vagrant halt
 
 ---
 
-### 🎯 Conclusion
+## 🎯 Conclusion
+
 That’s it! You’ve successfully installed Vagrant on Ubuntu. You can now use it to create reproducible development environments, test configurations, or experiment with different OS setups easily.  
 
 👉 In future blogs, we’ll cover **Vagrant with Docker provider**, **multi-machine Vagrantfiles**, and **provisioning with Ansible**.  

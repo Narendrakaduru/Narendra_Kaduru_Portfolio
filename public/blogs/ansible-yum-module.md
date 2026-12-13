@@ -4,11 +4,11 @@ When working with **RHEL-based systems** like **CentOS, Rocky Linux, AlmaLinux**
 
 In this guide, we’ll cover the basics, parameters, and real-world usage examples of the **Ansible** `yum` **module**.
 
-### Why Use the yum Module?
+## Why Use the yum Module?
 
 Instead of manually running commands like `yum install nginx -y`, you can use Ansible to ensure packages are always installed, updated, or removed consistently across multiple servers. This is **idempotent automation** - you declare the state you want, and Ansible makes it happen.
 
-### Common Parameters of the yum Module  
+## Common Parameters of the yum Module
 
 | Parameter        | Description                               | Example          |
 |------------------|-------------------------------------------|------------------|
@@ -19,8 +19,9 @@ Instead of manually running commands like `yum install nginx -y`, you can use An
 | disablerepo      | Disable specific repositories during task | base             |
 | disable_gpg_check| Ignore GPG signature check                | yes              |
 
-### Examples
-#### 1.  Install a Package
+## Examples
+
+### 1.  Install a Package
 
 ```bash
 - name: Install nginx on CentOS
@@ -29,7 +30,7 @@ Instead of manually running commands like `yum install nginx -y`, you can use An
     state: present
 ```
 
-#### 2. Install Multiple Packages
+### 2. Install Multiple Packages
 
 ```bash
 - name: Install multiple packages
@@ -41,7 +42,7 @@ Instead of manually running commands like `yum install nginx -y`, you can use An
     state: present
 ```
 
-#### 3. Remove a Package
+### 3. Remove a Package
 
 ```bash
 - name: Remove nginx
@@ -50,7 +51,7 @@ Instead of manually running commands like `yum install nginx -y`, you can use An
     state: absent
 ```
 
-#### 4. Update a Package to Latest Version
+### 4. Update a Package to Latest Version
 
 ```bash
 - name: Update git to the latest version
@@ -59,7 +60,7 @@ Instead of manually running commands like `yum install nginx -y`, you can use An
     state: latest
 ```
 
-#### 5. Update All Packages
+### 5. Update All Packages
 
 ```bash
 - name: Update all packages
@@ -68,7 +69,7 @@ Instead of manually running commands like `yum install nginx -y`, you can use An
     state: latest
 ```
 
-#### 6. Install Package from a Specific Repo
+### 6. Install Package from a Specific Repo
 
 ```bash
 - name: Enable EPEL repository
@@ -82,9 +83,7 @@ Instead of manually running commands like `yum install nginx -y`, you can use An
     state: present
 ```
 
-
-
-### Best Practices
+## Best Practices
 
 - Always use update_cache: yes before large deployments to avoid stale metadata.
 - Use state: latest cautiously in production—it ensures packages are updated but might introduce unexpected changes.

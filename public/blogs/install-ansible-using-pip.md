@@ -1,9 +1,10 @@
 # Installing Ansible with Pip and Running Your First Commands
+
 ---
 
 Ansible is one of the most popular automation tools in DevOps. It helps you manage servers, deploy applications, and configure systems - all without logging in manually. In this guide, we’ll install **Ansible using pip**, configure it, and run our very first test command.
 
-### Step 1: Update System Packages
+## Step 1: Update System Packages
 
 Before installing Ansible, make sure your system is up to date:
 
@@ -11,7 +12,7 @@ Before installing Ansible, make sure your system is up to date:
 sudo apt update && sudo apt upgrade -y
 ```
 
-### Step 2: Install Pip
+## Step 2: Install Pip
 
 Note: Python will be pre installed on ubuntu you can check with:
 
@@ -25,7 +26,7 @@ Since Ansible is a Python-based tool, we’ll install it using pip:
 sudo apt install python3-pip -y
 ```
 
-### Step 3: Install Ansible with Pip
+## Step 3: Install Ansible with Pip
 
 Now install Ansible globally using pip:
 
@@ -33,7 +34,7 @@ Now install Ansible globally using pip:
 pip3 install ansible
 ```
 
-### Step 4: Update PATH
+## Step 4: Update PATH
 
 When installed with pip, Ansible binaries are stored inside `~/.local/bin`. To ensure the system finds them, add this path to your environment:
 
@@ -59,7 +60,7 @@ Check the installation:
 ansible --version
 ```
 
-### Step 5: Set Up Ansible Project Directory
+## Step 5: Set Up Ansible Project Directory
 
 Create a working directory for Ansible:
 
@@ -68,7 +69,7 @@ mkdir -p ~/ansible
 cd ~/ansible
 ```
 
-### Step 6: Configure Inventory
+## Step 6: Configure Inventory
 
 An inventory file tells Ansible which servers to manage. Let’s create one:
 
@@ -92,7 +93,7 @@ Here:
 - **localhost** is your control machine
 - **web group** contains two servers (192.168.1.100 and 192.168.1.93)
 
-### Step 7: Configure SSH Keys
+## Step 7: Configure SSH Keys
 
 To allow Ansible to connect without entering passwords every time, we use **SSH key authentication**.
 
@@ -110,7 +111,7 @@ That script creates a new user, sets up SSH keys, and configures sudo access aut
 
 🔑 Note: Replace `nani` with the username you want to create on your managed server.
 
-### Step 8: Configure Ansible Defaults
+## Step 8: Configure Ansible Defaults
 
 Create an `ansible.cfg` file to simplify configuration:
 
@@ -126,7 +127,7 @@ interpreter_python = auto_silent
 
 This disables host key prompts and lets Ansible detect Python automatically.
 
-### Step 9: Test the Setup
+## Step 9: Test the Setup
 
 Now let’s test connectivity to all hosts:
 

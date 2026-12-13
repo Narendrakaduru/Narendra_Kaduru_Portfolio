@@ -7,7 +7,8 @@ In this guide, we’ll explore how to use **Vagrant with the Docker provider** o
 
 ---
 
-### ✅ Prerequisites
+## ✅ Prerequisites
+
 Before you begin, make sure you have:
 - Ubuntu system (20.04/22.04) with sudo access  
 - [Docker installed](https://docs.docker.com/engine/install/ubuntu/) and running  
@@ -27,7 +28,8 @@ vagrant --version
 
 ---
 
-### Step 1: Create a Project Directory
+## Step 1: Create a Project Directory
+
 Make a new folder for your project:
 
 ```bash
@@ -37,7 +39,8 @@ cd vagrant_docker
 
 ---
 
-### Step 2: Initialize Vagrant with Docker Provider
+## Step 2: Initialize Vagrant with Docker Provider
+
 Initialize Vagrant with a basic config:
 
 ```bash
@@ -58,7 +61,8 @@ end
 
 ---
 
-### Step 3: Start the Docker Container with Vagrant
+## Step 3: Start the Docker Container with Vagrant
+
 Run:
 
 ```bash
@@ -69,7 +73,8 @@ This will pull the `ubuntu:20.04` Docker image if not already available and star
 
 ---
 
-### Step 4: SSH into the Container
+## Step 4: SSH into the Container
+
 You can connect to the container using:
 
 ```bash
@@ -80,7 +85,8 @@ This provides an interactive shell inside the running Docker container.
 
 ---
 
-### Step 5: Manage the Container
+## Step 5: Manage the Container
+
 - To stop the container:
 
 ```bash
@@ -95,7 +101,8 @@ vagrant destroy -f
 
 ---
 
-### Step 6: Using Custom Docker Images
+## Step 6: Using Custom Docker Images
+
 You can also use your own Docker images or ones from Docker Hub. Example:
 
 ```ruby
@@ -118,7 +125,8 @@ Now open **http://localhost:8080** in your browser — you’ll see Nginx runnin
 
 ---
 
-### 🎯 Conclusion
+## 🎯 Conclusion
+
 Using **Vagrant with Docker** is a powerful way to manage containerized environments consistently.  
 It gives you the simplicity of Docker with the provisioning and reproducibility of Vagrant.  
 

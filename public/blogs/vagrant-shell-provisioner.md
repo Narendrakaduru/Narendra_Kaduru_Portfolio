@@ -1,11 +1,12 @@
 # Getting Started with Vagrant Shell Provisioner
+
 ---
 
 When working with Vagrant, one of its most powerful features is **provisioning**-the ability to automatically configure your virtual machines (VMs) right after they are created. Provisioners help you install software, configure services, and automate setup tasks without having to manually log in to the VM.
 
 Among all provisioners that Vagrant supports, the **Shell Provisioner** is the simplest and most flexible. It allows you to run shell scripts or inline commands inside your VM during *vagrant up* or *vagrant provision*.
 
-### What is Vagrant Shell Provisioner?
+## What is Vagrant Shell Provisioner?
 
 The Shell Provisioner runs shell commands or scripts inside the guest VM. This is useful when you want to:
 
@@ -21,11 +22,11 @@ The Shell Provisioner runs shell commands or scripts inside the guest VM. This i
 
 It’s often used for quick setup tasks or when you don’t want to bring in a full configuration management tool like Ansible, Puppet, or Chef.
 
-### Types of Shell Provisioning in Vagrant
+## Types of Shell Provisioning in Vagrant
 
 Vagrant supports two main ways of using the Shell Provisioner:
 
-#### 1. Inline Shell Commands
+### 1. Inline Shell Commands
 
 Run simple shell commands directly in your Vagrantfile.
 
@@ -51,11 +52,11 @@ In this example:
 
 When you run *vagrant up*, these steps will automatically execute.
 
-#### 2. External Shell Scripts
+### 2. External Shell Scripts
 
 If you already have a script file, you can include it directly.
 
-##### Project Structure
+#### Project Structure
 
 ```text
 vagrant-shell-provisioner/
@@ -83,7 +84,7 @@ systemctl start apache2
 
 This approach is cleaner when you have longer setup tasks.
 
-### Running Provisioners
+## Running Provisioners
 
 You can trigger the Shell Provisioner in different ways:
 
@@ -101,7 +102,7 @@ vagrant provision
 
 If you change the script and want to test it again, just rerun provisioning without destroying the VM.
 
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 The Vagrant Shell Provisioner is an excellent starting point for automating your VM setup. Whether you’re installing a web server, configuring a database, or setting up developer tools, you can easily script it using shell commands.
 

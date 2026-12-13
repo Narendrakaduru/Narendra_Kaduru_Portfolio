@@ -1,4 +1,5 @@
 # How to Manage Packages with Ansible: A Complete Guide
+
 ---
 
 Managing software packages across multiple servers can be challenging, especially when you’re dealing with different Linux distributions like **Ubuntu, Debian, or CentOS**. Ansible makes this process simple with the **package module**, which provides a universal way to manage packages without worrying about the underlying package manager (apt, yum, dnf, zypper, etc.).
@@ -9,7 +10,7 @@ In this guide, we’ll explore how to:
 - Use **when conditions** to handle OS-specific package installations
 - Write reusable playbooks for multi-distro environments
 
-### Why Use the package Module?
+## Why Use the package Module?
 
 Instead of writing tasks separately for `apt` (Debian/Ubuntu) or `yum/dnf` (CentOS/RHEL), the package module **automatically detects and uses the correct package manager** for the target host.
 
@@ -17,7 +18,7 @@ Instead of writing tasks separately for `apt` (Debian/Ubuntu) or `yum/dnf` (Cent
 - 🌍 Makes automation OS-agnostic
 - ✂️ Reduces duplication in tasks
 
-### Basic Usage of the package Module
+## Basic Usage of the package Module
 
 Here’s how to install **Nginx** on any system using the `package` module with a single playbook:
 
@@ -35,7 +36,7 @@ Here’s how to install **Nginx** on any system using the `package` module with 
 - 👉 On **Ubuntu/Debian**, this will use `apt`.
 - 👉 On **CentOS/RHEL**, this will use `yum` or `dnf`.
 
-### Handling OS-Specific Packages with when
+## Handling OS-Specific Packages with when
 
 Sometimes package names differ across distributions. 
 For example:
@@ -84,7 +85,7 @@ PLAY RECAP *********************************************************************
 192.168.1.101              : ok=1    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0
 ```
 
-### nstalling Multiple Packages at Once
+## Installing Multiple Packages at Once
 
 You don’t need separate tasks for each package. You can install multiple packages in one go:
 
@@ -118,7 +119,8 @@ Or, using a loop:
         - git
         - vim
 ```
-### Removing Packages
+
+## Removing Packages
 
 To remove a package, just set `state: absent`:
 
@@ -140,7 +142,7 @@ To remove a package, just set `state: absent`:
       when: ansible_facts['os_family'] == "RedHat"
 ```
 
-### Final Thoughts
+## Final Thoughts
 
 The **package module** is a powerful tool for keeping your automation **simple and portable**. 
 By combining it with **when condition**s, you can handle different Linux distributions gracefully - without writing separate playbooks for each OS.

@@ -1,11 +1,12 @@
 # Managing Docker Containers with Ansible `docker_container` Module 🐳
+
 ---
 
 Managing Docker containers is at the heart of modern DevOps workflows. With Ansible's **`docker_container`** module, you can automate **creating, starting, stopping, removing, and restarting containers** - no manual `docker run` or `docker stop` needed.
 
 Let's break it down into **real-world playbooks** for clarity.
 
-### Directory Structure
+## Directory Structure
 
 ```text
 ansible/docker_container
@@ -19,14 +20,14 @@ ansible/docker_container
 └── remove_container.yml     # Playbook: Remove containers
 ```
 
-### Requirements
+## Requirements
 
 ✅ Ansible installed (≥ 2.9) → [Install Ansible](https://narendrakaduru.online/blog/install-ansible-using-pip)\
 ✅ community.docker collection (`ansible-galaxy collection install community.docker`)\
 ✅ Docker installed on target hosts\
 ✅ Access to Docker Hub (for build & push)
 
-### 1\. Run an Nginx Container → `run_nginx.yml`
+## 1\. Run an Nginx Container → `run_nginx.yml`
 
 ```yaml
 - name: Run Nginx Container
@@ -43,14 +44,14 @@ ansible/docker_container
           - "8080:80"
 ```
 
-##### Inventory File → `inventory`
+### Inventory File → `inventory`
 
 ```ini
 [ubuntu]
 192.168.1.100 ansible_user=nani ansible_ssh_private_key_file=~/.ssh/id_ed25519_vldocsrv0100
 ```
 
-##### Ansible Config File → `ansible.cfg`
+### Ansible Config File → `ansible.cfg`
 
 ```yaml
 [defaults]
@@ -86,7 +87,7 @@ nani@vldocsrv0100:~/ansible/docker_container$ curl http://localhost:8080 | grep 
 <h1>Welcome to nginx!</h1>
 ```
 
-### 2\. Run Your Custom App (Hello Node.js) → `run_hello_app.yml`
+## 2\. Run Your Custom App (Hello Node.js) → `run_hello_app.yml`
 
 ```yaml
 - name: Run Hello Node.js App Container
@@ -128,7 +129,7 @@ nani@vldocsrv0100:~/ansible/docker_container$ curl http://localhost:3000
 Hello from Node.js inside Docker!
 ```
 
-### 3\. Stop a Container → `stop_container.yml`
+## 3\. Stop a Container → `stop_container.yml`
 
 ```yaml
 - name: Stop a Running Container
@@ -164,7 +165,7 @@ d9e27e740dea   narendra8686/hello-node-docker:v1.0   "docker-entrypoint.s…"   
 c2db544f643d   nginx:latest                          "/docker-entrypoint.…"   14 minutes ago   Exited (0) 7 seconds ago                            nginx_server
 ```
 
-### 4\. Remove a Container → `remove_container.yml`
+## 4\. Remove a Container → `remove_container.yml`
 
 ```yaml
 - name: Remove Docker Container
@@ -199,7 +200,7 @@ CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS  
 c2db544f643d   nginx:latest   "/docker-entrypoint.…"   16 minutes ago   Exited (0) 2 minutes ago             nginx_server
 ```
 
-### 5\. Restart a Container → `restart_container.yml`
+## 5\. Restart a Container → `restart_container.yml`
 
 ```yaml
 - name: Restart Docker Container

@@ -1,13 +1,12 @@
 # Managing Systemd Services with Ansible: The Modern Approach
+
 ---
 
 In modern Linux distributions, **systemd** has become the default init system, replacing older ones like SysVinit and Upstart. Whether you're running **RHEL 7+, CentOS 7+, Ubuntu 16.04+, Debian 8+, or Fedora**, you're almost certainly managing services via **systemd**.
 
 As a DevOps engineer or sysadmin, automating service management with **Ansible** makes life easier, especially in large-scale environments. In this blog, we'll explore how to manage systemd services with Ansible using the **`ansible.builtin.systemd` module** - the modern approach to service management.
 
-
-
-### Why Systemd Over Service?
+## Why Systemd Over Service?
 
 Ansible provides both the **`service`** module and the **`systemd`** module.
 
@@ -20,8 +19,7 @@ Ansible provides both the **`service`** module and the **`systemd`** module.
 
 Since most modern Linux distros use **systemd**, the `systemd` module is now the **preferred and more powerful choice**.
 
-
-### Basic Example: Starting and Enabling a Service
+## Basic Example: Starting and Enabling a Service
 
 Let's start with a simple playbook that ensures **nginx** is running and enabled on boot:
 
@@ -42,7 +40,7 @@ Let's start with a simple playbook that ensures **nginx** is running and enabled
 -   Start the nginx service (`state: started`)
 -   Enable nginx to start at boot (`enabled: yes`)
 
-### Restarting Services with Daemon Reload
+## Restarting Services with Daemon Reload
 
 When you update service unit files (for example, `/etc/systemd/system/myapp.service`), systemd needs a **daemon reload**. The `systemd` module makes this easy:
 
@@ -61,7 +59,7 @@ When you update service unit files (for example, `/etc/systemd/system/myapp.serv
         state: restarted
 ```
 
-### Masking and Unmasking Services
+## Masking and Unmasking Services
 
 Sometimes you want to prevent a service from being started manually or automatically - this is where **masking** comes in.
 
@@ -85,7 +83,7 @@ To re-enable it later:
     masked: no
 ```
 
-### Managing User Services
+## Managing User Services
 
 Systemd isn't just for system services - it can manage **user services** too. For example:
 
@@ -101,7 +99,7 @@ Systemd isn't just for system services - it can manage **user services** too. Fo
         state: started
 ```
 
-### Real-World Use Case: Rolling Updates with Systemd
+## Real-World Use Case: Rolling Updates with Systemd
 
 Imagine you're deploying a new version of your web application. You need to:
 
@@ -127,15 +125,14 @@ Here's how you'd do it with Ansible:
         enabled: yes
 ```
 
-### Best Practices
+## Best Practices
 
 ✅ Use `systemd` instead of `service` when you know the target OS uses systemd.\
 ✅ Always include `daemon_reload: yes` if you deploy or modify unit files.\
 ✅ Use masking for **deprecated** or **insecure services** to avoid accidental usage.\
 ✅ Combine with Ansible **handlers** for efficient service restarts only when needed.
 
-
-### Conclusion
+## Conclusion
 
 The **systemd module in Ansible** gives you fine-grained control over service management in modern Linux environments. From basic start/stop operations to advanced features like daemon reload and masking, it's the go-to solution for managing services in production.
 

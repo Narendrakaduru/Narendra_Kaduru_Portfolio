@@ -1,11 +1,12 @@
 # Vagrant with VirtualBox Provider – Customizing Resources
+
 ---
 
 Vagrant makes it easy to create reproducible development environments. When using VirtualBox as the provider, you can customize the virtual machine’s settings such as memory, CPU count, and name to suit your project needs.
 
 In this blog, we’ll set up Vagrant with VirtualBox and configure resources individually step by step.
 
-### ✅ Prerequisites
+## ✅ Prerequisites
 
 Make sure you have the following installed:
 
@@ -19,7 +20,7 @@ vagrant -v
 virtualbox --help
 ```
 
-### Step 1: Initialize a Vagrant Project
+## Step 1: Initialize a Vagrant Project
 
 ```bash
 mkdir vagrant_virtualbox_custom
@@ -28,7 +29,7 @@ vagrant init
 ```
 This creates a Vagrantfile in the directory.
 
-### Step 2: Set the Base Box
+## Step 2: Set the Base Box
 
 Open the Vagrantfile and define a base Ubuntu box:
 
@@ -38,7 +39,7 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-### Step 3: Configure VirtualBox Memory
+## Step 3: Configure VirtualBox Memory
 
 Add memory configuration:
 
@@ -54,7 +55,7 @@ end
 
 ![virtualbox memory](/blogs/images/virtualbox-memory.png)
 
-### Step 4: Configure VirtualBox CPU
+## Step 4: Configure VirtualBox CPU
 
 Set the number of CPUs:
 
@@ -70,7 +71,7 @@ end
 
 ![virtualbox cpu](/blogs/images/virtualbox-cpu.png)
 
-### Step 5: Configure VM Name
+## Step 5: Configure VM Name
 
 Give your VM a friendly name:
 
@@ -88,7 +89,7 @@ end
 
 Let’s talk about how I named my VM, *Vagrant-VLDOCSRV091*, in another blog post.
 
-### Step 6: Start the VM
+## Step 6: Start the VM
 
 Bring up the VM:
 
@@ -102,7 +103,7 @@ SSH into it:
 vagrant ssh
 ```
 
-### Step 7: Manage the VM
+## Step 7: Manage the VM
 
 Some useful commands:
 
@@ -113,7 +114,7 @@ vagrant resume   # resume from suspend
 vagrant destroy  # delete the VM
 ```
 
-### Advantages of Configuring VirtualBox Provider
+## Advantages of Configuring VirtualBox Provider
 
 - Fine-grained control over VM resources
 
@@ -121,8 +122,7 @@ vagrant destroy  # delete the VM
 
 - Easier collaboration with team members using the same setup
 
-
-### 🎯 Conclusion
+## 🎯 Conclusion
 
 Using Vagrant with VirtualBox as a provider gives developers full control over their virtual machines. By customizing memory, CPU, and VM name individually, you can tailor each environment to match your project’s requirements.
 

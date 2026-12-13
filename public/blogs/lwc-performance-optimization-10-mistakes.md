@@ -1,4 +1,5 @@
 # LWC Performance Optimization: 10 Mistakes Developers Should Avoid ⚡🚀
+
 ---
 
 Lightning Web Components (LWC) is one of the most powerful modern UI frameworks in the Salesforce ecosystem. However, writing an LWC that works in a developer sandbox is very different from writing an LWC that performs smoothly in an enterprise production environment.
@@ -13,7 +14,7 @@ In this guide, we break down **10 common LWC performance mistakes** and provide 
 
 ---
 
-### 🎯 Why LWC Performance Matters
+## 🎯 Why LWC Performance Matters
 
 Performance directly affects user adoption and productivity. A poorly optimized component leads to:
 
@@ -28,13 +29,13 @@ The goal is not to write overly complicated code, but to keep your components **
 
 ---
 
-### 1. Calling Apex Too Many Times 🔄
+## 1. Calling Apex Too Many Times 🔄
 
 One of the most common performance anti-patterns is making multiple independent Apex calls when initializing a component.
 
 For instance, an LWC might fetch Accounts, then fire another Apex request for Contacts, another for Opportunities, and yet another for Cases. Every roundtrip adds HTTP overhead, authentication handling, and server queueing.
 
-#### ❌ Problematic Approach: Multiple Roundtrips
+### ❌ Problematic Approach: Multiple Roundtrips
 
 ```javascript
 connectedCallback() {
@@ -63,7 +64,7 @@ loadOpportunities() {
 }
 ```
 
-#### ✅ Better Approach: Combine Requests
+### ✅ Better Approach: Combine Requests
 
 Consolidate related data retrieval into a single Apex method using an Apex **wrapper class** or composite response object:
 
@@ -90,7 +91,7 @@ This reduces multiple HTTP roundtrips down to a **single network request**.
 
 ---
 
-### 2. Not Using Cacheable Apex Methods ⚡
+## 2. Not Using Cacheable Apex Methods ⚡
 
 If an Apex method only retrieves data and does not perform any DML or record mutations, you should always mark it as **cacheable**.
 
@@ -119,18 +120,19 @@ export default class AccountList extends LightningElement {
 }
 ```
 
-#### 📌 Benefits of Caching:
+### 📌 Benefits of Caching:
+
 - ✅ Subsequent requests return data instantly from the local browser cache without hitting the Salesforce server.
 - ✅ Wire service automatically handles cache updates and component re-renders.
 - ⚠️ **Important:** Never use `cacheable=true` for methods performing DML or creating/updating records.
 
 ---
 
-### 3. Querying More Data Than You Actually Need 📦
+## 3. Querying More Data Than You Actually Need 📦
 
 A common mistake in Apex controllers is querying unnecessary fields "just in case" they are needed later.
 
-#### ❌ Avoid: Querying Unused Fields
+### ❌ Avoid: Querying Unused Fields
 
 ```sql
 SELECT Id, Name, Phone, Email, Website, Industry,
@@ -142,7 +144,7 @@ FROM Account
 
 If your UI only shows the Account name and phone number, querying all those extra fields increases JSON payload size, serialization time, and memory usage.
 
-#### ✅ Better: Query Only What Is Displayed
+### ✅ Better: Query Only What Is Displayed
 
 ```sql
 SELECT Id, Name, Phone
@@ -153,11 +155,11 @@ Filtering fields at the SOQL level minimizes the byte transfer over the network 
 
 ---
 
-### 4. Loading Too Many Records at Once 📄
+## 4. Loading Too Many Records at Once 📄
 
 Loading 10,000+ records in one go freezes the browser because the client has to allocate memory, parse the JSON payload, and instantiate thousands of JavaScript proxies.
 
-#### ✅ Solution: Implement Pagination or Infinite Scrolling
+### ✅ Solution: Implement Pagination or Infinite Scrolling
 
 Fetch a manageable batch of records at a time:
 
@@ -176,11 +178,11 @@ Use pagination techniques for:
 
 ---
 
-### 5. Rendering Huge Lists in the DOM 🖥️
+## 5. Rendering Huge Lists in the DOM 🖥️
 
 Even when Apex responds quickly, injecting thousands of DOM elements into the browser will severely degrade performance and cause scroll lag.
 
-#### ❌ Avoid: Massive Unconstrained DOM Elements
+### ❌ Avoid: Massive Unconstrained DOM Elements
 
 ```html
 <template for:each={accounts} for:item="account">
@@ -190,18 +192,19 @@ Even when Apex responds quickly, injecting thousands of DOM elements into the br
 </template>
 ```
 
-#### ✅ Better Approach:
+### ✅ Better Approach:
+
 - Use pagination controls to show 25 to 50 items per page.
 - Use virtual scrolling techniques so only visible elements are mounted in the DOM.
 - Display summaries or cards with lazy-loading drill-down views.
 
 ---
 
-### 6. Using Getters for Heavy Calculations ⚙️
+## 6. Using Getters for Heavy Calculations ⚙️
 
 Getters in LWC are re-evaluated frequently whenever component reactivity triggers. Putting heavy iterations, regex operations, or sorting logic inside a getter causes repeated calculations.
 
-#### ❌ Problematic Getter
+### ❌ Problematic Getter
 
 ```javascript
 get processedAccounts() {
@@ -215,7 +218,7 @@ get processedAccounts() {
 }
 ```
 
-#### ✅ Better: Compute Once When Data Changes
+### ✅ Better: Compute Once When Data Changes
 
 Transform the data once when it arrives from Apex or wire:
 
@@ -231,13 +234,14 @@ processAccounts() {
 
 ---
 
-### 7. Unnecessary Reactive Properties 🔄
+## 7. Unnecessary Reactive Properties 🔄
 
 In LWC, mutating reactive variables triggers the component lifecycle engine to assess whether re-rendering is needed. 
 
 Modifying multiple properties sequentially can trigger unnecessary rendering cycles.
 
-#### ✅ Best Practices for Clean Reactivity:
+### ✅ Best Practices for Clean Reactivity:
+
 - Group related state changes together.
 - For arrays and collections, use immutable assignment patterns:
 
@@ -250,7 +254,7 @@ this.accounts = [...this.accounts, newAccount];
 
 ---
 
-### 8. Forgetting Lazy Loading ⏳
+## 8. Forgetting Lazy Loading ⏳
 
 Not every tab, modal, or section of a page needs to load immediately on first mount.
 
@@ -262,18 +266,19 @@ Consider a dashboard containing:
 
 Loading all four sections on `connectedCallback()` slows down the initial component render.
 
-#### ✅ Better: Load On Demand
+### ✅ Better: Load On Demand
+
 - Fetch Contact details only when the user switches to the Contacts tab.
 - Render charts and heavy tables when their container becomes visible.
 - Defer loading historical audit records until the user expands the accordion.
 
 ---
 
-### 9. Performing SOQL or DML Inside Loops 🔁
+## 9. Performing SOQL or DML Inside Loops 🔁
 
 While this is an Apex backend practice, it is the #1 cause of slow LWC responses and runtime governor limit exceptions (`System.LimitException: Too many SOQL queries: 101`).
 
-#### ❌ Bad: SOQL Inside Loop
+### ❌ Bad: SOQL Inside Loop
 
 ```apex
 for (Account acc : accounts) {
@@ -285,7 +290,7 @@ for (Account acc : accounts) {
 }
 ```
 
-#### ✅ Better: Bulkified SOQL Query
+### ✅ Better: Bulkified SOQL Query
 
 ```apex
 Set<Id> accountIds = new Set<Id>();
@@ -304,11 +309,12 @@ Always bulkify Apex queries to ensure your LWC runs within predictable governor 
 
 ---
 
-### 10. Ignoring the Browser and Network 🌐
+## 10. Ignoring the Browser and Network 🌐
 
 Never guess where a bottleneck is coming from. A component might feel slow not because of Apex, but because of client-side DOM overhead or huge payloads.
 
-#### 🛠️ Chrome DevTools Inspection Areas:
+### 🛠️ Chrome DevTools Inspection Areas:
+
 - **Network Tab:** Check API response times, payload transfer sizes, and waterfall latency.
 - **Performance Tab:** Record interactions to spot long JavaScript tasks and layout thrashing.
 - **Console Tab:** Monitor warnings, exceptions, and render cycles.
@@ -318,7 +324,7 @@ Never guess where a bottleneck is coming from. A component might feel slow not b
 
 ---
 
-### ⭐ Bonus: Remove Unnecessary Console Logs 🧹
+## ⭐ Bonus: Remove Unnecessary Console Logs 🧹
 
 During local development, developers frequently leave debug logs across lifecycle hooks:
 
@@ -332,7 +338,7 @@ In production, excessive `console.log()` statements consume browser memory, slow
 
 ---
 
-### ✅ LWC Performance Optimization Checklist
+## ✅ LWC Performance Optimization Checklist
 
 Before deploying your Lightning Web Component to production, review this checklist:
 
@@ -349,11 +355,11 @@ Before deploying your Lightning Web Component to production, review this checkli
 
 ---
 
-### 🚀 Real-World Example: Optimizing an Account Search LWC
+## 🚀 Real-World Example: Optimizing an Account Search LWC
 
 Let’s look at a practical before-and-after implementation of a real-time Account search component.
 
-#### ❌ Example 1: Poorly Designed Implementation
+### ❌ Example 1: Poorly Designed Implementation
 
 ```javascript
 import { LightningElement } from 'lwc';
@@ -390,7 +396,8 @@ export default class AccountSearch extends LightningElement {
 
 If a user types `"Salesforce"` (10 letters), this unoptimized code triggers **10 separate server requests** in rapid succession!
 
-#### ❌ Problems in This Approach:
+### ❌ Problems in This Approach:
+
 - Apex is called on every single key press.
 - No minimum character threshold before searching.
 - No debouncing mechanism.
@@ -399,7 +406,7 @@ If a user types `"Salesforce"` (10 letters), this unoptimized code triggers **10
 
 ---
 
-#### ✅ Example 2: Optimized Apex Controller
+### ✅ Example 2: Optimized Apex Controller
 
 ```apex
 public with sharing class AccountController {
@@ -424,7 +431,8 @@ public with sharing class AccountController {
 }
 ```
 
-#### 📌 Controller Optimizations:
+### 📌 Controller Optimizations:
+
 - `with sharing` & `WITH SECURITY_ENFORCED` ensure proper Salesforce security.
 - `@AuraEnabled(cacheable=true)` enables client-side caching.
 - Restricts SOQL to only necessary fields (`Id`, `Name`, `Industry`, `Phone`).
@@ -432,7 +440,7 @@ public with sharing class AccountController {
 
 ---
 
-#### ✅ Example 3: Optimized LWC Component with Debounce
+### ✅ Example 3: Optimized LWC Component with Debounce
 
 ```javascript
 import { LightningElement } from 'lwc';
@@ -477,7 +485,7 @@ Now, typing `"Salesforce"` waits until the user pauses, resulting in **1 single 
 
 ---
 
-#### 🧩 Example HTML Template
+### 🧩 Example HTML Template
 
 ```html
 <template>
@@ -507,7 +515,7 @@ Now, typing `"Salesforce"` waits until the user pauses, resulting in **1 single 
 
 ---
 
-#### 📊 Summary: Before vs After Optimization
+### 📊 Summary: Before vs After Optimization
 
 | Aspect | Before Optimization | After Optimization |
 | --- | --- | --- |
@@ -520,7 +528,7 @@ Now, typing `"Salesforce"` waits until the user pauses, resulting in **1 single 
 
 ---
 
-### ⚠️ Pitfall: Never Test Only with Small Datasets
+## ⚠️ Pitfall: Never Test Only with Small Datasets
 
 A developer might write:
 
@@ -537,7 +545,7 @@ In a sandbox with 300 Accounts, this runs fast. But when deployed to an enterpri
 
 ---
 
-### 🏢 Real Production Scenario
+## 🏢 Real Production Scenario
 
 Consider a call-center org with over **600,000 Accounts and Contacts**.
 
@@ -560,7 +568,7 @@ After applying the 10 optimization techniques:
 
 ---
 
-### 💡 Final Thoughts
+## 💡 Final Thoughts
 
 LWC performance optimization is rarely about clever micro-optimizations. It is about eliminating unnecessary work:
 

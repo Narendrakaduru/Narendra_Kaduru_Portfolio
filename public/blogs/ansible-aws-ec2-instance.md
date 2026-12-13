@@ -1,9 +1,10 @@
 # Provisioning AWS EC2 Instances with Ansible `ec2_instance` Module ☁️⚡
+
 ---
 
 Automating cloud resources is a core DevOps skill, and Ansible makes it simple with its **`ec2_instance`** module. Instead of manually creating EC2 instances via the AWS Console, you can write playbooks to **launch, tag, and terminate instances** on demand.
 
-### Requirements
+## Requirements
 
 -   Ansible (≥ 2.9) → [Install Ansible](https://narendrakaduru.online/blog/install-ansible-using-pip)
 -   `amazon.aws` collection → `ansible-galaxy collection install amazon.aws`
@@ -11,7 +12,7 @@ Automating cloud resources is a core DevOps skill, and Ansible makes it simple w
 -   IAM user with EC2 permissions
 -   SSH key pair created in AWS
 
-### AWS CLI configuration
+## AWS CLI configuration
 
 ```bash
 sudo apt update
@@ -36,7 +37,7 @@ Default region name [None]: ap-south-1
 Default output format [None]:
 ```
 
-### Install Python AWS SDK (Boto3 + Botocore)
+## Install Python AWS SDK (Boto3 + Botocore)
 
 Before running the playbook, make sure the AWS Python SDK libraries are available on your Ansible control node. These libraries (`boto3` and `botocore`) allow Ansible to communicate with AWS services.
 
@@ -45,7 +46,7 @@ pip3 install boto3 botocore
 ```
 This step is mandatory — without these, Ansible cannot talk to AWS.
 
-### Directory Structure 📂
+## Directory Structure 📂
 
 ```text
 ansible/aws_ec2
@@ -58,8 +59,7 @@ ansible/aws_ec2
 └── variables.yml
 ```
 
-
-### 1\. Launch EC2 Instance → `launch_ec2.yml`
+## 1\. Launch EC2 Instance → `launch_ec2.yml`
 
 This playbook provisions a new EC2 instance.
 
@@ -95,8 +95,7 @@ This playbook provisions a new EC2 instance.
 
 ✅ **Outcome:** Creates a new EC2 instance with the specified configuration and tags.
 
-
-##### Variables File → `variables.yml`
+### Variables File → `variables.yml`
 
 ```yaml
 region: ap-south-1
@@ -106,15 +105,14 @@ key_name: ap-south-key-pair
 security_group: Ansible-Ec2-SG
 ```
 
-
-##### Inventory File → `inventory`
+### Inventory File → `inventory`
 
 ```ini
 [ubuntu]
 192.168.1.100 ansible_user=nani ansible_ssh_private_key_file=~/.ssh/id_ed25519_vldocsrv0100
 ```
 
-### 2\. Stop EC2 Instance → stop_ec2.yml
+## 2\. Stop EC2 Instance → stop_ec2.yml
 
 Once your EC2 instance is launched, you may want to stop it to save costs when it's not in use. Ansible makes this easy with the same `ec2_instance` module.
 
@@ -144,7 +142,7 @@ Once your EC2 instance is launched, you may want to stop it to save costs when i
 - EBS (storage) charges still apply.
 - You can start it again later with a similar playbook.
 
-### 3\. Start EC2 Instance → start_ec2.yml
+## 3\. Start EC2 Instance → start_ec2.yml
 
 If you’ve previously stopped an instance, you can bring it back online with this playbook:
 
@@ -169,7 +167,7 @@ If you’ve previously stopped an instance, you can bring it back online with th
 ```
 ✅ Outcome: Your EC2 instance boots back into a running state, ready to accept SSH and application traffic.
 
-### 4\. Terminate EC2 Instance → `terminate_ec2.yml`
+## 4\. Terminate EC2 Instance → `terminate_ec2.yml`
 
 When you no longer need an EC2 instance, you can terminate it permanently. This will delete the instance and stop all billing for compute and storage (except snapshots if you’ve created any).
 
@@ -199,8 +197,7 @@ When you no longer need an EC2 instance, you can terminate it permanently. This 
 - You’ll stop incurring costs for the instance.
 - This action cannot be undone.
 
-
-### Final Thoughts ✨
+## Final Thoughts ✨
 
 The **Ansible `ec2_instance` module** makes working with AWS much easier. Instead of clicking around in the AWS Console, you can write simple playbooks that take care of your EC2 instances automatically.
 

@@ -1,4 +1,5 @@
 # Automating User Management with Ansible User Module 👤🚀
+
 ---
 
 Managing users efficiently is one of the most common yet critical tasks in any Linux environment. Whether you're onboarding new team members, setting password policies, or automating SSH key distribution, doing this manually across multiple servers is time-consuming and error-prone.
@@ -14,8 +15,7 @@ In this blog, we'll cover:
 -   Real-world playbook examples.
 -   Best practices for security and scalability.
 
-
-### Why Use the Ansible User Module?
+## Why Use the Ansible User Module?
 
 The `user` module allows you to:
 
@@ -27,7 +27,7 @@ The `user` module allows you to:
 
 This automation ensures that all your servers follow the same user management policy, reducing human error and improving security.
 
-### Creating a User
+## Creating a User
 
 The simplest example is creating a new user:
 
@@ -46,7 +46,7 @@ The simplest example is creating a new user:
 
 👉 This ensures the alice user exists with a home directory and Bash shell on all target hosts.
 
-### Modify an Existing User
+## Modify an Existing User
 
 ```yaml
 - name: Update user 'alice' shell
@@ -57,7 +57,7 @@ The simplest example is creating a new user:
 
 👉 Ensures the `alice` user always has Zsh as default shell.
 
-### Managing Passwords Securely
+## Managing Passwords Securely
 
 When working with user accounts, setting a secure password is often required.
 
@@ -65,8 +65,7 @@ However, Linux stores passwords as **hashed values** (not plain text) in `/etc/s
 
 This is where **`python3-passlib`** comes in. Passlib is a Python library that allows Ansible to hash passwords using algorithms like `sha512`.
 
-
-#### Example: Creating a User with a Hashed Password
+### Example: Creating a User with a Hashed Password
 
 ```yaml
 - name: Create user with password
@@ -94,17 +93,17 @@ This is where **`python3-passlib`** comes in. Passlib is a Python library that a
         password: "{{ 'MySecurePassword' | password_hash('sha512') }}"
 ```
 
-#### 🔑 **Explanation:**
+### 🔑 **Explanation:**
 
 -   `password_hash('sha512')` converts the plain text password into a secure hash.
 -   The `python3-passlib` package is required because Ansible uses it to generate the hash.
 -   This ensures that only hashed values are stored on the target system.
 
-#### 👉 **Best Practice**: 
+### 👉 **Best Practice**:
 
 Never hardcode plain text passwords in playbooks. Instead, store them in **Ansible Vault** for secure encryption.
 
-### Managing Groups
+## Managing Groups
 
 Assigning users to groups is another critical part of system management. You can define a primary group and add users to supplementary groups.
 
@@ -126,8 +125,7 @@ Here:
 -   `groups` specifies which groups the user belongs to.
 -   `append: yes` ensures existing group memberships are preserved.
 
-
-### Managing SSH Keys
+## Managing SSH Keys
 
 For secure, passwordless login, you can use SSH keys instead of passwords.
 
@@ -151,7 +149,7 @@ For secure, passwordless login, you can use SSH keys instead of passwords.
 
 This ensures that the `deploy` user can log in securely with the provided SSH key.
 
-### Deleting Users
+## Deleting Users
 
 Removing old or unused accounts is just as important for security.
 
@@ -169,7 +167,7 @@ Removing old or unused accounts is just as important for security.
 
 The `remove: yes` option also deletes the user's home directory and mail spool.
 
-### Best Practices for User Management
+## Best Practices for User Management
 
 1.  **Use Ansible Vault** to store passwords and private SSH keys.
 2.  **Enforce least privilege** - only give users access to necessary groups.
@@ -177,7 +175,7 @@ The `remove: yes` option also deletes the user's home directory and mail spool.
 4.  **Automate cleanup** of inactive accounts to maintain security.
 5.  **Test playbooks in staging** before applying them to production.
 
-### ✅ Conclusion
+## ✅ Conclusion
 
 The Ansible **`user` module** is a powerful tool for automating user account management across your infrastructure. From creating users and setting secure passwords (with `python3-passlib`) to managing groups and SSH keys, it provides a centralized, repeatable, and secure way to enforce policies at scale.
 

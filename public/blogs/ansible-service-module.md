@@ -1,4 +1,5 @@
 # Ansible Service Module Explained with Real-Time Examples
+
 ---
 
 Managing services across multiple servers is one of the most common and important tasks in system administration. Services like **Nginx, Apache, MySQL, Docker** need to be `started`, `stopped`, `restarted`, or `enabled` at boot time.
@@ -7,7 +8,7 @@ Ansible makes this easy with its **service module**, allowing you to control ser
 
 In this blog, we’ll explore the service module with real-world playbook examples.
 
-### What is the Ansible Service Module?
+## What is the Ansible Service Module?
 
 The `ansible.builtin.service` module is used to manage services (start, stop, restart, enable, disable) on target systems.
 
@@ -15,8 +16,7 @@ It works across most Linux distributions by abstracting away the differences bet
 
 If you need advanced features (like `daemon_reload`, `masked`, etc.), you should use the **systemd module**. But for most cases, the **service module** is enough.
 
-
-### 📘 Syntax of the Service Module
+## 📘 Syntax of the Service Module
 
 ```bash
 - name: Manage services with Ansible
@@ -34,9 +34,9 @@ If you need advanced features (like `daemon_reload`, `masked`, etc.), you should
   - reloaded - reloads the configuration without stopping
 - enabled - yes to start at boot, no to disable auto-start
 
-### Real-Time Examples
+## Real-Time Examples
 
-#### 1️⃣ Start and Enable a Service
+### 1️⃣ Start and Enable a Service
 
 Ensure Nginx is running and enabled at boot:
 
@@ -57,7 +57,7 @@ Ensure Nginx is running and enabled at boot:
 - Nginx service is started now.
 - It will also start automatically after a reboot.
 
-#### 2️⃣ Restart a Service (After Config Changes)
+### 2️⃣ Restart a Service (After Config Changes)
 
 Restart Apache if it’s already running:
 
@@ -74,7 +74,7 @@ Restart Apache if it’s already running:
 
 ✅ Ensures Apache (`httpd`) service restarts if the config file is updated.
 
-#### 3️⃣ Stop and Disable a Service
+### 3️⃣ Stop and Disable a Service
 
 Stop and disable MySQL:
 
@@ -90,7 +90,7 @@ Stop and disable MySQL:
         enabled: no
 ```
 
-#### 4️⃣ Manage Services Across Different Distros
+### 4️⃣ Manage Services Across Different Distros
 
 On RedHat/CentOS, Apache is called httpd, while on Debian/Ubuntu, it’s apache2.
 
@@ -116,7 +116,7 @@ Example playbook that handles both:
       when: ansible_os_family == "Debian"
 ```
 
-#### 5️⃣ Reload systemd Configuration
+### 5️⃣ Reload systemd Configuration
 
 If you install a new service or add a custom unit file, reload systemd so it recognizes the changes:
 
@@ -130,7 +130,7 @@ If you install a new service or add a custom unit file, reload systemd so it rec
         daemon_reload: yes
 ```
 
-#### 🔄 Using Handlers with Services
+### 🔄 Using Handlers with Services
 
 A best practice is to restart services **only when configuration changes occur**. This is done using **handlers**.
 
@@ -156,7 +156,7 @@ Example: restart **Nginx** only if the config file changes.
 
 👉 This avoids unnecessary restarts, making playbooks faster and safer.
 
-### 📝 Key Notes
+## 📝 Key Notes
 
 - Use the `service` module for managing services in a cross-platform way.
 - Use `systemd` for advanced systemd-specific features.
@@ -164,7 +164,7 @@ Example: restart **Nginx** only if the config file changes.
 - Be mindful of **service name differences** (httpd vs apache2).
 - Ansible ensures **idempotency** - playbooks won’t restart or stop a service if it’s already in the desired state.
 
-### Conclusion
+## Conclusion
 
 The **Ansible Service Module** is an essential tool for any automation engineer. Whether you’re managing web servers, databases, or custom applications, it gives you fine control over service states in a consistent and idempotent way.
 

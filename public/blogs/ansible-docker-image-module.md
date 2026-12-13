@@ -1,18 +1,19 @@
 # Managing Docker Images with Ansible `docker_image` Module 🐳
+
 ---
 
 Docker image management is a key part of DevOps workflows. With Ansible's **`docker_image`** module, you can automate building, pushing, pulling, archiving, and loading images across your environments.
 
 Let's break it down into separate playbooks for clarity.
 
-### Requirements
+## Requirements
 
 ✅ Ansible installed (≥ 2.9) → [Install Ansible](https://narendrakaduru.online/blog/install-ansible-using-pip)\
 ✅ community.docker collection (`ansible-galaxy collection install community.docker`)\
 ✅ Docker installed on target hosts\
 ✅ Access to Docker Hub (for build & push)
 
-### Directory Structure
+## Directory Structure
 
 ```text
 ansible/docker_image
@@ -29,7 +30,7 @@ ansible/docker_image
 └── hello-node-docker-v1.0.tar
 ```
 
-### 1\. Build & Push → `build_image.yml`
+## 1\. Build & Push → `build_image.yml`
 
 This playbook builds a Node.js app Docker image and pushes it to Docker Hub.
 
@@ -62,7 +63,7 @@ This playbook builds a Node.js app Docker image and pushes it to Docker Hub.
       delegate_to: localhost
 ```
 
-##### Inventory File → `inventory`
+### Inventory File → `inventory`
 
 ```ini
 [ubuntu]
@@ -72,7 +73,7 @@ This playbook builds a Node.js app Docker image and pushes it to Docker Hub.
 docker_hub_password=YOUR_DOCKER_TOKEN
 ```
 
-##### Ansible config File → `ansible.cfg`
+### Ansible config File → `ansible.cfg`
 
 ```yaml
 [defaults]
@@ -84,8 +85,7 @@ interpreter_python = auto_silent
 
 ✅ **Outcome:** Builds the app image locally, pushes it to Docker Hub, and ensures credentials are managed securely.
 
-
-### 2\. Pull (like Nginx) → `pull_nginx.yml`
+## 2\. Pull (like Nginx) → `pull_nginx.yml`
 
 This ensures the latest Nginx image is available on your host.
 
@@ -105,8 +105,7 @@ This ensures the latest Nginx image is available on your host.
 
 ✅ **Outcome:** Always pulls the latest Nginx image, keeping deployments consistent.
 
-
-### 3\. Archive → `archive_image.yml`
+## 3\. Archive → `archive_image.yml`
 
 Save your built image as a `.tar` archive for portability.
 
@@ -126,8 +125,7 @@ Save your built image as a `.tar` archive for portability.
 
 ✅ **Outcome:** Creates a tarball (`hello-node-docker-v1.0.tar`) that can be shared or moved offline.
 
-
-### 4\. Load → `load_image.yml`
+## 4\. Load → `load_image.yml`
 
 Load the image back into Docker from the tarball.
 
@@ -147,7 +145,7 @@ Load the image back into Docker from the tarball.
 
 ✅ **Outcome:** Reloads the previously saved image and makes it available locally again.
 
-### Final Thoughts ✨
+## Final Thoughts ✨
 
 With these playbooks, you can:
 
