@@ -1,8 +1,9 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { HashLink } from "react-router-hash-link";
+import { hashScroll } from "../../utils/scroll";
 import { motion as Motion } from "motion/react";
 import { ArrowRight, Download, Pause, Play, RotateCcw, Terminal } from "lucide-react";
-import portraitPhoto from "../../assets/Narendra_Portrait_web.png";
+import portraitPhoto from "../../assets/Narendra_Portrait_web.webp";
 import { DecryptText } from "../Motion/OpticalPrimitives";
 import "./Hero.css";
 
@@ -114,6 +115,10 @@ const Hero = () => {
                   src={portraitPhoto}
                   alt="Narendra Kaduru"
                   className="hero-portrait-img"
+                  width="720"
+                  height="738"
+                  decoding="async"
+                  fetchPriority="high"
                 />
               </div>
 
@@ -143,12 +148,12 @@ const Hero = () => {
             </p>
 
             <div className="hero-actions">
-              <HashLink smooth to="/#engineering" className="eng-btn eng-btn--primary">
+              <HashLink scroll={hashScroll} timeout={8000} to="/#engineering" className="eng-btn eng-btn--primary">
                 <span>Explore My Engineering Work</span>
                 <ArrowRight size={15} />
               </HashLink>
 
-              <HashLink smooth to="/#contact" className="eng-btn">
+              <HashLink scroll={hashScroll} timeout={8000} to="/#contact" className="eng-btn">
                 <span>Let&apos;s Connect</span>
               </HashLink>
 
@@ -225,8 +230,8 @@ const Hero = () => {
               <svg
                 viewBox="0 0 650 440"
                 className="hero-svg"
-                role="img"
-                aria-label="Interactive CI/CD pipeline trace"
+                role="group"
+                aria-label="Interactive CI/CD pipeline trace. Use Tab to focus a stage, then press Enter or Space to inspect it."
               >
                 <defs>
                   <linearGradient id="heroTraceActive" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -297,9 +302,20 @@ const Hero = () => {
                     <g
                       key={node.id}
                       transform={`translate(${node.x}, ${node.y})`}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Stage ${idx + 1}: ${node.label}, ${node.sub}`}
+                      aria-pressed={isCurrent}
                       onClick={() => {
                         setActiveIndex(idx);
                         setIsPaused(true);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          setActiveIndex(idx);
+                          setIsPaused(true);
+                        }
                       }}
                       style={{ cursor: "pointer" }}
                     >

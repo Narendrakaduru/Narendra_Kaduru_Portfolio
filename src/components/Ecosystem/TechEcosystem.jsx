@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useRef, useState } from "react";
 import "./Ecosystem.css";
 
 const EcosystemThreeGraph = lazy(() => import("./EcosystemThreeGraph"));
@@ -126,8 +126,36 @@ const EDGES = DOMAINS.flatMap((d) =>
 const TechEcosystem = () => {
   const [activeDomainId, setActiveDomainId] = useState("cicd");
   const [hoveredTool, setHoveredTool] = useState(null);
+  const tabRefs = useRef([]);
 
   const activeDomain = DOMAINS.find((d) => d.id === activeDomainId) || DOMAINS[0];
+
+  const selectDomain = (domainId) => {
+    setActiveDomainId(domainId);
+    setHoveredTool(null);
+  };
+
+  const handleTabKeyDown = (event, index) => {
+    const lastIndex = DOMAINS.length - 1;
+    let nextIndex = index;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = index === lastIndex ? 0 : index + 1;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = index === 0 ? lastIndex : index - 1;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = lastIndex;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    const nextDomain = DOMAINS[nextIndex];
+    selectDomain(nextDomain.id);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <section
@@ -154,19 +182,23 @@ const TechEcosystem = () => {
         </div>
 
         <div className="eco-domain-bar" role="tablist" aria-label="Technology domains">
-          {DOMAINS.map((domain) => (
+          {DOMAINS.map((domain, index) => (
             <button
               type="button"
               key={domain.id}
+              id={`eco-tab-${domain.id}`}
+              ref={(element) => {
+                tabRefs.current[index] = element;
+              }}
               role="tab"
               aria-selected={activeDomainId === domain.id}
+              aria-controls="eco-domain-panel"
+              tabIndex={activeDomainId === domain.id ? 0 : -1}
               className={`eco-domain-btn ${
                 activeDomainId === domain.id ? "eco-domain-btn--active" : ""
               }`}
-              onClick={() => {
-                setActiveDomainId(domain.id);
-                setHoveredTool(null);
-              }}
+              onClick={() => selectDomain(domain.id)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
             >
               {domain.label}
             </button>
@@ -181,16 +213,20 @@ const TechEcosystem = () => {
                 domains={DOMAINS}
                 edges={EDGES}
                 activeDomainId={activeDomainId}
-                onSelectDomain={(id) => {
-                  setActiveDomainId(id);
-                  setHoveredTool(null);
-                }}
+                onSelectDomain={selectDomain}
               />
             </Suspense>
           </div>
 
           {/* Domain Architectural Inspector */}
-          <aside className="eco-inspector" aria-live="polite">
+          <aside
+            id="eco-domain-panel"
+            className="eco-inspector"
+            role="tabpanel"
+            aria-labelledby={`eco-tab-${activeDomainId}`}
+            aria-live="polite"
+            tabIndex={0}
+          >
             <div
               style={{
                 fontFamily: "var(--font-mono)",
@@ -211,13 +247,18 @@ const TechEcosystem = () => {
               {activeDomain.role}
             </p>
 
-            <div className="eco-tool-list">
+            <div
+              className="eco-tool-list"
+              onMouseLeave={() => setHoveredTool(null)}
+            >
               {activeDomain.tools.map((tool) => (
                 <button
                   type="button"
                   key={tool}
                   className={`eco-tool-chip ${hoveredTool === tool ? "eco-tool-chip--active" : ""}`}
+                  aria-pressed={hoveredTool === tool}
                   onMouseEnter={() => setHoveredTool(tool)}
+                  onFocus={() => setHoveredTool(tool)}
                   onClick={() => setHoveredTool(tool)}
                 >
                   {tool}

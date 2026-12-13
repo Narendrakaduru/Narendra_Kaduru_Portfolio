@@ -46,6 +46,13 @@
   border-color: var(--accent-blue);
 }
 
+.journal-input:focus-visible,
+.journal-select:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+  border-color: var(--accent-blue);
+}
+
 .journal-list {
   border-top: 1px solid var(--line-hairline);
 }
@@ -59,12 +66,23 @@
   border-bottom: 1px solid var(--line-hairline);
   text-decoration: none;
   color: inherit;
-  transition: background-color 0.2s ease, padding-left 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .journal-row:hover {
   background: rgba(56, 189, 248, 0.03);
-  padding-left: 1rem;
+  transform: translateX(6px);
+}
+
+.journal-row:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.journal-empty {
+  padding: 3rem 0;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
 }
 
 .journal-row:hover .journal-row-title {
@@ -232,17 +250,46 @@
   border-bottom: 1px dashed var(--accent-blue);
 }
 
-.post-container code {
+.post-container :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.85em;
   color: var(--accent-blue);
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  border-radius: var(--radius-xs);
 }
 
-.post-container pre {
-  background: var(--bg-terminal) !important;
-  border: 1px solid var(--line-hairline) !important;
+/* Only the lazy-load fallback uses a raw <pre>; CodeBlock renders its own
+   chrome, so generic <pre> padding/borders would double up inside it. */
+.post-container .code-fallback {
+  margin: 0 0 1.25rem;
   padding: 1rem;
   overflow-x: auto;
+  background: var(--bg-terminal);
+  border: 1px solid var(--line-hairline);
+}
+
+.post-status {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.post-status--error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.06);
+  color: var(--text-primary);
+}
+
+.post-status--error p {
+  margin: 0;
+  color: var(--text-muted);
 }
 
 .post-container img {
@@ -255,16 +302,30 @@
 
 .blog-feature-image {
   width: 100%;
+  aspect-ratio: 16 / 9;
   max-height: 380px;
   object-fit: cover;
   margin-bottom: 2rem;
   border: 1px solid var(--line-hairline);
 }
 
+.post-table-scroll {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.post-table-scroll:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
 .post-container table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
   background: var(--bg-terminal);
 }
 

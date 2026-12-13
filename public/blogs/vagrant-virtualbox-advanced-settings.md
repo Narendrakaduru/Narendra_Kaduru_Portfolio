@@ -61,17 +61,17 @@ end
 
 We assign a static public IP (192.168.1.94) to ensure the VM is always reachable on the same address. This is useful for multi-VM setups, or when the VM needs to act as a server.
 
-![virtualbox ip](/blogs/images/vagrant-advanced-ip.png)
+![virtualbox ip](/blogs/images/vagrant-advanced-ip.webp)
 
 ### 2. VirtualBox Name & Hostname
 
 - VM Name (vb.name) → Appears in VirtualBox GUI, making it easier to identify among multiple VMs.
 
-  ![virtualbox name](/blogs/images/vagrant-advanced-name.png)
+  ![virtualbox name](/blogs/images/vagrant-advanced-name.webp)
 
 - Hostname (srv4.vm.hostname) → Internal identifier inside the guest OS.
 
-  ![virtualbox ip](/blogs/images/vagrant-advanced-ip.png)
+  ![virtualbox ip](/blogs/images/vagrant-advanced-ip.webp)
 
 This helps differentiate environments (e.g., dev, test, prod).
 
@@ -91,7 +91,7 @@ By default, Vagrant VMs don’t allow easy sharing. Enabling:
 
 - Bidirectional drag-and-drop → Drag files directly from your host to VM and vice versa.
 
-![virtualbox clipboard](/blogs/images/vagrant-advanced-clipboard.png)
+![virtualbox clipboard](/blogs/images/vagrant-advanced-clipboard.webp)
 
 This improves developer productivity significantly.
 
@@ -99,7 +99,7 @@ This improves developer productivity significantly.
 
 Set 16 MB VRAM for GUI-based VMs. While not critical for CLI-only servers, it improves responsiveness in GUI sessions.
 
-![virtualbox vram](/blogs/images/vagrant-advanced-vram.png)
+![virtualbox vram](/blogs/images/vagrant-advanced-vram.webp)
 
 ### 6. Boot Order Customization
 
@@ -109,7 +109,7 @@ Custom boot sequence:
 
 - Disk second → Default disk boot after ISO testing.
 
-![virtualbox BO](/blogs/images/vagrant-advanced-bo.png)
+![virtualbox BO](/blogs/images/vagrant-advanced-bo.webp)
 
 This mirrors real-world BIOS/UEFI boot setups.
 
@@ -117,7 +117,7 @@ This mirrors real-world BIOS/UEFI boot setups.
 
 Adding a description helps you remember the purpose of the VM. Here, it shows the static IP (192.168.1.94), making it quick to reference in VirtualBox.
 
-![virtualbox DS](/blogs/images/vagrant-advanced-ds.png)
+![virtualbox DS](/blogs/images/vagrant-advanced-ds.webp)
 
 ## Why Use These Customizations?
 

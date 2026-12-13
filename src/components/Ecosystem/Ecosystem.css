@@ -37,6 +37,13 @@
   background: rgba(56, 189, 248, 0.08);
 }
 
+.eco-domain-btn:focus-visible,
+.eco-tool-chip:focus-visible,
+.eco-inspector:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
 .eco-svg {
   width: 100%;
   height: auto;
