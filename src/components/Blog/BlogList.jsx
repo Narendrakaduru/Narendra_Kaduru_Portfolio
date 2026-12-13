@@ -5,7 +5,10 @@ import { ArrowRight, BookOpen, Filter, Search, SortDesc } from "lucide-react";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
 import blogs from "./posts.js";
+import ShareBar from "./ShareBar";
 import "./Blog.css";
+
+const SITE_URL = "https://narendra-kaduru.netlify.app";
 
 const BlogList = () => {
   const [search, setSearch] = useState("");
@@ -44,7 +47,7 @@ const BlogList = () => {
         />
         <link
           rel="canonical"
-          href="https://narendra-kaduru.netlify.app/blogs"
+          href={`${SITE_URL}/blogs`}
         />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Narendra Kaduru" />
@@ -56,10 +59,10 @@ const BlogList = () => {
           property="og:description"
           content="Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization."
         />
-        <meta property="og:url" content="https://narendra-kaduru.netlify.app/blogs" />
+        <meta property="og:url" content={`${SITE_URL}/blogs`} />
         <meta
           property="og:image"
-          content="https://narendra-kaduru.netlify.app/preview.png"
+          content={`${SITE_URL}/preview.png`}
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
@@ -72,7 +75,7 @@ const BlogList = () => {
         />
         <meta
           name="twitter:image"
-          content="https://narendra-kaduru.netlify.app/preview.png"
+          content={`${SITE_URL}/preview.png`}
         />
       </Helmet>
       <Navbar />
@@ -176,6 +179,14 @@ const BlogList = () => {
               </div>
             )}
           </div>
+
+          <ShareBar
+            title="Notes From the Engineering Floor | Narendra Kaduru"
+            description="Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization."
+            url={`${SITE_URL}/blogs`}
+            label="Share the Engineering Journal"
+            variant="card"
+          />
         </div>
       </main>
 
