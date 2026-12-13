@@ -62,7 +62,12 @@ const BlogPost = () => {
         <title>{post.title} | Narendra Kaduru</title>
         <meta name="description" content={post.excerpt} />
         <meta property="og:title" content={post.title} />
-        <meta property="og:image" content={post.image} />
+        {post.image ? (
+          <meta
+            property="og:image"
+            content={`https://narendra-kaduru.netlify.app${post.image}`}
+          />
+        ) : null}
         <meta property="og:description" content={post.excerpt} />
         <meta
           property="og:url"
