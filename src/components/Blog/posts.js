@@ -310,7 +310,18 @@ const posts = [
     read_time: "8",
     excerpt: "Learn how to optimize Lightning Web Components for better performance. Discover 10 common LWC performance mistakes involving Apex calls, caching, SOQL, pagination, rendering, lazy loading, and browser performance, with practical examples and best practices.",
     tag: "Salesforce"
-  }
+  },
+
+  {
+    id: 32,
+    slug: "devops-beyond-tooling",
+    title: "The Next DevOps Skill Isn't a Tool",
+    image: "/blogs/images/devops-beyond-tooling.png",
+    date: "December 15, 2026",
+    read_time: "6",
+    excerpt: "Tools rotate, the mission doesn't. Field notes on platform engineering, reliability, developer experience, AI-assisted operations - and why fundamentals matter more, not less.",
+    tag: "General"
+  },
 
 ];
 
