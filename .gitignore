@@ -26,3 +26,9 @@ dist-ssr
 # salesforce cli related
 *.sf
 .catalog.json
+# test artifacts
+playwright-report/
+test-results/
+reports/
+coverage/
+.lighthouseci/

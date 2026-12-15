@@ -303,23 +303,23 @@ const KubernetesCluster = () => {
         {/* Cluster Health Strip */}
         <div className="k8s-status-strip">
           <div className="k8s-status-cell">
-            <span style={{ color: "#64748B" }}>CLUSTER</span>
+            <span style={{ color: "var(--text-dim)" }}>CLUSTER</span>
             <span style={{ color: clusterStatus.cluster === "HEALTHY" ? "#22C55E" : "#38BDF8" }}>
               {clusterStatus.cluster}
             </span>
           </div>
           <div className="k8s-status-cell">
-            <span style={{ color: "#64748B" }}>NODES</span>
+            <span style={{ color: "var(--text-dim)" }}>NODES</span>
             <span style={{ color: "#22C55E" }}>{clusterStatus.nodes} (3/3)</span>
           </div>
           <div className="k8s-status-cell">
-            <span style={{ color: "#64748B" }}>PODS</span>
+            <span style={{ color: "var(--text-dim)" }}>PODS</span>
             <span style={{ color: clusterStatus.pods === "RUNNING" ? "#22C55E" : "#F59E0B" }}>
               {clusterStatus.pods}
             </span>
           </div>
           <div className="k8s-status-cell">
-            <span style={{ color: "#64748B" }}>DEPLOYMENT</span>
+            <span style={{ color: "var(--text-dim)" }}>DEPLOYMENT</span>
             <span style={{ color: clusterStatus.deployment === "AVAILABLE" ? "#22C55E" : "#38BDF8" }}>
               {clusterStatus.deployment}
             </span>
@@ -367,7 +367,7 @@ const KubernetesCluster = () => {
                       justifyContent: "space-between",
                       fontFamily: "var(--font-mono)",
                       fontSize: "0.66rem",
-                      color: "#64748B",
+                      color: "var(--text-dim)",
                       marginBottom: "0.55rem",
                     }}
                   >
@@ -395,7 +395,7 @@ const KubernetesCluster = () => {
                             <div style={{ color: "#F1F5F9", overflow: "hidden", textOverflow: "ellipsis" }}>
                               {pod.id}
                             </div>
-                            <div style={{ color: "#64748B", fontSize: "0.62rem" }}>
+                            <div style={{ color: "var(--text-dim)", fontSize: "0.62rem" }}>
                               {pod.version}
                             </div>
                           </div>

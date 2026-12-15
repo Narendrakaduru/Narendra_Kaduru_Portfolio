@@ -1,5 +1,4 @@
-
-name: DevSecOps — CodeQL & Dependency Scan
+name: DevSecOps - CodeQL & Dependency Scan
 
 on:
   push:
@@ -15,10 +14,15 @@ permissions:
   contents: read
   security-events: write
 
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   codeql-sast:
     name: CodeQL SAST (JavaScript)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -32,9 +36,29 @@ jobs:
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
 
+  dependency-review:
+    name: Dependency Review (PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Review new dependency changes
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure
+
   dependency-and-fs-scan:
     name: Dependency & Filesystem Vulnerability Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -49,10 +73,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run npm audit (report)
-        run: npm audit --audit-level=high
-        continue-on-error: true
+      - name: Run npm audit (fail on high/critical)
+        run: npm audit --omit=dev --audit-level=high
 
+      # One scan feeds both the Security tab (SARIF) and the gate (exit 1).
       - name: Run Trivy filesystem vulnerability scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -61,5 +85,14 @@ jobs:
           scanners: vuln
           ignore-unfixed: true
           severity: HIGH,CRITICAL
-          format: table
-          exit-code: '1'
+          format: sarif
+          output: trivy-fs.sarif
+          limit-severities-for-sarif: true
+          exit-code: "1"
+
+      - name: Upload Trivy results to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: trivy-fs.sarif
+          category: trivy-filesystem

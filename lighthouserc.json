@@ -1,0 +1,43 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "npm run preview -- --host 127.0.0.1 --port 4175 --strictPort",
+      "startServerReadyPattern": "Local:",
+      "url": [
+        "http://127.0.0.1:4175/",
+        "http://127.0.0.1:4175/blogs/",
+        "http://127.0.0.1:4175/blog/vagrant-cli/"
+      ],
+      "numberOfRuns": 1,
+      "settings": {
+        "chromeFlags": "--headless=new --no-sandbox"
+      }
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": "/$",
+          "assertions": {
+            "categories:performance": ["warn", { "minScore": 0.45 }],
+            "categories:accessibility": ["error", { "minScore": 0.9 }],
+            "categories:best-practices": ["warn", { "minScore": 0.9 }],
+            "categories:seo": ["error", { "minScore": 0.9 }]
+          }
+        },
+        {
+          "matchingUrlPattern": "/(blogs|blog)/",
+          "assertions": {
+            "categories:performance": ["warn", { "minScore": 0.8 }],
+            "categories:accessibility": ["error", { "minScore": 0.9 }],
+            "categories:best-practices": ["warn", { "minScore": 0.9 }],
+            "categories:seo": ["error", { "minScore": 0.9 }]
+          }
+        }
+      ]
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "reports/lighthouse"
+    }
+  }
+}

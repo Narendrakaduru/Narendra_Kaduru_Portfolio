@@ -15,7 +15,7 @@ export const DESIGN_DNA = {
     red: "#EF4444",
     textPrimary: "#F1F5F9",
     textMuted: "#94A3B8",
-    textDim: "#64748B",
+    textDim: "#94A3B8",
   },
   webgl: {
     voidHex: 0x080b12,

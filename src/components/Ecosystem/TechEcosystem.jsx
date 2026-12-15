@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useRef, useState } from "react";
 import "./Ecosystem.css";
 
 const EcosystemThreeGraph = lazy(() => import("./EcosystemThreeGraph"));
@@ -126,8 +126,42 @@ const EDGES = DOMAINS.flatMap((d) =>
 const TechEcosystem = () => {
   const [activeDomainId, setActiveDomainId] = useState("cicd");
   const [hoveredTool, setHoveredTool] = useState(null);
+  const tabRefs = useRef([]);
 
   const activeDomain = DOMAINS.find((d) => d.id === activeDomainId) || DOMAINS[0];
+
+  const focusTab = (index) => {
+    const normalized = (index + DOMAINS.length) % DOMAINS.length;
+    setActiveDomainId(DOMAINS[normalized].id);
+    setHoveredTool(null);
+    tabRefs.current[normalized]?.focus();
+  };
+
+  const handleTabKeyDown = (event, index) => {
+    let nextIndex;
+
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        nextIndex = index + 1;
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        nextIndex = index - 1;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = DOMAINS.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    focusTab(nextIndex);
+  };
 
   return (
     <section
@@ -154,23 +188,33 @@ const TechEcosystem = () => {
         </div>
 
         <div className="eco-domain-bar" role="tablist" aria-label="Technology domains">
-          {DOMAINS.map((domain) => (
-            <button
-              type="button"
-              key={domain.id}
-              role="tab"
-              aria-selected={activeDomainId === domain.id}
-              className={`eco-domain-btn ${
-                activeDomainId === domain.id ? "eco-domain-btn--active" : ""
-              }`}
-              onClick={() => {
-                setActiveDomainId(domain.id);
-                setHoveredTool(null);
-              }}
-            >
-              {domain.label}
-            </button>
-          ))}
+          {DOMAINS.map((domain, index) => {
+            const selected = activeDomainId === domain.id;
+            return (
+              <button
+                type="button"
+                key={domain.id}
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
+                id={`eco-tab-${domain.id}`}
+                role="tab"
+                aria-selected={selected}
+                aria-controls="eco-domain-panel"
+                tabIndex={selected ? 0 : -1}
+                className={`eco-domain-btn ${
+                  selected ? "eco-domain-btn--active" : ""
+                }`}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                onClick={() => {
+                  setActiveDomainId(domain.id);
+                  setHoveredTool(null);
+                }}
+              >
+                {domain.label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="eco-layout">
@@ -190,7 +234,13 @@ const TechEcosystem = () => {
           </div>
 
           {/* Domain Architectural Inspector */}
-          <aside className="eco-inspector" aria-live="polite">
+          <aside
+            className="eco-inspector"
+            id="eco-domain-panel"
+            role="tabpanel"
+            aria-labelledby={`eco-tab-${activeDomainId}`}
+            tabIndex={0}
+          >
             <div
               style={{
                 fontFamily: "var(--font-mono)",
@@ -211,13 +261,19 @@ const TechEcosystem = () => {
               {activeDomain.role}
             </p>
 
-            <div className="eco-tool-list">
+            <div
+              className="eco-tool-list"
+              onMouseLeave={() => setHoveredTool(null)}
+            >
               {activeDomain.tools.map((tool) => (
                 <button
                   type="button"
                   key={tool}
                   className={`eco-tool-chip ${hoveredTool === tool ? "eco-tool-chip--active" : ""}`}
+                  aria-pressed={hoveredTool === tool}
                   onMouseEnter={() => setHoveredTool(tool)}
+                  onFocus={() => setHoveredTool(tool)}
+                  onBlur={() => setHoveredTool(null)}
                   onClick={() => setHoveredTool(tool)}
                 >
                   {tool}
@@ -235,7 +291,7 @@ const TechEcosystem = () => {
                 style={{
                   fontFamily: "var(--font-mono)",
                   fontSize: "0.68rem",
-                  color: "#64748B",
+                  color: "var(--text-dim)",
                   marginBottom: "0.45rem",
                 }}
               >

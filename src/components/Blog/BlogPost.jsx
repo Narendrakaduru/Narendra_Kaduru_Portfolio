@@ -1,57 +1,205 @@
+import { Suspense, lazy, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { Helmet } from "@dr.pogodin/react-helmet";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { ArrowLeft, BookOpen, RotateCcw } from "lucide-react";
 import blogs from "./posts.js";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
-import CodeBlock from "./CodeBlock";
 import ShareBar from "./ShareBar";
+import Seo from "../Seo";
+import SkipLink from "../SkipLink";
+import {
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_PREVIEW_IMAGE,
+} from "../../config/site";
+import { toDateTime } from "../../utils/date";
 import "./Blog.css";
 
-const SITE_URL = "https://narendra-kaduru.netlify.app";
+const CodeBlock = lazy(() => import("./CodeBlock"));
+
+// react-markdown passes its AST node to every renderer. Copy the remaining
+// props before dropping `node` so React's frozen dev-mode props are untouched.
+function domProps(props) {
+  const next = { ...props };
+  delete next.node;
+  return next;
+}
+
+const markdownComponents = {
+  // react-markdown wraps fenced code in <pre>. Returning CodeBlock (a div)
+  // from the code renderer would create invalid <pre><div> nesting, so the
+  // block is handled here and the outer <pre> is removed.
+  pre({ children }) {
+    const codeElement = Array.isArray(children) ? children[0] : children;
+    const className = codeElement?.props?.className || "";
+    const match = /language-([\w-]+)/.exec(className);
+
+    if (match) {
+      const value = String(codeElement?.props?.children ?? "");
+      return (
+        <Suspense
+          fallback={
+            <pre className="code-block-fallback" tabIndex={0}>
+              <code>{value.replace(/\n+$/, "")}</code>
+            </pre>
+          }
+        >
+          <CodeBlock language={match[1]} value={value} />
+        </Suspense>
+      );
+    }
+
+    return (
+      <pre tabIndex={0}>{children}</pre>
+    );
+  },
+  code({ className, children, ...props }) {
+    return (
+      <code className={className} {...domProps(props)}>
+        {children}
+      </code>
+    );
+  },
+  img({ alt, ...props }) {
+    return (
+      <img
+        alt={alt || ""}
+        loading="lazy"
+        decoding="async"
+        {...domProps(props)}
+      />
+    );
+  },
+  table({ children, ...props }) {
+    return (
+      <div className="table-scroll">
+        <table {...domProps(props)}>{children}</table>
+      </div>
+    );
+  },
+  input({ type = "text", checked, disabled, ...props }) {
+    // GFM task lists render bare checkboxes; give them an accessible name.
+    if (type === "checkbox") {
+      return (
+        <input
+          type="checkbox"
+          checked={checked}
+          disabled={disabled}
+          readOnly
+          aria-label={checked ? "Completed task" : "Incomplete task"}
+          {...domProps(props)}
+        />
+      );
+    }
+    return <input type={type} disabled={disabled} {...domProps(props)} />;
+  },
+  a({ href, children, ...props }) {
+    const isExternal = /^https?:\/\//i.test(href || "");
+    return (
+      <a
+        href={href}
+        {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...domProps(props)}
+      >
+        {children}
+      </a>
+    );
+  },
+};
 
 const BlogPost = () => {
   const { id } = useParams();
   const post = blogs.find((p) => p.slug === id);
-  const [content, setContent] = useState("");
+  const [fetchState, setFetchState] = useState(() => ({
+    slug: post?.slug ?? null,
+    status: post ? "loading" : "notfound",
+    content: "",
+  }));
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-    if (!post) return;
-    setContent("");
+    if (!post) {
+      setFetchState({ slug: null, status: "notfound", content: "" });
+      return undefined;
+    }
 
-    fetch(`/blogs/${post.slug}.md`)
-      .then((res) => {
-        const contentType = res.headers.get("content-type");
-        if (!res.ok || (contentType && contentType.includes("text/html"))) {
-          throw new Error("Post not found");
+    const controller = new AbortController();
+    setFetchState({ slug: post.slug, status: "loading", content: "" });
+
+    fetch(`/blogs/${post.slug}.md`, {
+      signal: controller.signal,
+      cache: "no-cache",
+    })
+      .then(async (res) => {
+        if (res.status === 404) {
+          const error = new Error("Post not found");
+          error.code = "notfound";
+          throw error;
         }
+        if (!res.ok) {
+          const error = new Error("Post request failed");
+          error.code = "network";
+          throw error;
+        }
+
+        const contentType = res.headers.get("content-type");
+        if (contentType && contentType.includes("text/html")) {
+          const error = new Error("Post not found");
+          error.code = "notfound";
+          throw error;
+        }
+
         return res.text();
       })
       .then((text) => {
         if (text.trim().toLowerCase().startsWith("<!doctype html")) {
-          throw new Error("Post not found");
+          const error = new Error("Post not found");
+          error.code = "notfound";
+          throw error;
         }
-        setContent(text);
+        setFetchState({ slug: post.slug, status: "ready", content: text });
       })
-      .catch(() =>
-        setContent("# 404 Not Found\nThe blog post could not be loaded.")
-      );
-  }, [post]);
+      .catch((error) => {
+        if (error.name === "AbortError") return;
+        setFetchState({
+          slug: post.slug,
+          status: error.code === "notfound" ? "notfound" : "error",
+          content: "",
+        });
+      });
+
+    return () => controller.abort();
+  }, [post, reloadKey]);
 
   if (!post) {
     return (
       <>
+        <Seo
+          title="Post not found | Narendra Kaduru"
+          description="The requested engineering journal article could not be found."
+          path={`/blog/${id || ""}`}
+          noindex
+        />
+        <SkipLink />
         <Navbar />
-        <main className="blog-post-container">
+        <main id="main-content" tabIndex={-1} className="blog-post-container">
           <div className="eng-shell">
             <Link to="/blogs" className="blog-back-link">
-              <ArrowLeft size={14} />
+              <ArrowLeft size={14} aria-hidden="true" />
               <span>Back to Engineering Journal</span>
             </Link>
-            <h2>Post not found</h2>
+            <div className="blog-fetch-message" role="alert">
+              <h1>Post not found</h1>
+              <p>
+                This article is not part of the engineering journal. Browse the
+                index to find a published write-up.
+              </p>
+              <Link to="/blogs" className="eng-btn eng-btn--primary">
+                Browse articles
+              </Link>
+            </div>
           </div>
         </main>
         <Footer />
@@ -59,65 +207,54 @@ const BlogPost = () => {
     );
   }
 
+  const publishedTime = post.publishedAt || toDateTime(post.date);
+  // Navigating between articles reuses this component. Ignore the previous
+  // article's state until the effect for the new slug has run.
+  const currentState =
+    fetchState.slug === post.slug
+      ? fetchState
+      : { status: "loading", content: "" };
+  const isLoading = currentState.status === "loading";
+  const noindex =
+    currentState.status === "notfound" || currentState.status === "error";
+
   return (
     <>
-      <Helmet>
-        <title>{post.title} | Narendra Kaduru</title>
-        <meta name="description" content={post.excerpt} />
-        <link
-          rel="canonical"
-          href={`${SITE_URL}/blog/${post.slug}`}
-        />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={post.title} />
-        {post.image ? (
-          <meta
-            property="og:image"
-            content={`${SITE_URL}${post.image}`}
-          />
-        ) : null}
-        <meta property="og:description" content={post.excerpt} />
-        <meta
-          property="og:url"
-          content={`${SITE_URL}/blog/${post.slug}`}
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={post.title} />
-        <meta name="twitter:description" content={post.excerpt} />
-        {post.image ? (
-          <meta
-            name="twitter:image"
-            content={`${SITE_URL}${post.image}`}
-          />
-        ) : null}
-      </Helmet>
+      <Seo
+        title={`${post.title} | ${SITE_NAME}`}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        image={post.image || SOCIAL_PREVIEW_IMAGE}
+        imageAlt={post.title}
+        type="article"
+        noindex={noindex}
+        article={
+          publishedTime
+            ? {
+                publishedTime,
+                author: SITE_NAME,
+                section: post.tag,
+              }
+            : null
+        }
+      />
 
+      <SkipLink />
       <Navbar />
 
-      <main className="blog-post-container">
+      <main id="main-content" tabIndex={-1} className="blog-post-container">
         <div className="eng-shell">
           <div className="blog-post">
             <Link to="/blogs" className="blog-back-link">
-              <ArrowLeft size={14} />
+              <ArrowLeft size={14} aria-hidden="true" />
               <span>Back to Engineering Journal</span>
             </Link>
 
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "1rem",
-                alignItems: "center",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.75rem",
-                color: "#94A3B8",
-                marginBottom: "1.25rem",
-              }}
-            >
+            <div className="blog-post-meta">
               <span className="journal-tag">{post.tag}</span>
-              <span>{post.date}</span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
-                <BookOpen size={13} color="#38BDF8" />
+              <time dateTime={publishedTime}>{post.date}</time>
+              <span className="blog-post-readtime">
+                <BookOpen size={13} color="#38BDF8" aria-hidden="true" />
                 {post.read_time} min read
               </span>
             </div>
@@ -129,42 +266,61 @@ const BlogPost = () => {
               variant="strip"
             />
 
-            <article className="post-container">
+            <article className="post-container" aria-busy={isLoading}>
               {post.image && (
                 <img
                   src={post.image}
                   alt={post.title}
                   className="blog-feature-image"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                 />
               )}
 
-              {content === "" ? (
-                <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.85rem", color: "#94A3B8" }}>
+              {isLoading && (
+                <div className="blog-fetch-message" role="status" aria-live="polite">
                   Loading article markdown...
                 </div>
-              ) : (
+              )}
+
+              {currentState.status === "error" && (
+                <div className="blog-fetch-message" role="alert">
+                  <h2>Article could not be loaded</h2>
+                  <p>
+                    The network request failed. Check your connection and try
+                    again.
+                  </p>
+                  <button
+                    type="button"
+                    className="eng-btn eng-btn--primary"
+                    onClick={() => setReloadKey((key) => key + 1)}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    <span>Retry</span>
+                  </button>
+                </div>
+              )}
+
+              {currentState.status === "notfound" && (
+                <div className="blog-fetch-message" role="alert">
+                  <h2>Article unavailable</h2>
+                  <p>
+                    The markdown file for this post is missing. The journal index
+                    still lists every published article.
+                  </p>
+                  <Link to="/blogs" className="eng-btn eng-btn--primary">
+                    Back to all articles
+                  </Link>
+                </div>
+              )}
+
+              {currentState.status === "ready" && (
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
-                  components={{
-                    code({ inline, className, children, ...props }) {
-                      const match = /language-(\w+)/.exec(className || "");
-                      if (!inline && match) {
-                        return (
-                          <CodeBlock
-                            language={match[1]}
-                            value={String(children).replace(/\n$/, "")}
-                          />
-                        );
-                      }
-                      return (
-                        <code className={className} {...props}>
-                          {children}
-                        </code>
-                      );
-                    },
-                  }}
+                  components={markdownComponents}
                 >
-                  {content}
+                  {currentState.content}
                 </ReactMarkdown>
               )}
             </article>

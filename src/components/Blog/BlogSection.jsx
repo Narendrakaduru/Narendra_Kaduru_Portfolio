@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
 import blogs from "./posts.js";
+import { toDateTime } from "../../utils/date";
 import "./Blog.css";
 
 const BlogSection = () => {
@@ -51,7 +52,7 @@ const BlogSection = () => {
             <Link to={`/blog/${blog.slug}`} className="journal-row" key={blog.id}>
               <div className="journal-meta-col">
                 <span className="journal-tag">{blog.tag}</span>
-                <span>{blog.date}</span>
+                <time dateTime={toDateTime(blog.date)}>{blog.date}</time>
               </div>
 
               <div>
@@ -60,7 +61,7 @@ const BlogSection = () => {
               </div>
 
               <div className="journal-read-time">
-                <BookOpen size={14} color="#38BDF8" />
+                <BookOpen size={14} color="#38BDF8" aria-hidden="true" />
                 <span>{blog.read_time} min read</span>
               </div>
 

@@ -1,11 +1,46 @@
 [build]
-  command = "npm ci && npm run build"
+  command = "npm ci && npm run verify:blogs && npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Static routes (/, /blogs, /blog/:slug, /404.html, robots.txt, sitemap.xml) are
+# emitted by the build. There is deliberately no SPA catch-all here: unknown
+# paths must return a real 404 instead of a 200 soft-404 application shell.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+  X-Content-Type-Options = "nosniff"
+  X-Frame-Options = "DENY"
+  Referrer-Policy = "strict-origin-when-cross-origin"
+  Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+  Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.emailjs.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+  Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+  Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/blog/*/index.html"
+  [headers.values]
+  Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/blogs/*.md"
+  [headers.values]
+  X-Robots-Tag = "noindex, nofollow"
+  Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/404.html"
+  [headers.values]
+  X-Robots-Tag = "noindex, nofollow"

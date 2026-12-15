@@ -1,9 +1,19 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { SITE_URL } from './src/config/site.js'
+
+function htmlSiteMeta() {
+  return {
+    name: 'html-site-meta',
+    transformIndexHtml(html) {
+      return html.replaceAll('%SITE_URL%', SITE_URL)
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), htmlSiteMeta()],
   resolve: {
     dedupe: ['react', 'react-dom'],
   },
@@ -33,5 +43,11 @@ export default defineConfig({
         },
       },
     },
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./tests/setup.js'],
+    include: ['tests/unit/**/*.test.{js,jsx}'],
+    restoreMocks: true,
   },
 })

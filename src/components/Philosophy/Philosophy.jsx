@@ -146,7 +146,7 @@ function PillarDiagram({ index }) {
           />
           <circle cx="204" cy="28" r="4" fill="#38BDF8" />
           <circle cx="342" cy="30" r="4" fill="#22C55E" />
-          <text x="20" y="24" fill="#64748B" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+          <text x="20" y="24" fill="var(--text-dim)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
             METRICS · TRACES · ALERTS
           </text>
         </g>
@@ -177,6 +177,7 @@ const Philosophy = () => {
   const marqueeRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoCycle, setAutoCycle] = useState(true);
+  const railRefs = useRef([]);
 
   useEffect(() => {
     if (!autoCycle) return undefined;
@@ -223,6 +224,39 @@ const Philosophy = () => {
   const activePillar = PILLARS[activeIndex];
   const activeRailX = 60 + activeIndex * 120;
 
+  const selectPrinciple = (index) => {
+    const normalized = (index + PILLARS.length) % PILLARS.length;
+    setActiveIndex(normalized);
+    setAutoCycle(false);
+    railRefs.current[normalized]?.focus();
+  };
+
+  const handleRailKeyDown = (event, index) => {
+    let nextIndex;
+
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        nextIndex = index + 1;
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        nextIndex = index - 1;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = PILLARS.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    selectPrinciple(nextIndex);
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -254,7 +288,9 @@ const Philosophy = () => {
               type="button"
               className="philosophy-cycle-btn"
               onClick={() => setAutoCycle((c) => !c)}
-              aria-label={autoCycle ? "Pause principle highlight" : "Resume principle highlight"}
+              aria-label={
+                autoCycle ? "Pause auto-cycle" : "Resume paused auto-cycle"
+              }
             >
               {autoCycle ? <Pause size={11} /> : <Play size={11} />}
               <span>{autoCycle ? "Auto-cycle" : "Paused"}</span>
@@ -304,11 +340,19 @@ const Philosophy = () => {
               <button
                 type="button"
                 role="tab"
-                aria-selected={activeIndex === idx}
                 key={item.index}
+                id={`philosophy-tab-${item.index}`}
+                aria-selected={activeIndex === idx}
+                aria-controls="philosophy-panel"
+                tabIndex={activeIndex === idx ? 0 : -1}
+                ref={(element) => {
+                  railRefs.current[idx] = element;
+                }}
                 className={`philosophy-rail-tab ${
                   activeIndex === idx ? "philosophy-rail-tab--active" : ""
                 }`}
+                onKeyDown={(event) => handleRailKeyDown(event, idx)}
+                onFocus={() => setAutoCycle(false)}
                 onClick={() => {
                   setActiveIndex(idx);
                   setAutoCycle(false);
@@ -330,6 +374,7 @@ const Philosophy = () => {
                   type="button"
                   key={item.index}
                   className={`philosophy-row ${isActive ? "philosophy-row--active" : ""}`}
+                  aria-pressed={isActive}
                   onMouseEnter={() => {
                     setActiveIndex(idx);
                     setAutoCycle(false);
@@ -363,7 +408,13 @@ const Philosophy = () => {
           </div>
 
           {/* Right: Editorial Principle Spotlight */}
-          <aside className="philosophy-spotlight" aria-live="polite">
+          <aside
+            className="philosophy-spotlight"
+            id="philosophy-panel"
+            role="tabpanel"
+            aria-labelledby={`philosophy-tab-${activePillar.index}`}
+            tabIndex={0}
+          >
             <div className="philosophy-spotlight-meta">
               <span>Principle {activePillar.index}</span>
               <span>{activePillar.tag}</span>

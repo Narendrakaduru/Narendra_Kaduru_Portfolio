@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import emailjs from "emailjs-com";
 import { ArrowUpRight, Send, Terminal } from "lucide-react";
+import { EMAILJS_CONFIG } from "../../config/site";
 import "./Contact.css";
+
+const MIN_FORM_SECONDS = 2.5;
+const RESUBMIT_COOLDOWN_MS = 30_000;
 
 const TERMINAL_LINES = [
   "$ git status",
@@ -11,6 +15,8 @@ const TERMINAL_LINES = [
 
 export default function Contact() {
   const formRef = useRef(null);
+  const startedAt = useRef(Date.now());
+  const lastSentAt = useRef(0);
   const [sending, setSending] = useState(false);
   const [replyEmail, setReplyEmail] = useState("");
   const [status, setStatus] = useState(null); // { type: 'ok' | 'err', text: string }
@@ -36,17 +42,53 @@ export default function Contact() {
     return () => clearInterval(id);
   }, []);
 
+  const resetForm = () => {
+    formRef.current?.reset();
+    setReplyEmail("");
+    startedAt.current = Date.now();
+  };
+
   const sendEmail = (e) => {
     e.preventDefault();
+    const form = formRef.current;
+    if (!form) return;
+
     setSending(true);
     setStatus(null);
 
+    const data = new FormData(form);
+    const honeypot = String(data.get("website") || "").trim();
+    const elapsedSeconds = (Date.now() - startedAt.current) / 1000;
+
+    // Bots fill hidden fields and submit instantly. Show a success response so
+    // they do not learn which check rejected the message.
+    if (honeypot || elapsedSeconds < MIN_FORM_SECONDS) {
+      setSending(false);
+      setStatus({
+        type: "ok",
+        text: "[200 OK] Message dispatched successfully. I will respond shortly.",
+      });
+      resetForm();
+      return;
+    }
+
+    if (Date.now() - lastSentAt.current < RESUBMIT_COOLDOWN_MS) {
+      setSending(false);
+      setStatus({
+        type: "err",
+        text: "[RATE] Please wait a moment before sending another message.",
+      });
+      return;
+    }
+
+    lastSentAt.current = Date.now();
+
     emailjs
       .sendForm(
-        "service_8ei1rhg",
-        "template_wtpf6hn",
-        formRef.current,
-        "FF_ZQCa33pdeMrO0s"
+        EMAILJS_CONFIG.serviceId,
+        EMAILJS_CONFIG.templateId,
+        form,
+        EMAILJS_CONFIG.publicKey
       )
       .then(
         () => {
@@ -55,11 +97,12 @@ export default function Contact() {
             type: "ok",
             text: "[200 OK] Message dispatched successfully. I will respond shortly.",
           });
-          e.target.reset();
-          setReplyEmail("");
+          resetForm();
         },
         (error) => {
           console.error(error?.text || error);
+          // Allow an immediate retry after a transient delivery failure.
+          lastSentAt.current = 0;
           setSending(false);
           setStatus({
             type: "err",
@@ -198,7 +241,7 @@ export default function Contact() {
               Send a Message
             </div>
 
-            <form ref={formRef} onSubmit={sendEmail}>
+            <form ref={formRef} onSubmit={sendEmail} aria-busy={sending}>
               <div className="contact-field">
                 <label className="contact-label" htmlFor="name">
                   Name
@@ -209,6 +252,7 @@ export default function Contact() {
                   id="name"
                   name="name"
                   placeholder="Your Name"
+                  autoComplete="name"
                   required
                 />
               </div>
@@ -223,6 +267,7 @@ export default function Contact() {
                   id="email"
                   name="email"
                   placeholder="you@company.com"
+                  autoComplete="email"
                   value={replyEmail}
                   onChange={(e) => setReplyEmail(e.target.value)}
                   required
@@ -259,6 +304,18 @@ export default function Contact() {
 
               <input type="hidden" name="reply_to" value={replyEmail} />
 
+              {/* Honeypot: off-screen, out of the tab order, and hidden from AT. */}
+              <div className="contact-honeypot" aria-hidden="true">
+                <label htmlFor="website">Leave this field blank</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               <button
                 type="submit"
                 className="eng-btn eng-btn--primary"
@@ -271,7 +328,9 @@ export default function Contact() {
               {status && (
                 <div
                   className={`contact-status-msg contact-status-msg--${status.type}`}
-                  role="status"
+                  role={status.type === "err" ? "alert" : "status"}
+                  aria-live={status.type === "err" ? "assertive" : "polite"}
+                  aria-atomic="true"
                 >
                   {status.text}
                 </div>

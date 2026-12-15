@@ -1,15 +1,15 @@
-import { Suspense, lazy, useEffect, useRef } from "react";
-import { Helmet } from "@dr.pogodin/react-helmet";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { lazy, useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import Navbar from "../Navbar/Navbar";
 import Hero from "../Hero/Hero";
 import Philosophy from "../Philosophy/Philosophy";
 import Footer from "../Footer/Footer";
+import Seo from "../Seo";
+import LazySection from "./LazySection";
+import SkipLink from "../SkipLink";
 import { OpticalCursorField } from "../Motion/OpticalPrimitives";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../../config/site";
 import { prefersReducedMotion } from "../../design/designDNA";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CicdSimulator = lazy(() => import("../Engineering/CicdSimulator"));
 const DevSecOpsGate = lazy(() => import("../Engineering/DevSecOpsGate"));
@@ -23,111 +23,105 @@ const Projects = lazy(() => import("../Projects/Projects"));
 const BlogSection = lazy(() => import("../Blog/BlogSection"));
 const Contact = lazy(() => import("../Contact/Contact"));
 
-function SectionPlaceholder() {
-  return (
-    <div
-      style={{
-        minHeight: "220px",
-        borderTop: "1px solid rgba(148, 163, 184, 0.12)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontFamily: "var(--font-mono)",
-        fontSize: "0.75rem",
-        color: "#64748B",
-      }}
-    >
-      LOADING MODULE...
-    </div>
-  );
-}
-
 function Home() {
   const mainRef = useRef(null);
+  const { hash } = useLocation();
 
+  // Section headers live inside lazy sections, so observe them as they mount
+  // instead of running a one-shot GSAP query while Suspense is still loading.
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
 
-    const ctx = gsap.context(() => {
-      const headers = gsap.utils.toArray(".eng-section-header");
-      headers.forEach((header) => {
-        gsap.from(header, {
-          y: 22,
-          opacity: 0,
-          duration: 0.7,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: header,
-            start: "top 88%",
-            once: true,
-          },
-        });
-      });
-    }, mainRef);
+    const main = mainRef.current;
+    if (!main || typeof IntersectionObserver === "undefined") return undefined;
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("eng-section-header--revealed");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    const register = () => {
+      main
+        .querySelectorAll(".eng-section-header:not([data-reveal-registered])")
+        .forEach((header) => {
+          header.setAttribute("data-reveal-registered", "true");
+          header.classList.add("eng-section-header--reveal");
+          observer.observe(header);
+        });
+    };
+
+    register();
+    const mutations = new MutationObserver(register);
+    mutations.observe(main, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+    };
   }, []);
+
+  const force = (id) => hash === `#${id}`;
 
   return (
     <>
-      <Helmet>
-        <title>Narendra Kaduru | DevOps, Cloud & DevSecOps Engineer</title>
-        <meta
-          name="description"
-          content="Senior Software Engineer & DevOps Architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms."
-        />
-        <link rel="canonical" href="https://narendra-kaduru.netlify.app/" />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Narendra Kaduru" />
-        <meta
-          property="og:title"
-          content="Narendra Kaduru - DevOps, Cloud & DevSecOps Engineer"
-        />
-        <meta
-          property="og:description"
-          content="Senior Software Engineer & DevOps Architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms."
-        />
-        <meta property="og:url" content="https://narendra-kaduru.netlify.app/" />
-        <meta
-          property="og:image"
-          content="https://narendra-kaduru.netlify.app/preview_v1.0.6.png"
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Narendra Kaduru - DevOps, Cloud & DevSecOps Engineer"
-        />
-        <meta
-          name="twitter:description"
-          content="Senior Software Engineer & DevOps Architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms."
-        />
-        <meta
-          name="twitter:image"
-          content="https://narendra-kaduru.netlify.app/preview_v1.0.6.png"
-        />
-      </Helmet>
+      <Seo
+        title={SITE_TITLE}
+        description={SITE_DESCRIPTION}
+        path="/"
+      />
       <OpticalCursorField />
-      <a href="#main-content" className="sr-only-focusable">
-        Skip to main content
-      </a>
+      <SkipLink />
       <Navbar />
-      <main id="main-content" ref={mainRef} style={{ position: "relative", zIndex: 1 }}>
+      <main
+        id="main-content"
+        ref={mainRef}
+        tabIndex={-1}
+        style={{ position: "relative", zIndex: 1 }}
+      >
         <Hero />
         <Philosophy />
-        <Suspense fallback={<SectionPlaceholder />}>
+        <LazySection forceLoad={force("engineering")} minHeight={560}>
           <CicdSimulator />
+        </LazySection>
+        <LazySection forceLoad={force("devsecops")} minHeight={500}>
           <DevSecOpsGate />
+        </LazySection>
+        <LazySection forceLoad={force("kubernetes")} minHeight={560}>
           <KubernetesCluster />
+        </LazySection>
+        <LazySection forceLoad={force("gitops")} minHeight={500}>
           <GitOpsWorkflow />
+        </LazySection>
+        <LazySection forceLoad={force("automation")} minHeight={500}>
           <InfraAutomation />
+        </LazySection>
+        <LazySection forceLoad={force("observability")} minHeight={560}>
           <ObservabilitySection />
+        </LazySection>
+        <LazySection forceLoad={force("experience")} minHeight={480}>
           <Experience />
+        </LazySection>
+        <LazySection
+          forceLoad={force("technologies") || force("skills")}
+          minHeight={620}
+        >
           <TechEcosystem />
+        </LazySection>
+        <LazySection forceLoad={force("projects")} minHeight={520}>
           <Projects />
+        </LazySection>
+        <LazySection forceLoad={force("blog")} minHeight={520}>
           <BlogSection />
+        </LazySection>
+        <LazySection forceLoad={force("contact")} minHeight={520}>
           <Contact />
-        </Suspense>
+        </LazySection>
       </main>
       <Footer />
     </>

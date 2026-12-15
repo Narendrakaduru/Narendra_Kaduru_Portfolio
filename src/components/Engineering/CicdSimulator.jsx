@@ -381,15 +381,15 @@ const CicdSimulator = () => {
                 </p>
 
                 <div className="cicd-inspector-row">
-                  <span style={{ color: "#64748B" }}>Toolchain</span>
+                  <span style={{ color: "var(--text-dim)" }}>Toolchain</span>
                   <span>{inspectedStage.tools}</span>
                 </div>
                 <div className="cicd-inspector-row">
-                  <span style={{ color: "#64748B" }}>Output Artifact</span>
+                  <span style={{ color: "var(--text-dim)" }}>Output Artifact</span>
                   <span style={{ color: "#38BDF8" }}>{inspectedStage.artifact}</span>
                 </div>
                 <div className="cicd-inspector-row">
-                  <span style={{ color: "#64748B" }}>Simulated Duration</span>
+                  <span style={{ color: "var(--text-dim)" }}>Simulated Duration</span>
                   <span>{inspectedStage.duration}</span>
                 </div>
               </div>
@@ -400,7 +400,7 @@ const CicdSimulator = () => {
                 borderTop: "1px solid var(--line-hairline)",
                 fontFamily: "var(--font-mono)",
                 fontSize: "0.7rem",
-                color: "#64748B",
+                color: "var(--text-dim)",
               }}
             >
               Client-side simulation modeled on enterprise CI/CD pipelines (not connected to live infrastructure).

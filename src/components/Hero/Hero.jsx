@@ -1,8 +1,9 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
-import { HashLink } from "react-router-hash-link";
+import { Fragment, Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion as Motion } from "motion/react";
 import { ArrowRight, Download, Pause, Play, RotateCcw, Terminal } from "lucide-react";
 import portraitPhoto from "../../assets/Narendra_Portrait_web.png";
+import { trackEvent } from "../../lib/analytics";
 import { DecryptText } from "../Motion/OpticalPrimitives";
 import "./Hero.css";
 
@@ -95,6 +96,11 @@ const Hero = () => {
     setIsPaused(false);
   };
 
+  const selectNode = (index) => {
+    setActiveIndex(index);
+    setIsPaused(true);
+  };
+
   return (
     <section className="hero-command eng-grid-bg" id="home">
       <Suspense fallback={null}>
@@ -114,6 +120,11 @@ const Hero = () => {
                   src={portraitPhoto}
                   alt="Narendra Kaduru"
                   className="hero-portrait-img"
+                  width="720"
+                  height="738"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                 />
               </div>
 
@@ -143,26 +154,24 @@ const Hero = () => {
             </p>
 
             <div className="hero-actions">
-              <HashLink smooth to="/#engineering" className="eng-btn eng-btn--primary">
+              <Link to="/#engineering" className="eng-btn eng-btn--primary">
                 <span>Explore My Engineering Work</span>
                 <ArrowRight size={15} />
-              </HashLink>
+              </Link>
 
-              <HashLink smooth to="/#contact" className="eng-btn">
+              <Link to="/#contact" className="eng-btn">
                 <span>Let&apos;s Connect</span>
-              </HashLink>
+              </Link>
 
               <a
                 href="/resume/Narendra_Kaduru_DevOps_Resume_2026.docx"
                 className="hero-resume-link"
                 download
                 onClick={() => {
-                  if (window.gtag) {
-                    window.gtag("event", "download_resume", {
-                      event_category: "engagement",
-                      event_label: "Narendra Kaduru Resume 2026",
-                    });
-                  }
+                  trackEvent("download_resume", {
+                    event_category: "engagement",
+                    event_label: "Narendra Kaduru Resume 2026",
+                  });
                 }}
               >
                 <Download size={13} />
@@ -192,7 +201,6 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            aria-label="Animated DevOps delivery pipeline from Developer to Production"
           >
             <div className="hero-schematic-header">
               <div className="hero-schematic-title">
@@ -225,7 +233,7 @@ const Hero = () => {
               <svg
                 viewBox="0 0 650 440"
                 className="hero-svg"
-                role="img"
+                role="group"
                 aria-label="Interactive CI/CD pipeline trace"
               >
                 <defs>
@@ -243,13 +251,13 @@ const Hero = () => {
                   </filter>
                 </defs>
 
-                <text x="20" y="24" fill="#64748B" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+                <text x="20" y="24" fill="#94A3B8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
                   01–04 · Source &amp; Build
                 </text>
-                <text x="20" y="164" fill="#64748B" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+                <text x="20" y="164" fill="#94A3B8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
                   05–08 · Quality, Security &amp; Packaging
                 </text>
-                <text x="20" y="304" fill="#64748B" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+                <text x="20" y="304" fill="#94A3B8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
                   09–11 · GitOps &amp; Production
                 </text>
 
@@ -292,101 +300,123 @@ const Hero = () => {
                     : isDone
                     ? "#0A1718"
                     : "#0A0E18";
+                  // Keep the accessible name in sync with the text that is
+                  // actually painted (axe requires visible text in the name).
+                  const nodeNumber = String(idx + 1).padStart(2, "0");
+                  const nodeSub =
+                    node.id === "build" && isCurrent
+                      ? `build ${buildPct}%`
+                      : node.id === "kubernetes"
+                      ? `pods ${podCount}/3`
+                      : node.sub;
 
                   return (
-                    <g
-                      key={node.id}
-                      transform={`translate(${node.x}, ${node.y})`}
-                      onClick={() => {
-                        setActiveIndex(idx);
-                        setIsPaused(true);
-                      }}
-                      style={{ cursor: "pointer" }}
-                    >
-                      {isCurrent && (
+                    <Fragment key={node.id}>
+                      <g
+                        transform={`translate(${node.x}, ${node.y})`}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${nodeNumber} ${node.label}: ${nodeSub}${
+                          isCurrent ? ", current stage" : ""
+                        }`}
+                        aria-pressed={isCurrent}
+                        onClick={() => selectNode(idx)}
+                        onKeyDown={(event) => {
+                          if (event.key !== "Enter" && event.key !== " ") return;
+                          event.preventDefault();
+                          selectNode(idx);
+                        }}
+                        style={{ cursor: "pointer" }}
+                      >
+                        {isCurrent && (
+                          <rect
+                            x="-58"
+                            y="-29"
+                            width="116"
+                            height="58"
+                            rx="4"
+                            fill="none"
+                            stroke="#38BDF8"
+                            strokeWidth="1"
+                            opacity="0.45"
+                          />
+                        )}
+
                         <rect
-                          x="-58"
-                          y="-29"
-                          width="116"
-                          height="58"
-                          rx="4"
-                          fill="none"
-                          stroke="#38BDF8"
-                          strokeWidth="1"
-                          opacity="0.45"
+                          x="-54"
+                          y="-25"
+                          width="108"
+                          height="50"
+                          rx="3"
+                          fill={fillColor}
+                          stroke={strokeColor}
+                          strokeWidth={isCurrent ? "1.6" : "1.1"}
                         />
-                      )}
 
-                      <rect
-                        x="-54"
-                        y="-25"
-                        width="108"
-                        height="50"
-                        rx="3"
-                        fill={fillColor}
-                        stroke={strokeColor}
-                        strokeWidth={isCurrent ? "1.6" : "1.1"}
-                      />
+                        <circle
+                          cx="-41"
+                          cy="-12"
+                          r="3"
+                          fill={isDone ? "#22C55E" : isCurrent ? "#38BDF8" : "#475569"}
+                        />
 
-                      <circle
-                        cx="-41"
-                        cy="-12"
-                        r="3"
-                        fill={isDone ? "#22C55E" : isCurrent ? "#38BDF8" : "#475569"}
-                      />
+                        {node.id === "kubernetes" && (
+                          <g transform="translate(22, 14)">
+                            {[0, 1, 2].map((p) => (
+                              <rect
+                                key={p}
+                                x={p * 8}
+                                y="-5"
+                                width="5"
+                                height="5"
+                                rx="1"
+                                fill={p < podCount ? "#22C55E" : "#334155"}
+                              />
+                            ))}
+                          </g>
+                        )}
+                      </g>
 
+                      {/* Painted text lives outside the button so the visible
+                          text cannot contradict the accessible name. */}
                       <text
-                        x="44"
-                        y="-10"
+                        x={node.x + 44}
+                        y={node.y - 10}
                         textAnchor="end"
-                        fill="#64748B"
+                        fill="#94A3B8"
                         fontSize="8.5"
                         fontFamily="JetBrains Mono, monospace"
+                        aria-hidden="true"
+                        style={{ pointerEvents: "none" }}
                       >
-                        {String(idx + 1).padStart(2, "0")}
+                        {nodeNumber}
                       </text>
 
                       <text
-                        x="-42"
-                        y="5"
+                        x={node.x - 42}
+                        y={node.y + 5}
                         fill="#F1F5F9"
                         fontSize="11"
                         fontWeight="600"
                         fontFamily="Inter, sans-serif"
+                        aria-hidden="true"
+                        style={{ pointerEvents: "none" }}
                       >
                         {node.label}
                       </text>
 
                       <text
-                        x="-42"
-                        y="18"
+                        x={node.x - 42}
+                        y={node.y + 18}
                         fill={isDone ? "#22C55E" : isCurrent ? "#38BDF8" : "#94A3B8"}
                         fontSize="8.5"
                         fontFamily="JetBrains Mono, monospace"
+                        aria-hidden="true"
+                        style={{ pointerEvents: "none" }}
                       >
-                        {node.id === "build" && isCurrent
-                          ? `build ${buildPct}%`
-                          : node.id === "kubernetes"
-                          ? `pods ${podCount}/3`
-                          : node.sub}
+                        {nodeSub}
                       </text>
-
-                      {node.id === "kubernetes" && (
-                        <g transform="translate(22, 14)">
-                          {[0, 1, 2].map((p) => (
-                            <rect
-                              key={p}
-                              x={p * 8}
-                              y="-5"
-                              width="5"
-                              height="5"
-                              rx="1"
-                              fill={p < podCount ? "#22C55E" : "#334155"}
-                            />
-                          ))}
-                        </g>
-                      )}
-                    </g>
+                    </Fragment>
                   );
                 })}
               </svg>

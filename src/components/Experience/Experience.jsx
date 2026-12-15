@@ -158,7 +158,7 @@ const Experience = () => {
 
         {/* Education */}
         <div className="exp-edu-band">
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "#64748B", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--text-dim)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
             Education
           </div>
           {EDUCATION.map((edu) => (
