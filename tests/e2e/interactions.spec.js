@@ -1,5 +1,14 @@
 import { test, expect } from "@playwright/test";
 
+// Compare the parsed hostname instead of substring matching the URL.
+const isGoogleTagManagerRequest = (url) => {
+  try {
+    return new URL(url).hostname === "www.googletagmanager.com";
+  } catch {
+    return false;
+  }
+};
+
 const TABLISTS = [
   {
     name: "philosophy principles",
@@ -76,7 +85,7 @@ test.describe("analytics consent", () => {
   }) => {
     const gaRequests = [];
     page.on("request", (request) => {
-      if (request.url().includes("googletagmanager.com")) {
+      if (isGoogleTagManagerRequest(request.url())) {
         gaRequests.push(request.url());
       }
     });
@@ -104,7 +113,7 @@ test.describe("analytics consent", () => {
   }) => {
     const gaRequests = [];
     page.on("request", (request) => {
-      if (request.url().includes("googletagmanager.com")) {
+      if (isGoogleTagManagerRequest(request.url())) {
         gaRequests.push(request.url());
       }
     });
