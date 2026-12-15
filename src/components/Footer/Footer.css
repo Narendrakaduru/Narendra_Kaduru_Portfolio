@@ -124,6 +124,21 @@
   gap: 1.5rem;
 }
 
+.eng-footer-consent-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.eng-footer-consent-btn:hover {
+  color: var(--accent-blue);
+}
+
 .eng-footer-top-btn {
   display: inline-flex;
   align-items: center;

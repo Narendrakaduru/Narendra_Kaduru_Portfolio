@@ -1,11 +1,15 @@
 import { Link } from "react-router-dom";
-import { HashLink } from "react-router-hash-link";
 import { ArrowUp, ArrowUpRight, Download } from "lucide-react";
+import { resetAnalyticsConsent } from "../../lib/analytics";
+import { prefersReducedMotion } from "../../design/designDNA";
 import "./Footer.css";
 
 const Footer = () => {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   };
 
   return (
@@ -14,7 +18,7 @@ const Footer = () => {
         <div className="eng-footer-top">
           {/* Column 1: Brand & Summary */}
           <div className="eng-footer-brand-col">
-            <HashLink smooth to="/#home" className="eng-footer-brand">
+            <Link to="/#home" className="eng-footer-brand">
               <img
                 src="/favicon.svg"
                 alt=""
@@ -29,7 +33,7 @@ const Footer = () => {
                   Senior Software Engineer · DevOps &amp; Cloud
                 </div>
               </div>
-            </HashLink>
+            </Link>
 
             <p className="eng-footer-bio">
               Designing reliable delivery pipelines, reproducible infrastructure,
@@ -50,13 +54,13 @@ const Footer = () => {
           <nav className="eng-footer-col" aria-label="Footer navigation">
             <h3 className="eng-footer-heading">Explore</h3>
             <ul className="eng-footer-list eng-footer-list--two-col">
-              <li><HashLink smooth to="/#home">Home</HashLink></li>
-              <li><HashLink smooth to="/#philosophy">Philosophy</HashLink></li>
-              <li><HashLink smooth to="/#engineering">CI/CD</HashLink></li>
-              <li><HashLink smooth to="/#kubernetes">Kubernetes</HashLink></li>
-              <li><HashLink smooth to="/#experience">Experience</HashLink></li>
-              <li><HashLink smooth to="/#technologies">Technologies</HashLink></li>
-              <li><HashLink smooth to="/#projects">Projects</HashLink></li>
+              <li><Link to="/#home">Home</Link></li>
+              <li><Link to="/#philosophy">Philosophy</Link></li>
+              <li><Link to="/#engineering">CI/CD</Link></li>
+              <li><Link to="/#kubernetes">Kubernetes</Link></li>
+              <li><Link to="/#experience">Experience</Link></li>
+              <li><Link to="/#technologies">Technologies</Link></li>
+              <li><Link to="/#projects">Projects</Link></li>
               <li><Link to="/blogs">Blog</Link></li>
             </ul>
           </nav>
@@ -112,6 +116,13 @@ const Footer = () => {
 
           <div className="eng-footer-bottom-right">
             <span className="eng-footer-loc">Andhra Pradesh, India</span>
+            <button
+              type="button"
+              onClick={resetAnalyticsConsent}
+              className="eng-footer-consent-btn"
+            >
+              Analytics settings
+            </button>
             <button
               type="button"
               onClick={scrollToTop}

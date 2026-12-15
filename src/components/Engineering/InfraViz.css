@@ -189,7 +189,6 @@
   flex: 1;
   background: transparent;
   border: none;
-  outline: none;
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 0.76rem;

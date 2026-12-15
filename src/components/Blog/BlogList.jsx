@@ -1,14 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "@dr.pogodin/react-helmet";
 import { ArrowRight, BookOpen, Filter, Search, SortDesc } from "lucide-react";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
 import blogs from "./posts.js";
 import ShareBar from "./ShareBar";
+import Seo from "../Seo";
+import SkipLink from "../SkipLink";
+import { SITE_URL } from "../../config/site";
+import { toDateTime } from "../../utils/date";
 import "./Blog.css";
 
-const SITE_URL = "https://narendra-kaduru.netlify.app";
+const BLOG_TITLE = "Notes From the Engineering Floor | Narendra Kaduru";
+const BLOG_DESCRIPTION =
+  "Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization.";
 
 const BlogList = () => {
   const [search, setSearch] = useState("");
@@ -39,48 +44,15 @@ const BlogList = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Notes From the Engineering Floor | Narendra Kaduru</title>
-        <meta
-          name="description"
-          content="Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization."
-        />
-        <link
-          rel="canonical"
-          href={`${SITE_URL}/blogs`}
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Narendra Kaduru" />
-        <meta
-          property="og:title"
-          content="Notes From the Engineering Floor | Narendra Kaduru"
-        />
-        <meta
-          property="og:description"
-          content="Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization."
-        />
-        <meta property="og:url" content={`${SITE_URL}/blogs`} />
-        <meta
-          property="og:image"
-          content={`${SITE_URL}/preview_v1.0.6.png`}
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Notes From the Engineering Floor | Narendra Kaduru"
-        />
-        <meta
-          name="twitter:description"
-          content="Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization."
-        />
-        <meta
-          name="twitter:image"
-          content={`${SITE_URL}/preview_v1.0.6.png`}
-        />
-      </Helmet>
+      <Seo
+        title={BLOG_TITLE}
+        description={BLOG_DESCRIPTION}
+        path="/blogs"
+      />
+      <SkipLink />
       <Navbar />
 
-      <main className="journal-page eng-grid-bg">
+      <main id="main-content" tabIndex={-1} className="journal-page eng-grid-bg">
         <div className="eng-shell">
           <div className="eng-section-header">
             <div className="eng-section-meta">
@@ -90,16 +62,13 @@ const BlogList = () => {
             <h1 className="eng-section-title">
               Notes From the Engineering Floor.
             </h1>
-            <p className="eng-section-subtitle">
-              Practical guides on Ansible automation, Vagrant infrastructure labs,
-              Linux networking, YAML, Docker workflows, and performance optimization.
-            </p>
+            <p className="eng-section-subtitle">{BLOG_DESCRIPTION}</p>
           </div>
 
           {/* Search, Sort & Category Controls */}
           <div className="journal-controls">
             <div className="journal-input-wrap">
-              <Search size={15} className="journal-input-icon" />
+              <Search size={15} className="journal-input-icon" aria-hidden="true" />
               <input
                 type="text"
                 className="journal-input"
@@ -111,7 +80,7 @@ const BlogList = () => {
             </div>
 
             <div className="journal-input-wrap">
-              <SortDesc size={15} className="journal-input-icon" />
+              <SortDesc size={15} className="journal-input-icon" aria-hidden="true" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
@@ -128,7 +97,7 @@ const BlogList = () => {
             </div>
 
             <div className="journal-input-wrap">
-              <Filter size={15} className="journal-input-icon" />
+              <Filter size={15} className="journal-input-icon" aria-hidden="true" />
               <select
                 value={activeTag}
                 onChange={(e) => setActiveTag(e.target.value)}
@@ -144,6 +113,10 @@ const BlogList = () => {
             </div>
           </div>
 
+          <p className="sr-only" role="status" aria-live="polite">
+            Showing {filteredAndSortedBlogs.length} of {blogs.length} articles.
+          </p>
+
           <div className="journal-list">
             {filteredAndSortedBlogs.length > 0 ? (
               filteredAndSortedBlogs.map((blog) => (
@@ -154,7 +127,7 @@ const BlogList = () => {
                 >
                   <div className="journal-meta-col">
                     <span className="journal-tag">{blog.tag}</span>
-                    <span>{blog.date}</span>
+                    <time dateTime={toDateTime(blog.date)}>{blog.date}</time>
                   </div>
 
                   <div>
@@ -163,26 +136,26 @@ const BlogList = () => {
                   </div>
 
                   <div className="journal-read-time">
-                    <BookOpen size={14} color="#38BDF8" />
+                    <BookOpen size={14} color="#38BDF8" aria-hidden="true" />
                     <span>{blog.read_time} min read</span>
                   </div>
 
                   <span className="journal-arrow">
                     <span>Read Article</span>
-                    <ArrowRight size={14} />
+                    <ArrowRight size={14} aria-hidden="true" />
                   </span>
                 </Link>
               ))
             ) : (
-              <div style={{ padding: "3rem 0", fontFamily: "var(--font-mono)", color: "#94A3B8" }}>
+              <div className="journal-empty">
                 No articles matched your query.
               </div>
             )}
           </div>
 
           <ShareBar
-            title="Notes From the Engineering Floor | Narendra Kaduru"
-            description="Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization."
+            title={BLOG_TITLE}
+            description={BLOG_DESCRIPTION}
             url={`${SITE_URL}/blogs`}
             label="Share the Engineering Journal"
             variant="card"

@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Link2, Share2, Smartphone } from "lucide-react";
+import { copyToClipboard } from "../../utils/clipboard";
+
+const SHARE_COPY_EVENT = "nk:share-copied";
 
 const NETWORKS = [
   {
@@ -88,38 +91,10 @@ const NETWORKS = [
   },
 ];
 
-const isMobileDevice = () =>
-  typeof navigator !== "undefined" &&
-  /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(
-    navigator.userAgent
-  );
-
-async function copyToClipboard(value) {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(value);
-      return true;
-    }
-  } catch {
-    // Fall through to the legacy path below.
-  }
-
-  try {
-    const field = document.createElement("textarea");
-    field.value = value;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.top = "-1000px";
-    field.style.opacity = "0";
-    document.body.appendChild(field);
-    field.select();
-    const copied = document.execCommand("copy");
-    document.body.removeChild(field);
-    return copied;
-  } catch {
-    return false;
-  }
-}
+const prefersCoarsePointer = () =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(pointer: coarse)").matches;
 
 /**
  * Share controls for journal articles.
@@ -141,21 +116,32 @@ const ShareBar = ({
         : window.location.href
   );
   const [copied, setCopied] = useState(false);
-  const [canNativeShare, setCanNativeShare] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [canNativeShare] = useState(
+    () => typeof navigator !== "undefined" && typeof navigator.share === "function"
+  );
+  const [isMobile] = useState(prefersCoarsePointer);
   const resetTimer = useRef(null);
 
   useEffect(() => {
     setUrl(canonicalUrl || window.location.href);
-    setCanNativeShare(
-      typeof navigator !== "undefined" && typeof navigator.share === "function"
-    );
-    setIsMobile(isMobileDevice());
+  }, [canonicalUrl]);
 
+  // Instances appear twice on an article (top strip + bottom card). Broadcast
+  // copy success so both stay in sync.
+  useEffect(() => {
+    const onCopied = (event) => {
+      if (event.detail?.url !== url) return;
+      setCopied(true);
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+      resetTimer.current = window.setTimeout(() => setCopied(false), 2200);
+    };
+
+    window.addEventListener(SHARE_COPY_EVENT, onCopied);
     return () => {
+      window.removeEventListener(SHARE_COPY_EVENT, onCopied);
       if (resetTimer.current) window.clearTimeout(resetTimer.current);
     };
-  }, [title, canonicalUrl]);
+  }, [url]);
 
   const handleCopy = async () => {
     const success = await copyToClipboard(url);
@@ -164,6 +150,9 @@ const ShareBar = ({
     setCopied(true);
     if (resetTimer.current) window.clearTimeout(resetTimer.current);
     resetTimer.current = window.setTimeout(() => setCopied(false), 2200);
+    window.dispatchEvent(
+      new CustomEvent(SHARE_COPY_EVENT, { detail: { url } })
+    );
   };
 
   const handleNativeShare = async () => {
@@ -267,6 +256,12 @@ const ShareBar = ({
             )}
           </button>
         </div>
+      )}
+
+      {variant === "card" && (
+        <span className="sr-only" role="status" aria-live="polite">
+          {copied ? "Link copied to clipboard" : ""}
+        </span>
       )}
     </section>
   );

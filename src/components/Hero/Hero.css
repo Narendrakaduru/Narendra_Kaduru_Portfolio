@@ -251,6 +251,11 @@
   display: block;
 }
 
+.hero-svg g[role="button"]:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+}
+
 .hero-schematic-footer {
   display: grid;
   grid-template-columns: 1.3fr 1fr;

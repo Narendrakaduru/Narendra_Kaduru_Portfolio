@@ -142,11 +142,11 @@ const InfraAutomation = () => {
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center", fontFamily: "var(--font-mono)", fontSize: "0.75rem" }}>
                 <span className="k8s-chip k8s-chip--active">Git Repository</span>
-                <span style={{ color: "#64748B" }}>→</span>
+                <span style={{ color: "var(--text-dim)" }}>→</span>
                 <span className="k8s-chip k8s-chip--active">Jenkins Trigger</span>
-                <span style={{ color: "#64748B" }}>→</span>
+                <span style={{ color: "var(--text-dim)" }}>→</span>
                 <span className="k8s-chip k8s-chip--active">Ansible Playbook</span>
-                <span style={{ color: "#64748B" }}>→</span>
+                <span style={{ color: "var(--text-dim)" }}>→</span>
                 <span className="k8s-chip" style={{ borderColor: isComplete ? "#22C55E" : undefined, color: isComplete ? "#22C55E" : undefined }}>
                   Config Applied
                 </span>
@@ -173,7 +173,7 @@ const InfraAutomation = () => {
                       <ServerCog size={14} color={isOk ? "#22C55E" : "#38BDF8"} />
                     </div>
                     <div style={{ color: "#94A3B8", marginBottom: "0.35rem" }}>{host.role}</div>
-                    <div style={{ color: "#64748B", fontSize: "0.66rem", marginBottom: "0.55rem" }}>
+                    <div style={{ color: "var(--text-dim)", fontSize: "0.66rem", marginBottom: "0.55rem" }}>
                       {host.tasks}
                     </div>
                     <div style={{ color: isOk ? "#22C55E" : "#38BDF8" }}>

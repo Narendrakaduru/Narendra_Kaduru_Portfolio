@@ -37,13 +37,14 @@
   font-size: 0.8rem;
   padding: 0 1rem 0 2.5rem;
   border-radius: var(--radius-xs);
-  outline: none;
   transition: border-color 0.2s ease;
 }
 
-.journal-input:focus,
-.journal-select:focus {
+.journal-input:focus-visible,
+.journal-select:focus-visible {
   border-color: var(--accent-blue);
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
 }
 
 .journal-list {
@@ -59,16 +60,25 @@
   border-bottom: 1px solid var(--line-hairline);
   text-decoration: none;
   color: inherit;
-  transition: background-color 0.2s ease, padding-left 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.journal-row:hover {
+.journal-row:hover,
+.journal-row:focus-visible {
   background: rgba(56, 189, 248, 0.03);
-  padding-left: 1rem;
+  transform: translateX(6px);
 }
 
-.journal-row:hover .journal-row-title {
+.journal-row:hover .journal-row-title,
+.journal-row:focus-visible .journal-row-title {
   color: var(--accent-blue);
+}
+
+.journal-empty {
+  padding: 3rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .journal-meta-col {
@@ -232,17 +242,31 @@
   border-bottom: 1px dashed var(--accent-blue);
 }
 
-.post-container code {
+.post-container :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.85em;
   color: var(--accent-blue);
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-xs);
+  background: var(--bg-terminal);
 }
 
-.post-container pre {
+/* Only fenced blocks without a language are rendered as a direct <pre>.
+   Syntax-highlighted blocks are wrapped by .code-block instead. */
+.post-container > pre {
   background: var(--bg-terminal) !important;
   border: 1px solid var(--line-hairline) !important;
   padding: 1rem;
   overflow-x: auto;
+  margin: 0 0 1.25rem;
+}
+
+.post-container > pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
 }
 
 .post-container img {
@@ -255,16 +279,28 @@
 
 .blog-feature-image {
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   max-height: 380px;
   object-fit: cover;
   margin-bottom: 2rem;
   border: 1px solid var(--line-hairline);
 }
 
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+}
+
 .post-container table {
   width: 100%;
+  min-width: 520px;
   border-collapse: collapse;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
   background: var(--bg-terminal);
 }
 
@@ -283,6 +319,108 @@
 
 .post-container td {
   color: var(--text-muted);
+}
+
+/* ===================== CODE BLOCKS ===================== */
+.code-block {
+  position: relative;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  overflow: hidden;
+}
+
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.code-block-lang {
+  text-transform: lowercase;
+}
+
+.code-block-copy {
+  padding: 0.18rem 0.5rem;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--accent-blue);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.code-block-copy:hover {
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.code-block-copy.is-copied {
+  border-color: var(--line-green);
+  color: var(--accent-green);
+}
+
+.code-block-pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.code-block-fallback {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+/* ===================== FETCH / 404 STATES ===================== */
+.blog-fetch-message {
+  padding: 1.25rem 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.blog-fetch-message h1,
+.blog-fetch-message h2 {
+  margin: 0 0 0.65rem;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+}
+
+.blog-fetch-message p {
+  margin: 0 0 1.1rem;
+}
+
+.blog-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.blog-post-readtime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 /* ===================== SHARE CONTROLS ===================== */
@@ -425,11 +563,20 @@
   background: var(--share-glow);
   box-shadow: 0 0 16px var(--share-glow);
   transform: translateY(-1px);
-  outline: none;
+}
+
+.post-share-btn:focus-visible {
+  outline: 2px solid var(--share-accent);
+  outline-offset: 2px;
 }
 
 .post-share-btn svg {
   stroke-width: 1.8;
+}
+
+.post-share-btn i {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .post-share-btn--copy,
@@ -442,6 +589,19 @@
   color: var(--accent-green);
   border-color: var(--line-green);
   background: var(--glow-green);
+  animation: share-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes share-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .post-share-divider {
@@ -478,7 +638,11 @@
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  outline: none;
+}
+
+.post-share-permalink input:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: -2px;
 }
 
 .post-share-copy-btn {
@@ -502,7 +666,11 @@
 .post-share-copy-btn:focus-visible {
   background: rgba(56, 189, 248, 0.14);
   color: #7dd3fc;
-  outline: none;
+}
+
+.post-share-copy-btn:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: -2px;
 }
 
 .post-share-copy-btn.is-copied {

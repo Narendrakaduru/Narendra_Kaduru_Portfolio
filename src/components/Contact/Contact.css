@@ -101,13 +101,22 @@
   font-size: 0.92rem;
   padding: 0.72rem 0.9rem;
   border-radius: var(--radius-xs);
-  outline: none;
   transition: border-color 0.2s ease;
 }
 
-.contact-input:focus,
-.contact-textarea:focus {
+.contact-input:focus-visible,
+.contact-textarea:focus-visible {
   border-color: var(--accent-blue);
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .contact-status-msg {

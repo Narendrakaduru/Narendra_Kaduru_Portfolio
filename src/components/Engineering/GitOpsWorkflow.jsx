@@ -358,7 +358,7 @@ const GitOpsWorkflow = () => {
                     x="540"
                     y="89"
                     textAnchor="middle"
-                    fill={phase === "drift" ? "#F59E0B" : "#64748B"}
+                    fill={phase === "drift" ? "#F59E0B" : "var(--text-dim)"}
                     fontSize="8.2"
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -435,12 +435,12 @@ const GitOpsWorkflow = () => {
                           justifyContent: "space-between",
                           fontFamily: "var(--font-mono)",
                           fontSize: "0.66rem",
-                          color: "#64748B",
+                          color: "var(--text-dim)",
                           marginBottom: "0.2rem",
                         }}
                       >
                         <span>0{idx + 1}</span>
-                        <span style={{ color: isCurrent ? lineColor : isDone ? "#22C55E" : "#64748B" }}>
+                        <span style={{ color: isCurrent ? lineColor : isDone ? "#22C55E" : "var(--text-dim)" }}>
                           {isCurrent ? (phase === "drift" ? "DRIFT" : "SYNCING") : isDone ? "SYNCED" : "WAIT"}
                         </span>
                       </div>
@@ -457,7 +457,7 @@ const GitOpsWorkflow = () => {
                 {K8S_RESOURCES.map((res) => (
                   <div className="gitops-resource-cell" key={res.name}>
                     <span style={{ color: "#CBD5E1", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                      <span style={{ color: "#64748B" }}>{res.kind}/</span>
+                      <span style={{ color: "var(--text-dim)" }}>{res.kind}/</span>
                       {res.name}
                     </span>
                     <span
@@ -495,19 +495,19 @@ const GitOpsWorkflow = () => {
                   <div style={{ color: "#94A3B8", marginBottom: "0.35rem", fontSize: "0.66rem" }}>
                     LIVE CLUSTER STATE
                   </div>
-                  <div style={{ color: "#64748B" }}>
+                  <div style={{ color: "var(--text-dim)" }}>
                     replicaCount:{" "}
                     <span style={{ color: liveState.replicas !== targetVersion.replicas ? "#F59E0B" : "#CBD5E1" }}>
                       {liveState.replicas}
                     </span>
                   </div>
-                  <div style={{ color: "#64748B" }}>
+                  <div style={{ color: "var(--text-dim)" }}>
                     image.tag:{" "}
                     <span style={{ color: liveState.tag !== targetVersion.tag ? "#EF4444" : "#CBD5E1" }}>
                       &quot;{liveState.tag}&quot;
                     </span>
                   </div>
-                  <div style={{ color: "#64748B" }}>
+                  <div style={{ color: "var(--text-dim)" }}>
                     syncStatus:{" "}
                     <span style={{ color: liveState.status === "Synced" ? "#22C55E" : "#F59E0B" }}>
                       {liveState.status}

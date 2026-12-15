@@ -1,4 +1,6 @@
-const blogs = [
+import { toDateTime } from "../../utils/date.js";
+
+const posts = [
   {
     id: 1,
     slug: "getting-started-with-devops",
@@ -311,5 +313,16 @@ const blogs = [
   }
 
 ];
+
+// Normalize source data once so every consumer gets the same types.
+const blogs = posts.map((post) => {
+  const readTime = Number.parseInt(post.read_time, 10);
+
+  return {
+    ...post,
+    read_time: Number.isFinite(readTime) ? readTime : post.read_time,
+    publishedAt: toDateTime(post.date) ?? null,
+  };
+});
 
 export default blogs;

@@ -203,7 +203,7 @@ const DevSecOpsGate = () => {
                 ? "#EF4444"
                 : isPassed
                 ? "#22C55E"
-                : "#64748B";
+                : "var(--text-dim)";
 
               return (
                 <div className={`sec-stage-row ${rowClass}`} key={stage.id}>

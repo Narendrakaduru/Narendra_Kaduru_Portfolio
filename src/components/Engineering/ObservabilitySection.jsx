@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Activity, AlertTriangle, Pause, Play, TrendingUp } from "lucide-react";
 import { prefersReducedMotion } from "../../design/designDNA";
 import "./ObservabilitySection.css";
@@ -81,6 +81,7 @@ function nextInRange(prevVal, [min, max], step = 6) {
 const ObservabilitySection = () => {
   const [scenarioKey, setScenarioKey] = useState("nominal");
   const [activeLayer, setActiveLayer] = useState("host");
+  const tabRefs = useRef([]);
   const [streaming, setStreaming] = useState(true);
   const [tick, setTick] = useState(0);
   const [series, setSeries] = useState({
@@ -176,6 +177,38 @@ const ObservabilitySection = () => {
 
   const selectedLayer = layers.find((l) => l.id === activeLayer) || layers[0];
 
+  const focusLayerTab = (index) => {
+    const normalized = (index + layers.length) % layers.length;
+    setActiveLayer(layers[normalized].id);
+    tabRefs.current[normalized]?.focus();
+  };
+
+  const handleLayerKeyDown = (event, index) => {
+    let nextIndex;
+
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        nextIndex = index + 1;
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        nextIndex = index - 1;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = layers.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    focusLayerTab(nextIndex);
+  };
+
   return (
     <section
       className="eng-section eng-section--surface"
@@ -261,13 +294,20 @@ const ObservabilitySection = () => {
             </Suspense>
 
             <div className="obs-layer-tabs" role="tablist" aria-label="Telemetry layers">
-              {layers.map((layer) => (
+              {layers.map((layer, index) => (
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={activeLayer === layer.id}
                   key={layer.id}
+                  id={`obs-tab-${layer.id}`}
+                  aria-selected={activeLayer === layer.id}
+                  aria-controls="obs-layer-panel"
+                  tabIndex={activeLayer === layer.id ? 0 : -1}
+                  ref={(element) => {
+                    tabRefs.current[index] = element;
+                  }}
                   className={`obs-layer-tab ${activeLayer === layer.id ? "obs-layer-tab--active" : ""}`}
+                  onKeyDown={(event) => handleLayerKeyDown(event, index)}
                   onClick={() => setActiveLayer(layer.id)}
                 >
                   <div className="obs-layer-tab-head">
@@ -288,8 +328,14 @@ const ObservabilitySection = () => {
               ))}
             </div>
 
-            <div className="obs-promql-bar">
-              <span style={{ color: "#64748B", flexShrink: 0 }}>PromQL</span>
+            <div
+              className="obs-promql-bar"
+              id="obs-layer-panel"
+              role="tabpanel"
+              aria-labelledby={`obs-tab-${activeLayer}`}
+              tabIndex={0}
+            >
+              <span style={{ color: "var(--text-dim)", flexShrink: 0 }}>PromQL</span>
               <code className="obs-promql-expr">{selectedLayer.promql}</code>
             </div>
           </div>
