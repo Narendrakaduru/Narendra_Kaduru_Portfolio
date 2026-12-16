@@ -8,6 +8,8 @@ A local AWS emulator closes that gap. You run a service on your laptop that spea
 
 Floci is one of those emulators. It listens on port 4566, exposes a set of AWS services (S3, SQS, DynamoDB, IAM, Lambda, RDS, EKS and more), and is small enough to sit inside a normal test run.
 
+The compose file, health check and CI wiring used in this post live in [Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac) if you would rather read the working version than the excerpts.
+
 ## Why bother when you already have a staging account?
 
 Because staging is not a fast feedback loop. An emulator gives you things an account cannot:
@@ -120,3 +122,5 @@ Be honest about the limits, or the first surprising production bug will be blame
 ## The habit worth building
 
 Local-first for the fast loop, cloud for the final truth. The goal is not to avoid AWS - it is to make the common case cheap, fast and repeatable, and to spend your cloud budget on the questions only the cloud can answer.
+
+If you want the full setup rather than the excerpts above, it is public: [github.com/Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac).
