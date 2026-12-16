@@ -1,0 +1,122 @@
+# Stop Testing AWS Code Against Real AWS
+
+---
+
+Every team that runs on AWS eventually hits the same wall: the fastest place to test is the slowest, most expensive and most dangerous environment you own. A unit test finishes in milliseconds. The integration test needs credentials, a network path, a clean account and someone who remembers to delete the bucket afterwards.
+
+A local AWS emulator closes that gap. You run a service on your laptop that speaks the AWS API, point your SDK, CLI or Terraform at it, and exercise the same calls you would make in the cloud - without the cloud.
+
+Floci is one of those emulators. It listens on port 4566, exposes a set of AWS services (S3, SQS, DynamoDB, IAM, Lambda, RDS, EKS and more), and is small enough to sit inside a normal test run.
+
+## Why bother when you already have a staging account?
+
+Because staging is not a fast feedback loop. An emulator gives you things an account cannot:
+
+- **Speed.** No round trip to a region, no cold starts of unrelated infrastructure.
+- **No real credentials.** Dummy keys are enough; nothing to leak, nothing to rotate.
+- **Deterministic state.** Kill the container, start it again, and the world is empty. Tests stop depending on the order they ran in.
+- **Offline and CI-friendly.** It works on a plane and inside a GitHub runner.
+- **Safety.** There is no chance of a `terraform destroy` aimed at the wrong workspace.
+
+The point is not to replace the cloud. It is to move the cheap, repetitive checks closer to the developer.
+
+## How a local emulator works
+
+Conceptually it is the same shape as the real thing: a request router in front of service implementations, with state behind them. Floci splits it into three layers.
+
+![Floci request flow: front door, service engines, state and lifecycle](/blogs/images/floci-architecture.png)
+
+| Layer | What it does |
+| --- | --- |
+| **1. Front door** (port 4566) | Reads the request, works out which service it targets, resolves the account and region, then picks the dispatcher. |
+| **2. Service engines** | The implementations: in-process logic, real Docker containers for some services, and stubs that return canned answers for others. |
+| **3. State and lifecycle** | Storage modes, init hooks, a console, and the safety defaults that keep a test run isolated. |
+
+That separation explains both why it feels like AWS and where it can differ from AWS. The front door gives you the same routing and signing surface. The engines decide how faithful each service really is.
+
+## Quickstart with Docker Compose
+
+Run it like any other dependency. Pin the tag - `latest` in a test dependency is how a Tuesday build breaks on Wednesday.
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.4.0      # pin it, never latest
+    ports: ["4566:4566"]
+```
+
+Then wait for it properly before your tests start. A fixed `sleep 10` is a guess; a health check loop is a fact:
+
+```yaml
+steps:
+  - name: Wait for Floci
+    run: |
+      for i in $(seq 1 30); do
+        curl -sf http://localhost:4566/_localstack/health && exit 0
+        sleep 1
+      done
+      exit 1
+```
+
+## Pointing Terraform at it
+
+Terraform happily talks to an emulator once you tell it where the endpoints live and stop it from trying to validate the credentials against the real AWS.
+
+```hcl
+provider "aws" {
+  region                      = "us-east-1"
+  access_key                  = "test"
+  secret_key                  = "test"
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+  skip_requesting_account_id  = true
+  s3_use_path_style           = true
+
+  endpoints {
+    s3       = "http://localhost:4566"
+    sqs      = "http://localhost:4566"
+    dynamodb = "http://localhost:4566"
+  }
+}
+```
+
+Each flag has a job:
+
+- `access_key` / `secret_key` - the emulator does not verify them, but the SDK still wants something to sign with.
+- `skip_*` - stop the provider from calling STS, the instance metadata service or the account API, none of which exist locally.
+- `s3_use_path_style` - `bucket.localhost` does not resolve; `localhost/bucket` does.
+- `endpoints` - route each service you use to the front door. Anything you forget will silently try the real AWS.
+
+## The same thing from the CLI
+
+If you prefer shell scripts, the AWS CLI works with one environment variable:
+
+```bash
+export AWS_ACCESS_KEY_ID=test
+export AWS_SECRET_ACCESS_KEY=test
+export AWS_DEFAULT_REGION=us-east-1
+export AWS_ENDPOINT_URL=http://localhost:4566
+
+aws s3 mb s3://receipts
+aws sqs create-queue --queue-name shipping
+aws dynamodb list-tables
+```
+
+`AWS_ENDPOINT_URL` is the tidy part: every `aws` command in the shell now targets the emulator, so existing scripts and Makefiles keep working unchanged.
+
+## In CI, treat it like any other service
+
+The pattern that scales: start the emulator, wait for health, run the integration tests, throw everything away. No shared state between runs, no cleanup scripts, no "please delete your resources" reminder in Slack. Combine it with the health-check step above and your pipeline stops being flaky for reasons nobody can reproduce locally.
+
+## Where an emulator stops being enough
+
+Be honest about the limits, or the first surprising production bug will be blamed on the tests.
+
+- **API parity is never complete.** Check the supported surface for your pinned version before assuming a service behaves exactly like the real one.
+- **Managed-service internals are approximations.** Things like IAM policy evaluation edge cases, throttling, eventual consistency timing or RDS/EKS internals are stubs or containers, not the real control plane.
+- **Keep one real-account smoke test.** The deploy path, DNS, certificates and cross-account roles still deserve a real environment.
+- **Pin and isolate.** A pinned image plus a fresh state per run is the difference between a useful emulator and a mystery.
+
+## The habit worth building
+
+Local-first for the fast loop, cloud for the final truth. The goal is not to avoid AWS - it is to make the common case cheap, fast and repeatable, and to spend your cloud budget on the questions only the cloud can answer.
