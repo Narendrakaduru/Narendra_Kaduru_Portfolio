@@ -327,7 +327,7 @@ const posts = [
     id: 33,
     slug: "floci-local-aws-emulator",
     title: "Stop Testing AWS Code Against Real AWS",
-    image: "/blogs/images/floci-header.png",
+    image: "/blogs/images/floci-local-aws-emulator.png",
     date: "December 16, 2026",
     read_time: "6",
     excerpt: "A local AWS emulator turns slow, expensive, credential-hungry integration tests into a fast feedback loop. How Floci's front door, service engines and state layers work - and where an emulator stops being enough.",
