@@ -8,7 +8,7 @@ A local AWS emulator closes that gap. You run a service on your laptop that spea
 
 Floci is one of those emulators. It listens on port 4566, exposes a set of AWS services (S3, SQS, DynamoDB, IAM, Lambda, RDS, EKS and more), and is small enough to sit inside a normal test run.
 
-The compose file, health check and CI wiring used in this post live in [Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac) if you would rather read the working version than the excerpts.
+The Terraform side of this post has a small working lab at [Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac): a reusable EC2 module, separate `dev` and `prod` roots, and a key pair that Terraform generates itself. It is described in the Terraform section below.
 
 ## Why bother when you already have a staging account?
 
@@ -43,7 +43,7 @@ Run it like any other dependency. Pin the tag - `latest` in a test dependency is
 ```yaml
 services:
   floci:
-    image: floci/floci:2.4.0      # pin it, never latest
+    image: floci/floci:2.7.0      # pin it, never latest
     ports: ["4566:4566"]
 ```
 
@@ -54,11 +54,13 @@ steps:
   - name: Wait for Floci
     run: |
       for i in $(seq 1 30); do
-        curl -sf http://localhost:4566/_localstack/health && exit 0
+        curl -sf http://localhost:4566/_floci/health && exit 0
         sleep 1
       done
       exit 1
 ```
+
+If you run the Floci CLI instead of Compose, `floci wait --timeout 60s` does the same polling and is the command the project documents for CI.
 
 ## Pointing Terraform at it
 
@@ -88,6 +90,74 @@ Each flag has a job:
 - `skip_*` - stop the provider from calling STS, the instance metadata service or the account API, none of which exist locally.
 - `s3_use_path_style` - `bucket.localhost` does not resolve; `localhost/bucket` does.
 - `endpoints` - route each service you use to the front door. Anything you forget will silently try the real AWS.
+
+## A worked example: an EC2 instance
+
+The lab repo [Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac) applies that provider block to compute. It has one reusable `ec2_instance` module, a `dev` root that creates the instance, and a `prod` root that keeps the module call commented out so each environment holds its own state from day one.
+
+Only the service you use needs an endpoint. The module touches EC2 and nothing else, so the provider overrides EC2 alone:
+
+```hcl
+provider "aws" {
+  region = var.aws_region
+
+  access_key = "test"
+  secret_key = "test"
+
+  skip_credentials_validation = true
+  skip_requesting_account_id  = true
+  skip_metadata_api_check     = true
+  skip_region_validation      = true
+
+  endpoints {
+    ec2 = var.floci_endpoint_url
+  }
+}
+```
+
+The key pair is the part worth copying. Terraform generates the key material, registers the public half as a key pair and writes the private half to disk, so there is no `ssh-keygen` step and no key sitting in the repository:
+
+```hcl
+resource "tls_private_key" "this" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
+resource "aws_key_pair" "this" {
+  key_name   = var.key_name
+  public_key = tls_private_key.this.public_key_openssh
+}
+
+resource "local_sensitive_file" "private_key" {
+  filename        = pathexpand("~/.ssh/lab-key.pem")
+  content         = tls_private_key.this.private_key_pem
+  file_permission = "0400"
+}
+```
+
+Two details that will bite you otherwise. The key is written to `~/.ssh/lab-key.pem` instead of the project folder because on WSL's `/mnt` drives the permission bits are ignored, and SSH refuses a key that looks world-readable. And the private key is stored in the Terraform state in plaintext - acceptable for a lab, never for a real account.
+
+EC2 in Floci is a real container, so the emulator needs the Docker socket:
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.7.0
+    ports: ["4566:4566"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+Then it is ordinary Terraform:
+
+```bash
+cd environments/dev
+terraform init
+terraform apply
+terraform output        # instance id, private and public IPs, key path
+```
+
+`terraform destroy` removes the instance, and with it the generated `.pem`. Back the key up first if you want to keep using it.
 
 ## The same thing from the CLI
 
@@ -123,4 +193,4 @@ Be honest about the limits, or the first surprising production bug will be blame
 
 Local-first for the fast loop, cloud for the final truth. The goal is not to avoid AWS - it is to make the common case cheap, fast and repeatable, and to spend your cloud budget on the questions only the cloud can answer.
 
-If you want the full setup rather than the excerpts above, it is public: [github.com/Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac).
+If you would rather see the compute workflow end to end - module, key pair, dev and prod roots - it is public: [github.com/Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac).
