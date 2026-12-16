@@ -55,6 +55,7 @@ function renderMeta({
   type,
   noindex = false,
   article = null,
+  preloadImage = false,
 }) {
   const tags = [
     `<title data-rh="true">${escapeHtml(title)}</title>`,
@@ -70,6 +71,14 @@ function renderMeta({
   ];
 
   if (image) {
+    // The article cover is the LCP element on post pages. React can only
+    // request it after the bundle boots, so start the fetch from the HTML.
+    // The href is the root-relative path so it resolves on any origin.
+    if (preloadImage) {
+      tags.unshift(
+        `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high" />`
+      );
+    }
     tags.push(
       `<meta property="og:image" content="${escapeHtml(image)}" data-rh="true" />`,
       `<meta property="og:image:alt" content="${escapeHtml(imageAlt || title)}" data-rh="true" />`
@@ -178,6 +187,7 @@ for (const post of posts) {
     imageAlt: post.title,
     imageWidth: size?.width,
     imageHeight: size?.height,
+    preloadImage: post.image,
     url: absoluteUrl(`/blog/${post.slug}`),
     type: "article",
     article: {

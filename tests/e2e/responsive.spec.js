@@ -54,8 +54,9 @@ for (const viewport of VIEWPORTS) {
       const articleBox = await page.locator(".post-container").boundingBox();
       expect(articleBox.width).toBeLessThanOrEqual(viewport.width);
 
-      // The featured cover keeps a 16:9 frame that is only shortened by the
-      // max-height cap on wide screens, and crops instead of distorting.
+      // The featured cover spans the article column, keeps a 16:9 frame derived
+      // from its width alone (no max-height clamp) and crops rather than
+      // distorting.
       const feature = page.locator(".blog-feature-image");
       await expect(feature).toBeVisible();
       const cover = await feature.evaluate((img) => {
@@ -63,14 +64,17 @@ for (const viewport of VIEWPORTS) {
         const style = getComputedStyle(img);
         return {
           ratio: rect.width / rect.height,
+          width: rect.width,
           height: rect.height,
-          maxHeight: parseFloat(style.maxHeight),
+          maxHeight: style.maxHeight,
           objectFit: style.objectFit,
         };
       });
       expect(cover.objectFit).toBe("cover");
-      expect(cover.ratio).toBeGreaterThanOrEqual(16 / 9 - 0.05);
-      expect(cover.height).toBeLessThanOrEqual(cover.maxHeight + 1);
+      expect(cover.maxHeight).toBe("none");
+      expect(cover.width).toBeLessThanOrEqual(articleBox.width + 1);
+      expect(cover.ratio).toBeCloseTo(16 / 9, 1);
+      expect(cover.height).toBeCloseTo((cover.width * 9) / 16, 0);
 
       await dismissConsent(page);
       await page.locator("footer").scrollIntoViewIfNeeded();
