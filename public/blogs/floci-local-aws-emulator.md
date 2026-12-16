@@ -6,9 +6,30 @@ Every team that runs on AWS eventually hits the same wall: the fastest place to 
 
 A local AWS emulator closes that gap. You run a service on your laptop that speaks the AWS API, point your SDK, CLI or Terraform at it, and exercise the same calls you would make in the cloud - without the cloud.
 
-Floci is one of those emulators. It listens on port 4566, exposes a set of AWS services (S3, SQS, DynamoDB, IAM, Lambda, RDS, EKS and more), and is small enough to sit inside a normal test run.
+## Free, open source, and nobody to bill
 
-The Terraform side of this post has a small working lab at [Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac): a reusable EC2 module, separate `dev` and `prod` roots, and a key pair that Terraform generates itself. It is described in the Terraform section below.
+Floci has passed 32,000 stars on GitHub, and the reason is not clever marketing: it is MIT-licensed, needs no account, no auth token and no credit card. No trial window, no feature gate, no "upgrade to unlock this service" halfway through a test run.
+
+That last part changes behaviour more than it sounds like it should. When every request costs something, you ration integration tests. When the meter cannot move, you run the whole suite, and then run it again to see if the failure was real.
+
+## The commands don't change, only the endpoint
+
+The emulator covers the services you actually touch: S3, SQS, DynamoDB, IAM, Lambda, RDS, EKS and more, all listening on one port, 4566.
+
+What matters more is what does not change. Your `aws` commands, your boto3 scripts and your Terraform resources stay exactly as they are. Only the endpoint moves:
+
+```bash
+export AWS_ACCESS_KEY_ID=test
+export AWS_SECRET_ACCESS_KEY=test
+export AWS_DEFAULT_REGION=us-east-1
+export AWS_ENDPOINT_URL=http://localhost:4566
+
+aws s3 mb s3://receipts
+aws sqs create-queue --queue-name shipping
+aws dynamodb list-tables
+```
+
+`AWS_ENDPOINT_URL` is the tidy part: every `aws` command in that shell now talks to your laptop, so existing scripts and Makefiles keep working untouched. Create buckets, send messages, invoke a function, drop a table - then destroy it all and start again. Nothing leaves the machine and nothing lands on an invoice.
 
 ## Why bother when you already have a staging account?
 
@@ -91,6 +112,8 @@ Each flag has a job:
 - `s3_use_path_style` - `bucket.localhost` does not resolve; `localhost/bucket` does.
 - `endpoints` - route each service you use to the front door. Anything you forget will silently try the real AWS.
 
+The Terraform side of this post has a small working lab at [Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac): a reusable EC2 module, separate `dev` and `prod` roots, and a key pair that Terraform generates itself. It is described in the next section.
+
 ## A worked example: an EC2 instance
 
 The lab repo [Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac) applies that provider block to compute. It has one reusable `ec2_instance` module, a `dev` root that creates the instance, and a `prod` root that keeps the module call commented out so each environment holds its own state from day one.
@@ -159,33 +182,18 @@ terraform output        # instance id, private and public IPs, key path
 
 `terraform destroy` removes the instance, and with it the generated `.pem`. Back the key up first if you want to keep using it.
 
-## The same thing from the CLI
-
-If you prefer shell scripts, the AWS CLI works with one environment variable:
-
-```bash
-export AWS_ACCESS_KEY_ID=test
-export AWS_SECRET_ACCESS_KEY=test
-export AWS_DEFAULT_REGION=us-east-1
-export AWS_ENDPOINT_URL=http://localhost:4566
-
-aws s3 mb s3://receipts
-aws sqs create-queue --queue-name shipping
-aws dynamodb list-tables
-```
-
-`AWS_ENDPOINT_URL` is the tidy part: every `aws` command in the shell now targets the emulator, so existing scripts and Makefiles keep working unchanged.
-
 ## In CI, treat it like any other service
 
 The pattern that scales: start the emulator, wait for health, run the integration tests, throw everything away. No shared state between runs, no cleanup scripts, no "please delete your resources" reminder in Slack. Combine it with the health-check step above and your pipeline stops being flaky for reasons nobody can reproduce locally.
 
-## Where an emulator stops being enough
+## It is an emulator, not AWS
+
+This is the one thing to keep straight. Practise locally, then deploy and do the final round of testing against the real account. The emulator is there to make the common case cheap, not to be the last word.
 
 Be honest about the limits, or the first surprising production bug will be blamed on the tests.
 
 - **API parity is never complete.** Check the supported surface for your pinned version before assuming a service behaves exactly like the real one.
-- **Managed-service internals are approximations.** Things like IAM policy evaluation edge cases, throttling, eventual consistency timing or RDS/EKS internals are stubs or containers, not the real control plane.
+- **Managed-service internals are approximations.** Things like IAM policy evaluation edge cases, throttling, eventual consistency timing or RDS/EKS internals are containers and stubs, not the real control plane.
 - **Keep one real-account smoke test.** The deploy path, DNS, certificates and cross-account roles still deserve a real environment.
 - **Pin and isolate.** A pinned image plus a fresh state per run is the difference between a useful emulator and a mystery.
 
