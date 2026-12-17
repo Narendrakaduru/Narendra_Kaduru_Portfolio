@@ -164,7 +164,7 @@ const Hero = () => {
               </Link>
 
               <a
-                href="/resume/Narendra_Kaduru_DevOps_Resume_2026.docx"
+                href="/resume/narendra-kaduru-devops-resume-updated.docx"
                 className="hero-resume-link"
                 download
                 onClick={() => {

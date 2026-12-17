@@ -41,7 +41,7 @@ const Footer = () => {
             </p>
 
             <a
-              href="/resume/Narendra_Kaduru_DevOps_Resume_2026.docx"
+              href="/resume/narendra-kaduru-devops-resume-updated.docx"
               download
               className="eng-footer-resume"
             >
