@@ -143,14 +143,27 @@ const Hero = () => {
             </div>
 
             <h1 className="hero-headline">
-              I Engineer the Journey{" "}
-              <span className="hero-headline-accent">From Code to Production.</span>
+              Narendra Kaduru{" "}
+              <span className="hero-headline-accent">
+                DevOps, Cloud &amp; DevSecOps Engineer.
+              </span>
             </h1>
+
+            <p className="hero-subheadline">
+              I Engineer the Journey From Code to Production.
+            </p>
 
             <p className="hero-description">
               Building reliable delivery pipelines, automating infrastructure,
               integrating security into CI/CD, and orchestrating scalable
               cloud-native deployments.
+            </p>
+
+            <p className="hero-about">
+              Narendra Kaduru is a senior DevOps and cloud engineer who builds
+              delivery pipelines, automated infrastructure and DevSecOps
+              controls. Currently available for senior DevOps and platform
+              roles.
             </p>
 
             <div className="hero-actions">

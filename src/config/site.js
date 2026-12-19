@@ -22,3 +22,15 @@ export function absoluteUrl(path = "/") {
   if (/^https?:\/\//i.test(path)) return path;
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+// Netlify redirects /blogs and /blog/<slug> to their trailing-slash form, so
+// the slash URL is the one canonical links, the sitemap and share links use.
+export const BLOG_INDEX_PATH = "/blogs/";
+
+export function postPath(slug) {
+  return `/blog/${slug}/`;
+}
+
+export function postUrl(slug) {
+  return absoluteUrl(postPath(slug));
+}

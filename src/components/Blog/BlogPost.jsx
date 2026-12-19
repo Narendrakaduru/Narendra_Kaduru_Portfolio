@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, BookOpen, RotateCcw } from "lucide-react";
-import blogs from "./posts.js";
+import blogs, { getRelatedPosts } from "./posts.js";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
 import ShareBar from "./ShareBar";
@@ -11,8 +11,9 @@ import Seo from "../Seo";
 import SkipLink from "../SkipLink";
 import {
   SITE_NAME,
-  SITE_URL,
   SOCIAL_PREVIEW_IMAGE,
+  postPath,
+  postUrl,
 } from "../../config/site";
 import { toDateTime } from "../../utils/date";
 import "./Blog.css";
@@ -217,13 +218,14 @@ const BlogPost = () => {
   const isLoading = currentState.status === "loading";
   const noindex =
     currentState.status === "notfound" || currentState.status === "error";
+  const relatedPosts = getRelatedPosts(post);
 
   return (
     <>
       <Seo
         title={`${post.title} | ${SITE_NAME}`}
         description={post.excerpt}
-        path={`/blog/${post.slug}`}
+        path={postPath(post.slug)}
         image={post.image || SOCIAL_PREVIEW_IMAGE}
         imageAlt={post.title}
         type="article"
@@ -259,10 +261,14 @@ const BlogPost = () => {
               </span>
             </div>
 
+            <p className="blog-post-byline">
+              By <Link to="/">Narendra Kaduru</Link>, DevOps and Cloud Engineer
+            </p>
+
             <ShareBar
               title={post.title}
               description={post.excerpt}
-              url={`${SITE_URL}/blog/${post.slug}`}
+              url={postUrl(post.slug)}
               variant="strip"
             />
 
@@ -328,10 +334,26 @@ const BlogPost = () => {
             <ShareBar
               title={post.title}
               description={post.excerpt}
-              url={`${SITE_URL}/blog/${post.slug}`}
+              url={postUrl(post.slug)}
               label="Share this article"
               variant="card"
             />
+
+            {relatedPosts.length > 0 && (
+              <nav className="blog-related" aria-label="Related articles">
+                <h2>Related articles</h2>
+                <ul>
+                  {relatedPosts.map((related) => (
+                    <li key={related.id}>
+                      <Link to={postPath(related.slug)}>
+                        {related.title}
+                      </Link>
+                      <span>{related.tag}</span>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
         </div>
       </main>

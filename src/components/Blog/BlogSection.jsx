@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
 import blogs from "./posts.js";
+import { BLOG_INDEX_PATH, postPath } from "../../config/site";
 import { toDateTime } from "../../utils/date";
 import "./Blog.css";
 
@@ -41,7 +42,7 @@ const BlogSection = () => {
             </p>
           </div>
 
-          <Link to="/blogs" className="eng-btn eng-btn--primary">
+          <Link to={BLOG_INDEX_PATH} className="eng-btn eng-btn--primary">
             <span>View All {blogs.length} Articles</span>
             <ArrowRight size={15} />
           </Link>
@@ -49,7 +50,7 @@ const BlogSection = () => {
 
         <div className="journal-list">
           {recentPosts.map((blog) => (
-            <Link to={`/blog/${blog.slug}`} className="journal-row" key={blog.id}>
+            <Link to={postPath(blog.slug)} className="journal-row" key={blog.id}>
               <div className="journal-meta-col">
                 <span className="journal-tag">{blog.tag}</span>
                 <time dateTime={toDateTime(blog.date)}>{blog.date}</time>

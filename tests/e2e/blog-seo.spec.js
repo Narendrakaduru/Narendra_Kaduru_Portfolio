@@ -62,7 +62,7 @@ test.describe("initial HTML metadata (no JavaScript)", () => {
     expect(await page.title()).toContain("Notes From the Engineering Floor");
     expect(
       await page.locator('link[rel="canonical"]').getAttribute("href")
-    ).toBe(`${SITE_URL}/blogs`);
+    ).toBe(`${SITE_URL}/blogs/`);
     expect(await readMeta(page, "property", "og:type")).toBe("website");
     expect(await readMeta(page, "property", "og:image")).toMatch(
       /^https:\/\/narendra-kaduru\.netlify\.app\/.+\.png$/
@@ -144,13 +144,9 @@ test.describe("initial HTML metadata (no JavaScript)", () => {
   });
 
   test("blog pages expose BlogPosting JSON-LD", async ({ page }) => {
-    test.fixme(
-      true,
-      "JSON-LD is not implemented in the application yet - documented as an SEO gap"
-    );
     await page.goto(blogRoutes[0].staticPath);
-    expect(
-      await page.locator('script[type="application/ld+json"]').count()
-    ).toBeGreaterThan(0);
+    await expect(
+      page.locator('script[type="application/ld+json"]')
+    ).not.toHaveCount(0);
   });
 });

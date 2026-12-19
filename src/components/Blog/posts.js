@@ -326,11 +326,11 @@ const posts = [
   {
     id: 33,
     slug: "floci-local-aws-emulator",
-    title: "Stop Testing AWS Code Against Real AWS",
+    title: "LocalStack Alternatives: Floci and the Other Options",
     image: "/blogs/images/floci-local-aws-emulator.png",
     date: "December 16, 2026",
-    read_time: "6",
-    excerpt: "A local AWS emulator turns slow, expensive, credential-hungry integration tests into a fast feedback loop. How Floci's front door, service engines and state layers work - and where an emulator stops being enough.",
+    read_time: "8",
+    excerpt: "LocalStack is no longer the only local AWS option. How Floci, MiniStack and Moto compare on licence, cost and service coverage - and where an emulator stops being enough.",
     tag: "General"
   },
   {
@@ -356,5 +356,17 @@ const blogs = posts.map((post) => {
     publishedAt: toDateTime(post.date) ?? null,
   };
 });
+
+const byNewest = (a, b) =>
+  new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0);
+
+// Related articles: same category first, then the most recent others. Shared
+// by the app and the build-time static pages so both always agree.
+export function getRelatedPosts(post, count = 2) {
+  const others = blogs.filter((p) => p.slug !== post.slug);
+  const sameTag = others.filter((p) => p.tag === post.tag).sort(byNewest);
+  const rest = others.filter((p) => p.tag !== post.tag).sort(byNewest);
+  return [...sameTag, ...rest].slice(0, count);
+}
 
 export default blogs;
