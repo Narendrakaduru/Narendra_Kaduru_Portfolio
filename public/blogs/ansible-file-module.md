@@ -1,4 +1,4 @@
-# Manage Files & Permissions with Ansible File Module 📂🔐
+# Manage Files with Ansible
 
 ---
 

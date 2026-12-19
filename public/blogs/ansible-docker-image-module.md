@@ -1,4 +1,4 @@
-# Managing Docker Images with Ansible `docker_image` Module 🐳
+# Manage Docker Images with Ansible
 
 ---
 

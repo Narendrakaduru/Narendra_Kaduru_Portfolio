@@ -1,4 +1,4 @@
-# Building a Multi-VM Lab Environment with Vagrant
+# Multi-VM Lab with Vagrant
 
 ---
 

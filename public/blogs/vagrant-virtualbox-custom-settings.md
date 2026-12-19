@@ -1,4 +1,4 @@
-# Vagrant with VirtualBox Provider – Customizing Resources
+# VirtualBox VM Settings in Vagrant
 
 ---
 

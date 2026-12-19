@@ -1,4 +1,4 @@
-# Getting Started with Vagrant File Provisioner
+# Vagrant File Provisioner Guide
 
 When working with *Vagrant*, provisioning is one of the key features that makes automation possible. Provisioners allow you to automatically configure your virtual machines (VMs) after they are created. Among the various provisioners, the *File Provisioner* is one of the simplest, yet very powerful.
 

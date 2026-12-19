@@ -304,7 +304,23 @@ function renderHomeBody() {
       <p class="seo-role">I Engineer the Journey From Code to Production.</p>
       <p>Building reliable delivery pipelines, automating infrastructure, integrating security into CI/CD, and orchestrating scalable cloud-native deployments.</p>
       <h2>About</h2>
-      <p>Narendra Kaduru is a senior DevOps and cloud engineer who builds delivery pipelines, automated infrastructure and DevSecOps controls. Currently available for senior DevOps and platform roles.</p>
+      <p>Narendra Kaduru is a senior DevOps and cloud engineer who builds delivery pipelines, automated infrastructure and DevSecOps controls. He is currently a Senior Software Engineer at VisionsDream Cloud and is available for senior DevOps and platform roles.</p>
+      <h2>Experience</h2>
+      <p>Senior Software Engineer at VisionsDream Cloud today, with earlier engineering roles in Hyderabad and Bangalore.</p>
+      <h2>Skills</h2>
+      <ul>
+        <li>Delivery: Jenkins, GitHub Actions, Argo CD</li>
+        <li>Security: SonarQube, Fortify, Black Duck</li>
+        <li>Infrastructure: Kubernetes, Helm, Ansible</li>
+      </ul>
+      <h2>Selected projects</h2>
+      <ul>
+        <li>DevOps Compose Stack</li>
+        <li>Ansible Playbooks Collection</li>
+        <li>Vagrant Infra Provisioning</li>
+      </ul>
+      <h2>Writing</h2>
+      <p>The Engineering Journal has ${blogs.length} articles on Ansible, Vagrant, Linux networking, AWS and platform engineering.</p>
       <h2>Contact</h2>
       <p>
         Email <a href="mailto:kadurunarendra@gmail.com">kadurunarendra@gmail.com</a> &middot;

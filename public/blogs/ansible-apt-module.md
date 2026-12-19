@@ -1,4 +1,4 @@
-# Ansible APT Module: Automating Package Management on Ubuntu
+# Mastering the Ansible apt Module
 
 ---
 

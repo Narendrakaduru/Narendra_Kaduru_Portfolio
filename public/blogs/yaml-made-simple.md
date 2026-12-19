@@ -1,4 +1,4 @@
-# YAML Made Simple: The Complete Beginner’s Guide
+# YAML Made Simple: Beginner's Guide
 
 ---
 

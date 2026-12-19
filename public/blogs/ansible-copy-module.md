@@ -1,4 +1,4 @@
-# Copying Files Across Servers with Ansible Copy Module 📂
+# Copy Files with Ansible
 
 ---
 
