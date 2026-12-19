@@ -333,6 +333,16 @@ const posts = [
     excerpt: "A local AWS emulator turns slow, expensive, credential-hungry integration tests into a fast feedback loop. How Floci's front door, service engines and state layers work - and where an emulator stops being enough.",
     tag: "General"
   },
+  {
+    id: 34,
+    slug: "dumb-vs-agentic-pipelines",
+    title: "Dumb Pipelines vs Agentic Pipelines: I Gave an AI Agent Tools, Not a Terminal",
+    image: "/blogs/images/dumb-vs-agentic-pipelines.png",
+    date: "December 19, 2026",
+    read_time: "8",
+    excerpt: "Scripts execute, agents investigate. Keep the deterministic pipeline and add a scoped MCP tool surface for triage - plus the guardrails, the failure modes, and what building a small MCP server taught me about blast radius.",
+    tag: "General"
+  },
 
 ];
 
