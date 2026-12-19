@@ -1,4 +1,4 @@
-# How to Manage Packages with Ansible: A Complete Guide
+# Manage Packages with Ansible
 
 ---
 

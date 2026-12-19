@@ -1,4 +1,4 @@
-# LWC Performance Optimization: 10 Mistakes Developers Should Avoid ⚡🚀
+# 10 LWC Performance Mistakes
 
 ---
 

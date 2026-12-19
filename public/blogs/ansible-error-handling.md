@@ -1,4 +1,4 @@
-# Mastering Error Handling in Ansible: Register, Failed_when, and Block/Rescue/Always ⚡
+# Ansible Error Handling
 
 ---
 

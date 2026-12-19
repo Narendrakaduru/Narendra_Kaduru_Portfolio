@@ -1,4 +1,4 @@
-# LocalStack Alternatives: Floci and the Other Options
+# LocalStack Alternatives: Floci
 
 ---
 

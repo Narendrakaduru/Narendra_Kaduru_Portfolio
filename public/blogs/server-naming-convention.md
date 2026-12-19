@@ -1,4 +1,4 @@
-# A Systematic Approach to Server Naming Conventions
+# Server Naming Convention Examples
 
 ---
 

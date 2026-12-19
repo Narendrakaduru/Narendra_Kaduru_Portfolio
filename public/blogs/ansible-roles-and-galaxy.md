@@ -1,4 +1,4 @@
-# Ansible Roles & Galaxy: Structuring and Reusing Automation 🔄⭐
+# Ansible Roles & Galaxy
 
 ---
 

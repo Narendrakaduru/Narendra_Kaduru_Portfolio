@@ -1,4 +1,4 @@
-# Managing Systemd Services with Ansible: The Modern Approach
+# Manage Systemd Services with Ansible
 
 ---
 

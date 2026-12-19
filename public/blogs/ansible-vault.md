@@ -1,4 +1,4 @@
-# Ansible Vault for Secure Infrastructure Automation Management
+# Secure Secrets with Ansible Vault
 
 ---
 

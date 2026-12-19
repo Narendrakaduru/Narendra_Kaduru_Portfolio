@@ -162,8 +162,9 @@ const Hero = () => {
             <p className="hero-about">
               Narendra Kaduru is a senior DevOps and cloud engineer who builds
               delivery pipelines, automated infrastructure and DevSecOps
-              controls. Currently available for senior DevOps and platform
-              roles.
+              controls. He is currently a Senior Software Engineer at
+              VisionsDream Cloud and is available for senior DevOps and
+              platform roles.
             </p>
 
             <div className="hero-actions">

@@ -1,4 +1,4 @@
-# Ansible Archive vs Unarchive: Automating Compression & Extraction 📦📂
+# Ansible Archive vs Unarchive
 
 ---
 

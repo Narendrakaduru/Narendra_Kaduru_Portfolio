@@ -1,4 +1,4 @@
-# Getting Started with Vagrant Shell Provisioner
+# Vagrant Shell Provisioner Guide
 
 ---
 

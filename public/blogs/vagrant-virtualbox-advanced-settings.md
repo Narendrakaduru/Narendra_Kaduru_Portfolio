@@ -1,4 +1,4 @@
-# Vagrant with VirtualBox Provider – Advanced Customization
+# Advanced VirtualBox Settings in Vagrant
 
 ---
 

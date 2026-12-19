@@ -1,4 +1,4 @@
-# Ansible Service Module Explained with Real-Time Examples
+# Ansible Service Module Examples
 
 ---
 

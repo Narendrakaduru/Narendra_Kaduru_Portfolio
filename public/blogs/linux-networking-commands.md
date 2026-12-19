@@ -1,4 +1,4 @@
-# 20 Essential Linux Networking Commands for Beginners
+# 20 Linux Networking Commands
 
 ---
 

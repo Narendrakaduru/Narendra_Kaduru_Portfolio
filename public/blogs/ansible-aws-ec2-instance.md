@@ -1,4 +1,4 @@
-# Provisioning AWS EC2 Instances with Ansible `ec2_instance` Module ☁️⚡
+# Provision EC2 with Ansible
 
 ---
 

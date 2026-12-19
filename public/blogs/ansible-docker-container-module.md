@@ -1,4 +1,4 @@
-# Managing Docker Containers with Ansible `docker_container` Module 🐳
+# Manage Docker Containers with Ansible
 
 ---
 

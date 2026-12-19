@@ -1,4 +1,4 @@
-# Mastering Ansible YUM Module: Automating Package Management on CentOS
+# Mastering the Ansible yum Module
 
 When working with **RHEL-based systems** like **CentOS, Rocky Linux, AlmaLinux**, and **Fedora**, package management is often handled using **yum** or **dnf**. Ansible provides the **yum** module to automate package installations, updates, and removals, making system administration effortless.
 
