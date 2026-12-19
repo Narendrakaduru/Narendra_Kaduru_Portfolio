@@ -1,10 +1,25 @@
-# Stop Testing AWS Code Against Real AWS
+# LocalStack Alternatives: Floci and the Other Options
 
 ---
 
 Every team that runs on AWS eventually hits the same wall: the fastest place to test is the slowest, most expensive and most dangerous environment you own. A unit test finishes in milliseconds. The integration test needs credentials, a network path, a clean account and someone who remembers to delete the bucket afterwards.
 
 A local AWS emulator closes that gap. You run a service on your laptop that speaks the AWS API, point your SDK, CLI or Terraform at it, and exercise the same calls you would make in the cloud - without the cloud.
+
+## LocalStack alternatives at a glance
+
+LocalStack set the pattern: one endpoint on `localhost`, your existing AWS SDKs unchanged, and the cloud out of the loop. It is no longer the only option, and the free landscape has changed. [LocalStack's pricing page](https://www.localstack.cloud/pricing) lists a free Hobby plan limited to non-commercial use with 30+ emulated services, and paid plans for commercial work.
+
+The table below compares the tools I have run or read the documentation for. Licences, prices and service counts come from each project's own site, linked underneath.
+
+| Tool | Licence and cost | AWS coverage (each project's own count) | Best at |
+| --- | --- | --- | --- |
+| [LocalStack](https://www.localstack.cloud/pricing) | Free Hobby plan, non-commercial use only; paid plans for commercial use | 30+ services on the free plan | The most established option, with broad tooling and integrations |
+| [Floci](https://floci.io/) | MIT licensed, free | 138 services on port 4566, plus Azure, GCP and OCI emulators | Breadth with no account, token or licence key |
+| [MiniStack](https://ministack.org/) | MIT licensed, free | 60+ services | Real Postgres, Redis and Docker containers behind the API |
+| [Moto](https://docs.getmoto.org/en/latest/) | Apache-2.0, free | Python library; see its docs for the mocked services | Python unit tests that mock AWS in-process |
+
+Two cautions before you pick. Service counts are marketing numbers from each project, not an independent audit, so check the specific service you depend on against the docs for the version you pin. And "free" has conditions: LocalStack's free plan excludes commercial use, while the MIT and Apache-2.0 projects have no such restriction.
 
 ## Free, open source, and nobody to bill
 
@@ -186,7 +201,7 @@ terraform output        # instance id, private and public IPs, key path
 
 The pattern that scales: start the emulator, wait for health, run the integration tests, throw everything away. No shared state between runs, no cleanup scripts, no "please delete your resources" reminder in Slack. Combine it with the health-check step above and your pipeline stops being flaky for reasons nobody can reproduce locally.
 
-## It is an emulator, not AWS
+## When a local emulator stops being enough
 
 This is the one thing to keep straight. Practise locally, then deploy and do the final round of testing against the real account. The emulator is there to make the common case cheap, not to be the last word.
 
@@ -202,3 +217,7 @@ Be honest about the limits, or the first surprising production bug will be blame
 Local-first for the fast loop, cloud for the final truth. The goal is not to avoid AWS - it is to make the common case cheap, fast and repeatable, and to spend your cloud budget on the questions only the cloud can answer.
 
 If you would rather see the compute workflow end to end - module, key pair, dev and prod roots - it is public: [github.com/Narendrakaduru/floci-iac](https://github.com/Narendrakaduru/floci-iac).
+
+---
+
+Questions or corrections? [Get in touch](/#contact) - I write about the tooling I actually run.

@@ -717,3 +717,68 @@
     height: 34px;
   }
 }
+
+/* ===================== BYLINE & RELATED ARTICLES ===================== */
+.blog-post-byline {
+  margin: 0.4rem 0 1.4rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.blog-post-byline a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.blog-related {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.blog-related h2 {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.blog-related ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.blog-related li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.blog-related a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.blog-related a:hover,
+.blog-related a:focus-visible {
+  color: var(--accent-blue);
+}
+
+.blog-related li span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

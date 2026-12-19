@@ -14,7 +14,8 @@ export const blogRoutes = blogs.map((post) => ({
   // pre-rendered file with a trailing slash; Netlify maps the clean URL via
   // its redirects in production.
   staticPath: `/blog/${post.slug}/`,
-  url: `${SITE_URL}/blog/${post.slug}`,
+  // Netlify redirects the bare path, so the trailing-slash URL is canonical.
+  url: `${SITE_URL}/blog/${post.slug}/`,
   title: post.title,
   excerpt: post.excerpt,
   image: post.image ? `${SITE_URL}${post.image}` : `${SITE_URL}/preview.png`,

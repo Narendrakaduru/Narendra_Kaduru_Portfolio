@@ -7,7 +7,7 @@ import blogs from "./posts.js";
 import ShareBar from "./ShareBar";
 import Seo from "../Seo";
 import SkipLink from "../SkipLink";
-import { SITE_URL } from "../../config/site";
+import { BLOG_INDEX_PATH, absoluteUrl, postPath } from "../../config/site";
 import { toDateTime } from "../../utils/date";
 import "./Blog.css";
 
@@ -47,7 +47,7 @@ const BlogList = () => {
       <Seo
         title={BLOG_TITLE}
         description={BLOG_DESCRIPTION}
-        path="/blogs"
+        path={BLOG_INDEX_PATH}
       />
       <SkipLink />
       <Navbar />
@@ -121,7 +121,7 @@ const BlogList = () => {
             {filteredAndSortedBlogs.length > 0 ? (
               filteredAndSortedBlogs.map((blog) => (
                 <Link
-                  to={`/blog/${blog.slug}`}
+                  to={postPath(blog.slug)}
                   className="journal-row"
                   key={blog.id}
                 >
@@ -156,7 +156,7 @@ const BlogList = () => {
           <ShareBar
             title={BLOG_TITLE}
             description={BLOG_DESCRIPTION}
-            url={`${SITE_URL}/blogs`}
+            url={absoluteUrl(BLOG_INDEX_PATH)}
             label="Share the Engineering Journal"
             variant="card"
           />

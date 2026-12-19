@@ -1,13 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
-import blogs from "../src/components/Blog/posts.js";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import blogs, { getRelatedPosts } from "../src/components/Blog/posts.js";
 import {
+  BLOG_INDEX_PATH,
   SITE_NAME,
   SITE_URL,
   SOCIAL_PREVIEW_HEIGHT,
   SOCIAL_PREVIEW_IMAGE,
   SOCIAL_PREVIEW_WIDTH,
   absoluteUrl,
+  postPath,
 } from "../src/config/site.js";
 
 const rootDir = process.cwd();
@@ -19,6 +25,8 @@ if (!fs.existsSync(templatePath)) {
   process.exit(1);
 }
 
+// Read the shell before writing the homepage version back over it: every
+// generated page below is built from this untouched template.
 const template = fs.readFileSync(templatePath, "utf8");
 
 const escapeHtml = (value) =>
@@ -44,6 +52,25 @@ function toIsoDate(value) {
   return Number.isNaN(date.getTime()) ? null : date.toISOString().slice(0, 10);
 }
 
+// The crawler reads the initial HTML, so each page carries its real content
+// inside #root. React replaces it on mount and the visitor sees the app.
+const PRERENDER_STYLES = `
+    <style id="seo-prerender-style">
+      .seo-prerender{max-width:860px;margin:0 auto;padding:3rem 1.5rem 5rem}
+      .seo-prerender h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 1rem}
+      .seo-prerender h2{font-size:1.35rem;margin:2.2rem 0 .8rem}
+      .seo-prerender p,.seo-prerender li{color:var(--text-muted);line-height:1.7}
+      .seo-prerender a{color:var(--accent-blue)}
+      .seo-prerender .seo-role{font-weight:600;color:var(--text-primary)}
+      .seo-prerender pre{background:var(--bg-terminal);border:1px solid var(--line-hairline);border-radius:6px;padding:1rem;overflow-x:auto}
+      .seo-prerender code{font-family:var(--font-mono);font-size:.86em}
+      .seo-prerender img{max-width:100%;height:auto;border-radius:8px}
+      .seo-prerender ul{padding-left:1.2rem}
+      .seo-prerender .seo-list li{margin-bottom:1.6rem}
+      .seo-prerender .seo-meta{font-family:var(--font-mono);font-size:.78rem;color:var(--text-muted)}
+      .seo-prerender .seo-byline{color:var(--text-muted)}
+    </style>`;
+
 function renderMeta({
   title,
   description,
@@ -56,6 +83,7 @@ function renderMeta({
   noindex = false,
   article = null,
   preloadImage = false,
+  jsonLd = null,
 }) {
   const tags = [
     `<title data-rh="true">${escapeHtml(title)}</title>`,
@@ -120,6 +148,12 @@ function renderMeta({
     }
   }
 
+  if (jsonLd) {
+    // A literal </script> inside a string would close the block early.
+    const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+    tags.push(`<script type="application/ld+json">${json}</script>`);
+  }
+
   tags.push(
     `<meta name="theme-color" content="#080B12" data-rh="true" />`,
     `<link rel="sitemap" type="application/xml" href="${escapeHtml(`${SITE_URL}/sitemap.xml`)}" data-rh="true" />`
@@ -154,9 +188,18 @@ function stripManagedTags(html) {
 }
 
 function buildPage(meta) {
-  return stripManagedTags(template).replace(
+  const withMeta = stripManagedTags(template).replace(
     "</head>",
-    `    ${renderMeta(meta)}\n  </head>`
+    meta.body
+      ? `    ${renderMeta(meta)}\n${PRERENDER_STYLES}\n  </head>`
+      : `    ${renderMeta(meta)}\n  </head>`
+  );
+
+  if (!meta.body) return withMeta;
+
+  return withMeta.replace(
+    '<div id="root"></div>',
+    `<div id="root">${meta.body}</div>`
   );
 }
 
@@ -178,6 +221,155 @@ function pngSize(publicPath) {
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
 }
 
+function markdownFile(slug) {
+  const file = path.join(rootDir, "public", "blogs", `${slug}.md`);
+  return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+}
+
+function renderMarkdown(markdown) {
+  if (!markdown.trim()) return "";
+  return renderToStaticMarkup(
+    createElement(
+      ReactMarkdown,
+      { remarkPlugins: [remarkGfm] },
+      markdown
+    )
+  );
+}
+
+function renderRelated(post) {
+  const related = getRelatedPosts(post);
+  if (related.length === 0) return "";
+  return `
+      <nav class="seo-related" aria-label="Related articles">
+        <h2>Related articles</h2>
+        <ul>
+          ${related
+            .map(
+              (item) =>
+                `<li><a href="${postPath(item.slug)}">${escapeHtml(item.title)}</a> (${escapeHtml(item.tag)})</li>`
+            )
+            .join("\n          ")}
+        </ul>
+      </nav>`;
+}
+
+function renderPostBody(post) {
+  const markdown = markdownFile(post.slug);
+  const article = renderMarkdown(markdown);
+  const image = post.image
+    ? `<p><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="1200" height="630" /></p>`
+    : "";
+
+  return `
+    <div class="seo-prerender">
+      <p><a href="${BLOG_INDEX_PATH}">&larr; Back to Engineering Journal</a></p>
+      <p class="seo-meta">${escapeHtml(post.tag)} &middot; <time datetime="${post.publishedAt || ""}">${escapeHtml(post.date)}</time> &middot; ${escapeHtml(post.read_time)} min read</p>
+      <p class="seo-byline">By <a href="/">Narendra Kaduru</a>, DevOps and Cloud Engineer</p>
+      ${image}
+      <article>
+        ${article || `<p>${escapeHtml(post.excerpt)}</p>`}
+      </article>
+      ${renderRelated(post)}
+    </div>`;
+}
+
+function renderBlogIndexBody() {
+  const newestFirst = [...blogs].sort(
+    (a, b) => new Date(b.date) - new Date(a.date)
+  );
+
+  return `
+    <div class="seo-prerender">
+      <h1>Notes From the Engineering Floor</h1>
+      <p>Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization.</p>
+      <ul class="seo-list">
+        ${newestFirst
+          .map(
+            (post) => `<li>
+          <a href="${postPath(post.slug)}">${escapeHtml(post.title)}</a>
+          <p class="seo-meta">${escapeHtml(post.tag)} &middot; <time datetime="${post.publishedAt || ""}">${escapeHtml(post.date)}</time> &middot; ${escapeHtml(post.read_time)} min read</p>
+          <p>${escapeHtml(post.excerpt)}</p>
+        </li>`
+          )
+          .join("\n        ")}
+      </ul>
+    </div>`;
+}
+
+function renderHomeBody() {
+  return `
+    <div class="seo-prerender">
+      <h1>Narendra Kaduru <span class="seo-role">DevOps, Cloud &amp; DevSecOps Engineer.</span></h1>
+      <p class="seo-role">I Engineer the Journey From Code to Production.</p>
+      <p>Building reliable delivery pipelines, automating infrastructure, integrating security into CI/CD, and orchestrating scalable cloud-native deployments.</p>
+      <h2>About</h2>
+      <p>Narendra Kaduru is a senior DevOps and cloud engineer who builds delivery pipelines, automated infrastructure and DevSecOps controls. Currently available for senior DevOps and platform roles.</p>
+      <h2>Contact</h2>
+      <p>
+        Email <a href="mailto:kadurunarendra@gmail.com">kadurunarendra@gmail.com</a> &middot;
+        <a href="tel:+918686768685">+91 8686768685</a> &middot;
+        Andhra Pradesh, India
+      </p>
+      <p>
+        <a href="/resume/narendra-kaduru-devops-resume-updated.docx">Download resume</a> &middot;
+        <a href="${BLOG_INDEX_PATH}">Engineering Journal (${blogs.length} articles)</a>
+      </p>
+    </div>`;
+}
+
+function jsonLdForPost(post) {
+  const url = absoluteUrl(postPath(post.slug));
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: post.image ? absoluteUrl(post.image) : absoluteUrl(SOCIAL_PREVIEW_IMAGE),
+    datePublished: post.publishedAt || undefined,
+    dateModified: post.publishedAt || undefined,
+    author: { "@type": "Person", name: SITE_NAME, url: `${SITE_URL}/` },
+    publisher: { "@type": "Person", name: SITE_NAME },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+  };
+}
+
+const HOME_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: SITE_NAME,
+    jobTitle: "DevOps, Cloud and DevSecOps Engineer",
+    description:
+      "Senior software engineer and DevOps architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms.",
+    url: `${SITE_URL}/`,
+    email: "mailto:kadurunarendra@gmail.com",
+    address: { "@type": "PostalAddress", addressRegion: "Andhra Pradesh", addressCountry: "IN" },
+    knowsAbout: [
+      "DevOps",
+      "DevSecOps",
+      "Amazon Web Services",
+      "Kubernetes",
+      "Ansible",
+      "Terraform",
+      "CI/CD",
+      "Platform Engineering",
+    ],
+  },
+};
+
+const BLOG_INDEX_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Notes From the Engineering Floor",
+  description:
+    "Practical guides on Ansible automation, Vagrant infrastructure labs, Linux networking, YAML, Docker workflows, and performance optimization.",
+  url: absoluteUrl(BLOG_INDEX_PATH),
+  author: { "@type": "Person", name: SITE_NAME, url: `${SITE_URL}/` },
+};
+
 for (const post of posts) {
   const size = pngSize(post.image);
   writePage(path.join("blog", post.slug), {
@@ -188,13 +380,15 @@ for (const post of posts) {
     imageWidth: size?.width,
     imageHeight: size?.height,
     preloadImage: post.image,
-    url: absoluteUrl(`/blog/${post.slug}`),
+    url: absoluteUrl(postPath(post.slug)),
     type: "article",
     article: {
       publishedTime: toIsoDate(post.date),
       author: SITE_NAME,
       section: post.tag,
     },
+    jsonLd: jsonLdForPost(post),
+    body: renderPostBody(post),
   });
 }
 
@@ -206,8 +400,10 @@ writePage("blogs", {
   imageAlt: "Notes From the Engineering Floor",
   imageWidth: SOCIAL_PREVIEW_WIDTH,
   imageHeight: SOCIAL_PREVIEW_HEIGHT,
-  url: absoluteUrl("/blogs"),
+  url: absoluteUrl(BLOG_INDEX_PATH),
   type: "website",
+  jsonLd: BLOG_INDEX_JSONLD,
+  body: renderBlogIndexBody(),
 });
 
 // Netlify serves dist/404.html with a real 404 status for unknown paths.
@@ -223,13 +419,32 @@ fs.writeFileSync(
   "utf8"
 );
 
+// Homepage last: the template above was read before this overwrite.
+fs.writeFileSync(
+  path.join(distDir, "index.html"),
+  buildPage({
+    title: `${SITE_NAME} | DevOps, Cloud & DevSecOps Engineer`,
+    description:
+      "Senior Software Engineer & DevOps Architect building reliable delivery pipelines, automated infrastructure, DevSecOps gates, and Kubernetes platforms.",
+    image: absoluteUrl(SOCIAL_PREVIEW_IMAGE),
+    imageAlt: `${SITE_NAME} - DevOps, Cloud & DevSecOps Engineer`,
+    imageWidth: SOCIAL_PREVIEW_WIDTH,
+    imageHeight: SOCIAL_PREVIEW_HEIGHT,
+    url: `${SITE_URL}/`,
+    type: "website",
+    jsonLd: HOME_JSONLD,
+    body: renderHomeBody(),
+  }),
+  "utf8"
+);
+
 const sitemapEntries = [
   `<url><loc>${escapeXml(absoluteUrl("/"))}</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>`,
-  `<url><loc>${escapeXml(absoluteUrl("/blogs"))}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
+  `<url><loc>${escapeXml(absoluteUrl(BLOG_INDEX_PATH))}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
   ...posts.map((post) => {
     const lastmod = toIsoDate(post.date);
     return `<url><loc>${escapeXml(
-      absoluteUrl(`/blog/${post.slug}`)
+      absoluteUrl(postPath(post.slug))
     )}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<changefreq>monthly</changefreq><priority>0.7</priority></url>`;
   }),
 ];
@@ -256,15 +471,15 @@ fs.writeFileSync(
   "utf8"
 );
 
-// Static routes are generated above. There is intentionally no SPA catch-all,
-// so unknown URLs get a real 404 instead of a 200 soft-404 shell.
+// Every page's address ends in a slash (Netlify redirects the bare path), so the
+// bare forms redirect once and the slash forms serve the generated HTML.
 const redirectRules = [
   "# Generated by scripts/generate-blog-pages.mjs",
-  "/blogs    /blogs/index.html    200",
+  "/blogs    /blogs/    301",
   "/blogs/    /blogs/index.html    200",
   ...posts.flatMap((post) => [
-    `/blog/${post.slug}    /blog/${post.slug}/index.html    200`,
-    `/blog/${post.slug}/    /blog/${post.slug}/index.html    200`,
+    `${postPath(post.slug).slice(0, -1)}    ${postPath(post.slug)}    301`,
+    `${postPath(post.slug)}    ${postPath(post.slug)}index.html    200`,
   ]),
 ];
 
@@ -275,5 +490,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Generated ${posts.length} static blog pages, blog index, 404, robots.txt, sitemap.xml, and redirects.`
+  `Generated ${posts.length} static blog pages, blog index, homepage content, 404, robots.txt, sitemap.xml, and redirects.`
 );

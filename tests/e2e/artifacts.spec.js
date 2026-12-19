@@ -11,7 +11,7 @@ test.describe("generated deployment artifacts", () => {
     const xml = await response.text();
 
     expect(xml).toContain(`<loc>${SITE_URL}/</loc>`);
-    expect(xml).toContain(`<loc>${SITE_URL}/blogs</loc>`);
+    expect(xml).toContain(`<loc>${SITE_URL}/blogs/</loc>`);
     for (const post of blogRoutes) {
       expect(xml, `${post.slug} should be in the sitemap`).toContain(
         `<loc>${post.url}</loc>`
