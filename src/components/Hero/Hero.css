@@ -320,6 +320,43 @@
   }
 }
 
+/* Short viewports: compress the hero so the actions and telemetry stay
+   above the fold instead of spilling past the first screen. */
+@media (max-height: 1000px) and (min-width: 1121px) {
+  .hero-command {
+    padding: 5.5rem 0 2rem;
+  }
+  .hero-profile-lockup {
+    margin-bottom: 0.9rem;
+  }
+  .hero-portrait-frame {
+    width: 88px;
+    height: 98px;
+  }
+  .hero-headline {
+    font-size: clamp(2rem, 5.8vh, 3.4rem);
+    margin-bottom: 0.9rem;
+  }
+  .hero-subheadline {
+    margin-bottom: 0.55rem;
+  }
+  .hero-description {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 1.1rem;
+  }
+  .hero-about {
+    display: none;
+  }
+  .hero-actions {
+    gap: 0.7rem;
+    margin-bottom: 1.1rem;
+  }
+  .hero-telemetry-strip {
+    padding-top: 0.8rem;
+  }
+}
+
 @media (max-width: 640px) {
   .hero-command {
     padding: 5.5rem 0 3rem;

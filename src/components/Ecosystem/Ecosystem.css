@@ -49,6 +49,15 @@
   padding: 1.25rem;
 }
 
+/* The inspector content changes per domain. Match the 3D canvas height and
+   scroll inside so switching domains never resizes the section. */
+@media (min-width: 1041px) {
+  .eco-inspector {
+    max-height: 440px;
+    overflow-y: auto;
+  }
+}
+
 .eco-tool-list {
   display: flex;
   flex-wrap: wrap;

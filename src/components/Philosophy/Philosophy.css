@@ -276,6 +276,12 @@
   display: block;
 }
 
+/* Each pillar's diagram was authored separately; normalize the label size so
+   switching tabs does not resize the text. */
+.philosophy-diagram-svg text {
+  font-size: 9px;
+}
+
 .philosophy-detail-title {
   font-size: 1.45rem;
   font-weight: 700;
@@ -379,3 +385,65 @@
     grid-column: 2;
   }
 }
+
+/* Short viewports: compress the section so it fits one screen, matching the
+   hero treatment. */
+@media (max-height: 1120px) and (min-width: 1025px) {
+  .philosophy-section {
+    padding: 4.25rem 0 2.5rem;
+  }
+  .philosophy-top-grid {
+    margin-bottom: 1.75rem;
+  }
+  .philosophy-rail {
+    margin-bottom: 1.5rem;
+  }
+  .philosophy-marquee-strip {
+    margin-top: 2rem;
+  }
+  .philosophy-spotlight {
+    gap: 0.8rem;
+  }
+  .philosophy-diagram-box {
+    padding: 0.7rem;
+  }
+  .philosophy-detail-title {
+    font-size: 1.2rem;
+  }
+  .philosophy-detail-copy {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+}
+
+@media (max-height: 950px) and (min-width: 1025px) {
+  .philosophy-section {
+    padding: 3.25rem 0 1.75rem;
+  }
+  .philosophy-top-grid {
+    margin-bottom: 1rem;
+  }
+  .philosophy-lead {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+  }
+  .philosophy-rail {
+    margin-bottom: 1rem;
+  }
+  .philosophy-marquee-strip {
+    display: none;
+  }
+  .philosophy-practice-row {
+    display: none;
+  }
+  .philosophy-spotlight {
+    gap: 0.6rem;
+  }
+  .philosophy-detail-copy {
+    -webkit-line-clamp: 3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
