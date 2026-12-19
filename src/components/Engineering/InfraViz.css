@@ -314,6 +314,14 @@
   gap: 1.5rem;
 }
 
+/* The log shrinks after a run; hold the demo's height so clicking never
+   collapses the section. */
+@media (min-width: 1081px) {
+  .ansible-flow {
+    min-height: 380px;
+  }
+}
+
 .ansible-targets-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

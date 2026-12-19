@@ -30,6 +30,14 @@
   margin: 0;
 }
 
+/* On short viewports the shared section heading shrinks to fit the screen.
+   Keep it visually dominant over the entry titles. */
+@media (max-height: 950px) and (min-width: 1081px) {
+  .case-title {
+    font-size: 1.5rem;
+  }
+}
+
 .case-links-group {
   display: flex;
   flex-wrap: wrap;
