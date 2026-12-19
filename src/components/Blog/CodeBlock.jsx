@@ -9,6 +9,9 @@ import ini from "react-syntax-highlighter/dist/esm/languages/prism/ini";
 import ruby from "react-syntax-highlighter/dist/esm/languages/prism/ruby";
 import markup from "react-syntax-highlighter/dist/esm/languages/prism/markup";
 import apex from "react-syntax-highlighter/dist/esm/languages/prism/apex";
+import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
+import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
+import hcl from "react-syntax-highlighter/dist/esm/languages/prism/hcl";
 import { copyToClipboard } from "../../utils/clipboard";
 
 const LANGUAGES = {
@@ -20,6 +23,9 @@ const LANGUAGES = {
   ruby,
   markup,
   apex,
+  python,
+  json,
+  hcl,
 };
 
 for (const [name, definition] of Object.entries(LANGUAGES)) {
@@ -37,6 +43,7 @@ const ALIASES = {
   tsx: "javascript",
   html: "markup",
   xml: "markup",
+  terraform: "hcl",
 };
 
 function resolveLanguage(language) {
