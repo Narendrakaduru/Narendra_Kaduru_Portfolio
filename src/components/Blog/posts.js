@@ -336,12 +336,12 @@ const posts = [
   {
     id: 34,
     slug: "dumb-vs-agentic-pipelines",
-    title: "Dumb Pipelines vs Agentic Pipelines: I Gave an AI Agent Tools, Not a Terminal",
+    title: "Agentic Pipelines: Tools, Not a Terminal",
     image: "/blogs/images/dumb-vs-agentic-pipelines.png",
     date: "December 19, 2026",
-    read_time: "8",
-    excerpt: "Scripts execute, agents investigate. Keep the deterministic pipeline and add a scoped MCP tool surface for triage - plus the guardrails, the failure modes, and what building a small MCP server taught me about blast radius.",
-    tag: "General"
+    read_time: "7",
+    excerpt: "Scripts execute, agents investigate. Keep the deterministic pipeline and add a scoped MCP tool surface for triage, with guardrails that cap blast radius.",
+    tag: "DevOps"
   },
 
 ];
