@@ -29,7 +29,9 @@ test.describe("generated deployment artifacts", () => {
     expect(body).toMatch(/User-agent: \*/i);
     expect(body).toMatch(/Allow: \//);
     expect(body).toMatch(/Sitemap: https:\/\/\S+\/sitemap\.xml/);
-    expect(body).toMatch(/Disallow: \/blogs\/\*\.md/);
+    // Article markdown must stay crawlable: Googlebot renders the SPA, which
+    // fetches it. The raw files are noindexed through their response header.
+    expect(body).not.toMatch(/Disallow: \/blogs\/\*\.md/);
   });
 
   test("the static 404 page is noindex", async ({ request }) => {

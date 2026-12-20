@@ -480,7 +480,10 @@ fs.writeFileSync(
     "Allow: /",
     "Disallow: /404",
     "Disallow: /404.html",
-    "Disallow: /blogs/*.md",
+    // /blogs/*.md stays crawlable on purpose: the SPA fetches these files to
+    // render an article, and Googlebot cannot render what robots.txt blocks.
+    // The raw files are kept out of the index by their X-Robots-Tag header
+    // (see netlify.toml) instead of by a disallow.
     `Sitemap: ${SITE_URL}/sitemap.xml`,
     "",
   ].join("\n"),
