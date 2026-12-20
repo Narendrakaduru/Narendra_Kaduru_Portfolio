@@ -1,0 +1,46 @@
+name: Deploy to Netlify
+
+# Netlify must not build from Git pushes directly: production only ships after
+# the CI workflow (tests, Lighthouse, Docker check, CI gate) has passed.
+# Required one-time setup:
+#   1. Netlify UI -> Site configuration -> Build & deploy -> Build hooks:
+#      create a hook for the main branch.
+#   2. Netlify UI -> Site configuration -> Build & deploy -> Continuous
+#      deployment: turn automatic deploys off ("Stop builds"), so a push alone
+#      never deploys.
+#   3. GitHub repo -> Settings -> Secrets: add the hook URL as
+#      NETLIFY_BUILD_HOOK.
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Trigger Netlify deploy
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Trigger the Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::error::NETLIFY_BUILD_HOOK is not set. Create a build hook in Netlify, add it as a repository secret, and disable automatic deploys so nothing ships before CI passes."
+            exit 1
+          fi
+          echo "CI passed for $TESTED_SHA - triggering the Netlify deploy."
+          curl -sf -X POST "$NETLIFY_BUILD_HOOK" -o /dev/null
+          echo "Netlify build triggered."

@@ -56,4 +56,75 @@ test.describe("generated deployment artifacts", () => {
       expect(body, `${post.slug} should have a redirect`).toContain(post.path);
     }
   });
+
+  test("the home page ships enough static content to avoid thin-content flags", async ({
+    request,
+  }) => {
+    const response = await request.get("/");
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+
+    const rootStart = html.indexOf('<div id="root">');
+    const rootEnd = html.indexOf("</div>", rootStart);
+    const words = html
+      .slice(rootStart, rootEnd)
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .split(" ")
+      .filter(Boolean).length;
+
+    expect(
+      words,
+      `The home page only has ${words} words of static HTML (min 200). Search engines read this before JavaScript runs, so expand renderHomeBody in scripts/generate-blog-pages.mjs.`
+    ).toBeGreaterThanOrEqual(200);
+
+    for (const anchor of [
+      "/#engineering",
+      "/#devsecops",
+      "/#kubernetes",
+      "/#gitops",
+      "/#automation",
+      "/#observability",
+    ]) {
+      expect(html, `The home page should link to ${anchor} for crawl discovery`).toContain(
+        `href="${anchor}"`
+      );
+    }
+  });
+
+  test("every article's static HTML has a search-friendly title and description", async ({
+    request,
+  }) => {
+    const decode = (value) =>
+      value
+        .replace(/&amp;/g, "&")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">");
+
+    for (const post of blogRoutes) {
+      const response = await request.get(post.staticPath);
+      expect(response.status(), `${post.slug} should serve a static page`).toBe(200);
+      const html = await response.text();
+
+      const title = decode(html.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1] ?? "");
+      const description = decode(
+        html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ""
+      );
+
+      expect(title.length, `${post.slug}: title is empty`).toBeGreaterThan(0);
+      expect(
+        title.length,
+        `${post.slug}: title "${title}" is ${title.length} chars (max 60) - Google truncates it, shorten it in posts.js`
+      ).toBeLessThanOrEqual(60);
+
+      expect(description.length, `${post.slug}: description is empty`).toBeGreaterThan(0);
+      expect(
+        description.length,
+        `${post.slug}: description is ${description.length} chars (max 160) - Google truncates it, shorten the excerpt in posts.js`
+      ).toBeLessThanOrEqual(160);
+    }
+  });
 });

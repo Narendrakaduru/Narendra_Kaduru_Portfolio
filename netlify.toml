@@ -2,6 +2,11 @@
   command = "npm ci && npm run verify:blogs && npm run build"
   publish = "dist"
 
+# Production deploys are gated by GitHub Actions: automatic deploys are turned
+# off in the Netlify UI, and .github/workflows/deploy.yml triggers a Netlify
+# build hook only after the CI workflow (tests, Lighthouse, Docker check) has
+# passed. See that workflow for the one-time setup steps.
+
 [build.environment]
   NODE_VERSION = "22"
 
