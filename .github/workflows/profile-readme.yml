@@ -1,0 +1,73 @@
+name: Update Profile README
+
+# Keeps github.com/Narendrakaduru in sync with the portfolio: after CI passes
+# on main, the "Latest Writing" section is rewritten with the three newest
+# posts. No-ops when the section already matches.
+#
+# Required one-time setup:
+#   1. Create a token that can write to the profile repo, for example a
+#      fine-grained PAT with "Contents: read and write" on
+#      Narendrakaduru/Narendrakaduru.
+#   2. GitHub repo -> Settings -> Secrets and variables -> Actions: add it as
+#      the PROFILE_REPO_TOKEN secret.
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-readme
+  cancel-in-progress: false
+
+jobs:
+  update-profile-readme:
+    name: Refresh Latest Writing
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check the profile token
+        env:
+          PROFILE_REPO_TOKEN: ${{ secrets.PROFILE_REPO_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_REPO_TOKEN" ]; then
+            echo "::error::PROFILE_REPO_TOKEN is not set. Create a token with write access to Narendrakaduru/Narendrakaduru and add it as a repository secret."
+            exit 1
+          fi
+
+      - name: Checkout portfolio
+        uses: actions/checkout@v7
+
+      - name: Checkout GitHub profile
+        uses: actions/checkout@v7
+        with:
+          repository: Narendrakaduru/Narendrakaduru
+          token: ${{ secrets.PROFILE_REPO_TOKEN }}
+          path: profile
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Update the Latest Writing section
+        run: node scripts/update-profile-readme.mjs profile/README.md
+
+      - name: Commit and push the profile README
+        working-directory: profile
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Profile README already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "docs: refresh Latest Writing from the portfolio"
+          git push
