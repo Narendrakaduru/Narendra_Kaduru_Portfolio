@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import blogs from "../src/components/Blog/posts.js";
-import { BLOG_INDEX_PATH, absoluteUrl, postUrl } from "../src/config/site.js";
+import { postUrl } from "../src/config/site.js";
 
 // Rewrites the "Latest Writing" section of the GitHub profile README
-// (github.com/Narendrakaduru) so it always lists the newest posts.
+// (github.com/Narendrakaduru) so it always holds exactly the newest posts.
 //
 // Usage: node scripts/update-profile-readme.mjs <path-to-profile-README.md> [--check]
 //
@@ -38,7 +38,6 @@ const section = [
   HEADING,
   "",
   ...latest.map((post) => `- [${post.title}](${postUrl(post.slug)})`),
-  `- More on my [blog](${absoluteUrl(BLOG_INDEX_PATH)})`,
   "",
 ].join("\n");
 
