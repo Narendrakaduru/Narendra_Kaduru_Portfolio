@@ -298,6 +298,10 @@ function renderBlogIndexBody() {
 }
 
 function renderHomeBody() {
+  const recent = [...blogs]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 3);
+
   return `
     <div class="seo-prerender">
       <h1>Narendra Kaduru <span class="seo-role">DevOps, Cloud &amp; DevSecOps Engineer.</span></h1>
@@ -305,8 +309,18 @@ function renderHomeBody() {
       <p>Building reliable delivery pipelines, automating infrastructure, integrating security into CI/CD, and orchestrating scalable cloud-native deployments.</p>
       <h2>About</h2>
       <p>Narendra Kaduru is a senior DevOps and cloud engineer who builds delivery pipelines, automated infrastructure and DevSecOps controls. He is currently a Senior Software Engineer at VisionsDream Cloud and is available for senior DevOps and platform roles.</p>
+      <h2>Engineering work</h2>
+      <p>The portfolio runs interactive demos of the delivery stack:</p>
+      <ul class="seo-list">
+        <li><a href="/#engineering">CI/CD pipeline engineering</a> - source control, integration, build and test, code quality and security scanning, deployment and monitoring.</li>
+        <li><a href="/#devsecops">DevSecOps gates</a> - SAST, software composition analysis, dependency scanning and policy validation before an artifact is promoted.</li>
+        <li><a href="/#kubernetes">Containers and Kubernetes</a> - workloads scheduled across worker nodes with autoscaling, rolling updates and pod self-healing.</li>
+        <li><a href="/#gitops">GitOps with Argo CD and Helm</a> - the Git repository as the source of truth, with drift detection and rollbacks.</li>
+        <li><a href="/#automation">Infrastructure automation</a> - Ansible playbooks that provision and configure hosts idempotently.</li>
+        <li><a href="/#observability">Monitoring and observability</a> - Prometheus metrics, Grafana dashboards and alert routing.</li>
+      </ul>
       <h2>Experience</h2>
-      <p>Senior Software Engineer at VisionsDream Cloud today, with earlier engineering roles in Hyderabad and Bangalore.</p>
+      <p>Senior Software Engineer at VisionsDream Cloud today, with earlier engineering roles in Hyderabad and Bangalore. <a href="/#experience">See the full timeline.</a></p>
       <h2>Skills</h2>
       <ul>
         <li>Delivery: Jenkins, GitHub Actions, Argo CD</li>
@@ -320,7 +334,15 @@ function renderHomeBody() {
         <li>Vagrant Infra Provisioning</li>
       </ul>
       <h2>Writing</h2>
-      <p>The Engineering Journal has ${blogs.length} articles on Ansible, Vagrant, Linux networking, AWS and platform engineering.</p>
+      <p>The <a href="${BLOG_INDEX_PATH}">Engineering Journal</a> has ${blogs.length} articles on Ansible, Vagrant, Linux networking, AWS and platform engineering. Recent posts:</p>
+      <ul>
+        ${recent
+          .map(
+            (post) =>
+              `<li><a href="${postPath(post.slug)}">${escapeHtml(post.title)}</a> - ${escapeHtml(post.excerpt)}</li>`
+          )
+          .join("\n        ")}
+      </ul>
       <h2>Contact</h2>
       <p>
         Email <a href="mailto:kadurunarendra@gmail.com">kadurunarendra@gmail.com</a> &middot;
