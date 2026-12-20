@@ -96,13 +96,10 @@ test.describe("generated deployment artifacts", () => {
   test("every article's static HTML has a search-friendly title and description", async ({
     request,
   }) => {
+    const ENTITIES = { "&amp;": "&", "&quot;": '"', "&#39;": "'", "&lt;": "<", "&gt;": ">" };
+    // One pass only: chained replaces would decode &amp;lt; twice.
     const decode = (value) =>
-      value
-        .replace(/&amp;/g, "&")
-        .replace(/&quot;/g, '"')
-        .replace(/&#39;/g, "'")
-        .replace(/&lt;/g, "<")
-        .replace(/&gt;/g, ">");
+      value.replace(/&(?:amp|quot|#39|lt|gt);/g, (entity) => ENTITIES[entity]);
 
     for (const post of blogRoutes) {
       const response = await request.get(post.staticPath);
