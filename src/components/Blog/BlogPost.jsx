@@ -216,8 +216,9 @@ const BlogPost = () => {
       ? fetchState
       : { status: "loading", content: "" };
   const isLoading = currentState.status === "loading";
-  const noindex =
-    currentState.status === "notfound" || currentState.status === "error";
+  // A failed markdown fetch is transient: the article still exists and has
+  // static content, so never deindex it. Only unknown slugs are noindex.
+  const noindex = currentState.status === "notfound";
   const relatedPosts = getRelatedPosts(post);
 
   return (
