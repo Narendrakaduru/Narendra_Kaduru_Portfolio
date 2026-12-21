@@ -76,7 +76,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com/in/narendra-kaduru-9b3a49241/"
+                  href="https://www.linkedin.com/in/narendra-kaduru/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
