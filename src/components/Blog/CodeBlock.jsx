@@ -12,6 +12,7 @@ import apex from "react-syntax-highlighter/dist/esm/languages/prism/apex";
 import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
 import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
 import hcl from "react-syntax-highlighter/dist/esm/languages/prism/hcl";
+import groovy from "react-syntax-highlighter/dist/esm/languages/prism/groovy";
 import { copyToClipboard } from "../../utils/clipboard";
 
 const LANGUAGES = {
@@ -26,6 +27,7 @@ const LANGUAGES = {
   python,
   json,
   hcl,
+  groovy,
 };
 
 for (const [name, definition] of Object.entries(LANGUAGES)) {
