@@ -343,6 +343,16 @@ const posts = [
     excerpt: "Scripts execute, agents investigate. Keep the deterministic pipeline and add a scoped MCP tool surface for triage, with guardrails that cap blast radius.",
     tag: "DevOps"
   },
+  {
+    id: 35,
+    slug: "jenkins-vs-gitlab-ci",
+    title: "Why Boring Pipelines Ship More",
+    image: "/blogs/images/jenkins-vs-gitlab-ci.png",
+    date: "December 21, 2026",
+    read_time: "6",
+    excerpt: "Jenkins vs GitLab CI: Jenkins never says no, GitLab says no often. What each system's defaults cost you, and how to make Jenkins boring on purpose.",
+    tag: "DevOps"
+  },
 
 ];
 
