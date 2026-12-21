@@ -6,8 +6,8 @@ name: Deploy to Netlify
 #   1. Netlify UI -> Site configuration -> Build & deploy -> Build hooks:
 #      create a hook for the main branch.
 #   2. Netlify UI -> Site configuration -> Build & deploy -> Continuous
-#      deployment: turn automatic deploys off ("Stop builds"), so a push alone
-#      never deploys.
+#      deployment: builds stay enabled; netlify.toml's `ignore` command skips
+#      Git-triggered production builds (build-hook builds are never skipped).
 #   3. GitHub repo -> Settings -> Secrets: add the hook URL as
 #      NETLIFY_BUILD_HOOK.
 on:
