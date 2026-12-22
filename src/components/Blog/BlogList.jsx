@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Filter, Search, SortDesc } from "lucide-react";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
-import blogs from "./posts.js";
+import blogs, { byNewest } from "./posts.js";
 import ShareBar from "./ShareBar";
 import Seo from "../Seo";
 import SkipLink from "../SkipLink";
@@ -33,10 +33,10 @@ const BlogList = () => {
       return matchesSearch && matchesTag;
     })
     .sort((a, b) => {
-      if (sortBy === "date-desc") return new Date(b.date) - new Date(a.date);
-      if (sortBy === "date-asc") return new Date(a.date) - new Date(b.date);
-      if (sortBy === "read-asc") return parseInt(a.read_time, 10) - parseInt(b.read_time, 10);
-      if (sortBy === "read-desc") return parseInt(b.read_time, 10) - parseInt(a.read_time, 10);
+      if (sortBy === "date-desc") return byNewest(a, b);
+      if (sortBy === "date-asc") return byNewest(b, a);
+      if (sortBy === "read-asc") return Number(a.read_time) - Number(b.read_time);
+      if (sortBy === "read-desc") return Number(b.read_time) - Number(a.read_time);
       if (sortBy === "title-asc") return a.title.localeCompare(b.title);
       if (sortBy === "title-desc") return b.title.localeCompare(a.title);
       return 0;
@@ -158,6 +158,7 @@ const BlogList = () => {
             description={BLOG_DESCRIPTION}
             url={absoluteUrl(BLOG_INDEX_PATH)}
             label="Share the Engineering Journal"
+            permalinkLabel="Engineering Journal permalink"
             variant="card"
           />
         </div>

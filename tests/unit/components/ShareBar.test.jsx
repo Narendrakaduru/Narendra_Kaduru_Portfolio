@@ -97,4 +97,19 @@ describe("ShareBar", () => {
       ARTICLE_URL
     );
   });
+
+  it("labels the permalink for the journal context", () => {
+    render(
+      <ShareBar
+        title={TITLE}
+        url={ARTICLE_URL}
+        variant="card"
+        permalinkLabel="Engineering Journal permalink"
+      />
+    );
+
+    expect(
+      screen.getByRole("textbox", { name: "Engineering Journal permalink" })
+    ).toHaveValue(ARTICLE_URL);
+  });
 });

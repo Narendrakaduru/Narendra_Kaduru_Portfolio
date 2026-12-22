@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: "Experience", to: "/#experience" },
   { label: "Technologies", to: "/#technologies" },
   { label: "Projects", to: "/#projects" },
-  { label: "Blog", to: "/blogs" },
+  { label: "Blog", to: "/blogs/" },
   { label: "Contact", to: "/#contact" },
 ];
 
@@ -32,9 +32,23 @@ const Navbar = () => {
       setScrollProgress(ratio);
     };
 
+    // Scroll fires far more often than the browser paints; coalesce the state
+    // updates into one per animation frame.
+    let frame = null;
+    const schedule = () => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+        onScroll();
+      });
+    };
+
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
   }, [location.pathname]);
 
   // A route/hash change always dismisses the mobile menu.
@@ -64,9 +78,10 @@ const Navbar = () => {
   const closeMenu = () => setMenuOpen(false);
 
   const isActive = (to) => {
-    if (to === "/blogs") {
+    if (to.startsWith("/blogs")) {
       return (
         location.pathname === "/blogs" ||
+        location.pathname === "/blogs/" ||
         location.pathname.startsWith("/blog/")
       );
     }

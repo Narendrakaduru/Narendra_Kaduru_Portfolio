@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import blogs from "../src/components/Blog/posts.js";
+import blogs, { byNewest } from "../src/components/Blog/posts.js";
 import { postUrl } from "../src/config/site.js";
 
 // Rewrites the "Latest Writing" section of the GitHub profile README
@@ -23,25 +23,21 @@ if (!target) {
   process.exit(1);
 }
 
-// Newest first; ties keep the order they have in posts.js.
-const latest = blogs
-  .map((post, index) => ({ post, index }))
-  .sort((a, b) => {
-    const delta =
-      new Date(b.post.publishedAt ?? 0) - new Date(a.post.publishedAt ?? 0);
-    return delta || a.index - b.index;
-  })
-  .slice(0, LATEST_COUNT)
-  .map(({ post }) => post);
+// Newest first; ties keep the order they have in posts.js (stable sort).
+const latest = [...blogs].sort(byNewest).slice(0, LATEST_COUNT);
 
-const section = [
+const sectionLines = [
   HEADING,
   "",
   ...latest.map((post) => `- [${post.title}](${postUrl(post.slug)})`),
   "",
-].join("\n");
+];
 
 const original = fs.readFileSync(target, "utf8");
+// Keep the file's existing line endings: a Windows checkout is usually CRLF,
+// and rewriting every line as LF would turn a one-section update into a
+// whole-file diff.
+const eol = original.includes("\r\n") ? "\r\n" : "\n";
 const lines = original.split(/\r?\n/);
 const start = lines.findIndex((line) => line.trim() === HEADING);
 
@@ -55,9 +51,9 @@ if (end === -1) end = lines.length;
 
 const next = [
   ...lines.slice(0, start),
-  ...section.split("\n"),
+  ...sectionLines,
   ...lines.slice(end),
-].join("\n");
+].join(eol);
 
 for (const post of latest) {
   console.log(`- ${post.date}: ${post.title} (${postUrl(post.slug)})`);

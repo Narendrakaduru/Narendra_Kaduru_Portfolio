@@ -16,7 +16,7 @@ test.describe("primary navigation", () => {
     expect(items.length).toBeGreaterThanOrEqual(5);
     for (const item of items) {
       expect(item.label.length, "nav item needs an accessible label").toBeGreaterThan(0);
-      expect(item.href).toMatch(/^(\/blogs|\/#[\w-]+)$/);
+      expect(item.href).toMatch(/^(\/blogs\/?|\/#[\w-]+)$/);
     }
 
     const hashTargets = items
@@ -91,11 +91,11 @@ test.describe("primary navigation", () => {
   });
 
   test("blog link navigates to the journal index", async ({ page }) => {
-    await page.locator('.eng-nav-link[href="/blogs"]').click();
+    await page.locator('.eng-nav-link[href="/blogs/"]').click();
 
-    await expect(page).toHaveURL(/\/blogs$/);
+    await expect(page).toHaveURL(/\/blogs\/?$/);
     await expect(page.locator(".journal-page")).toBeVisible();
-    await expect(page.locator(".eng-nav-link[href='/blogs']")).toHaveAttribute(
+    await expect(page.locator(".eng-nav-link[href='/blogs/']")).toHaveAttribute(
       "aria-current",
       "page"
     );
@@ -105,7 +105,7 @@ test.describe("primary navigation", () => {
     page,
   }) => {
     await page.goto("/");
-    await page.locator('.eng-nav-link[href="/blogs"]').click();
+    await page.locator('.eng-nav-link[href="/blogs/"]').click();
 
     await expect(page.locator(".journal-page")).toBeVisible();
     await expect(page.locator("#main-content")).toBeFocused();

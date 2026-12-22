@@ -26,7 +26,9 @@ if [ "$BRANCH" != "main" ]; then
             exit 1
         fi
 
-        git add .
+        # Stage tracked changes only: a stray untracked file must not end up in
+        # the commit. Add new files explicitly with `git add <path>` first.
+        git add -u
         git commit -m "$COMMIT_MSG"
 
         echo ""

@@ -10,6 +10,7 @@ import ShareBar from "./ShareBar";
 import Seo from "../Seo";
 import SkipLink from "../SkipLink";
 import {
+  BLOG_INDEX_PATH,
   SITE_NAME,
   SOCIAL_PREVIEW_IMAGE,
   postPath,
@@ -98,6 +99,16 @@ const markdownComponents = {
   },
   a({ href, children, ...props }) {
     const isExternal = /^https?:\/\//i.test(href || "");
+
+    // Internal links route client-side; a plain <a> would reload the whole app.
+    if (!isExternal && href?.startsWith("/")) {
+      return (
+        <Link to={href} {...domProps(props)}>
+          {children}
+        </Link>
+      );
+    }
+
     return (
       <a
         href={href}
@@ -119,6 +130,9 @@ const BlogPost = () => {
     content: "",
   }));
   const [reloadKey, setReloadKey] = useState(0);
+  // Natural size of the cover, read once it loads, so the client-rendered
+  // Open Graph tags carry the same dimensions as the static HTML.
+  const [coverSize, setCoverSize] = useState(null);
 
   useEffect(() => {
     if (!post) {
@@ -187,7 +201,7 @@ const BlogPost = () => {
         <Navbar />
         <main id="main-content" tabIndex={-1} className="blog-post-container">
           <div className="eng-shell">
-            <Link to="/blogs" className="blog-back-link">
+            <Link to={BLOG_INDEX_PATH} className="blog-back-link">
               <ArrowLeft size={14} aria-hidden="true" />
               <span>Back to Engineering Journal</span>
             </Link>
@@ -197,7 +211,7 @@ const BlogPost = () => {
                 This article is not part of the engineering journal. Browse the
                 index to find a published write-up.
               </p>
-              <Link to="/blogs" className="eng-btn eng-btn--primary">
+              <Link to={BLOG_INDEX_PATH} className="eng-btn eng-btn--primary">
                 Browse articles
               </Link>
             </div>
@@ -229,6 +243,8 @@ const BlogPost = () => {
         path={postPath(post.slug)}
         image={post.image || SOCIAL_PREVIEW_IMAGE}
         imageAlt={post.title}
+        imageWidth={coverSize?.slug === post.slug ? coverSize.width : undefined}
+        imageHeight={coverSize?.slug === post.slug ? coverSize.height : undefined}
         type="article"
         noindex={noindex}
         article={
@@ -248,7 +264,7 @@ const BlogPost = () => {
       <main id="main-content" tabIndex={-1} className="blog-post-container">
         <div className="eng-shell">
           <div className="blog-post">
-            <Link to="/blogs" className="blog-back-link">
+            <Link to={BLOG_INDEX_PATH} className="blog-back-link">
               <ArrowLeft size={14} aria-hidden="true" />
               <span>Back to Engineering Journal</span>
             </Link>
@@ -282,18 +298,29 @@ const BlogPost = () => {
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
+                  onLoad={(event) => {
+                    const { naturalWidth, naturalHeight } = event.currentTarget;
+                    if (naturalWidth && naturalHeight) {
+                      setCoverSize({
+                        slug: post.slug,
+                        width: naturalWidth,
+                        height: naturalHeight,
+                      });
+                    }
+                  }}
                 />
               )}
 
               {isLoading && (
                 <div className="blog-fetch-message" role="status" aria-live="polite">
-                  Loading article markdown...
+                  <h1>{post.title}</h1>
+                  <p>Loading article markdown...</p>
                 </div>
               )}
 
               {currentState.status === "error" && (
                 <div className="blog-fetch-message" role="alert">
-                  <h2>Article could not be loaded</h2>
+                  <h1>Article could not be loaded</h1>
                   <p>
                     The network request failed. Check your connection and try
                     again.
@@ -311,12 +338,12 @@ const BlogPost = () => {
 
               {currentState.status === "notfound" && (
                 <div className="blog-fetch-message" role="alert">
-                  <h2>Article unavailable</h2>
+                  <h1>Article unavailable</h1>
                   <p>
                     The markdown file for this post is missing. The journal index
                     still lists every published article.
                   </p>
-                  <Link to="/blogs" className="eng-btn eng-btn--primary">
+                  <Link to={BLOG_INDEX_PATH} className="eng-btn eng-btn--primary">
                     Back to all articles
                   </Link>
                 </div>

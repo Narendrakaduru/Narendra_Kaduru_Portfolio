@@ -27,20 +27,40 @@ concurrency:
 jobs:
   deploy:
     name: Trigger Netlify deploy
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # A manual run only deploys from main; a workflow_run deploy only follows a
+    # successful CI run for main.
+    if: |
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
     steps:
+      - name: Verify CI tested the current tip of main
+        env:
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          # The build hook deploys whatever main points at when Netlify checks
+          # out, so refuse to trigger it when main moved on after CI ran. The
+          # newer commit will get its own CI run and deploy.
+          REMOTE_MAIN=$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)
+          if [ -z "$REMOTE_MAIN" ]; then
+            echo "::error::Could not resolve origin/main."
+            exit 1
+          fi
+          if [ "$REMOTE_MAIN" != "$TESTED_SHA" ]; then
+            echo "::error::main moved from $TESTED_SHA to $REMOTE_MAIN after CI ran. Wait for CI on the new commit before deploying."
+            exit 1
+          fi
+          echo "CI passed for $TESTED_SHA, which is still the tip of main."
+
       - name: Trigger the Netlify build hook
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
-          TESTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           if [ -z "$NETLIFY_BUILD_HOOK" ]; then
-            echo "::error::NETLIFY_BUILD_HOOK is not set. Create a build hook in Netlify, add it as a repository secret, and disable automatic deploys so nothing ships before CI passes."
+            echo "::error::NETLIFY_BUILD_HOOK is not set. Create a build hook in Netlify and add it as a repository secret."
             exit 1
           fi
-          echo "CI passed for $TESTED_SHA - triggering the Netlify deploy."
           curl -sf -X POST "$NETLIFY_BUILD_HOOK" -o /dev/null
           echo "Netlify build triggered."

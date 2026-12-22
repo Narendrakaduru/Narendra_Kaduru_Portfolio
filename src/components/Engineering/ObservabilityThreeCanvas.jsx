@@ -11,6 +11,7 @@ const SCENARIO_PARAMS = {
 const ObservabilityThreeCanvas = ({ scenario = "nominal", streaming = true }) => {
   const mountRef = useRef(null);
   const stateRef = useRef({ scenario, streaming });
+  const renderOnceRef = useRef(null);
 
   useEffect(() => {
     stateRef.current = { scenario, streaming };
@@ -154,8 +155,12 @@ const ObservabilityThreeCanvas = ({ scenario = "nominal", streaming = true }) =>
     };
 
     rafId = requestAnimationFrame(renderFrame);
+    // With reduced motion the loop stops after this frame; keep a way to
+    // repaint once when the scenario or stream state changes.
+    renderOnceRef.current = renderFrame;
 
     return () => {
+      renderOnceRef.current = null;
       if (rafId !== null) cancelAnimationFrame(rafId);
       observer.disconnect();
       container.removeEventListener("pointermove", onPointerMove);
@@ -174,6 +179,13 @@ const ObservabilityThreeCanvas = ({ scenario = "nominal", streaming = true }) =>
       }
     };
   }, []);
+
+  // The animation loop above renders a single frame under reduced motion, so
+  // state changes driven by the refs would otherwise never reach the canvas.
+  useEffect(() => {
+    if (!prefersReducedMotion()) return;
+    renderOnceRef.current?.(performance.now());
+  }, [scenario, streaming]);
 
   return (
     <div className="webgl-stage-wrap" style={{ height: "250px" }}>

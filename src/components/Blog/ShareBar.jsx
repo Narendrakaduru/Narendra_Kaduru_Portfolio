@@ -107,6 +107,7 @@ const ShareBar = ({
   label = "Share this article",
   variant = "card",
   url: canonicalUrl,
+  permalinkLabel = "Article permalink",
 }) => {
   const [url, setUrl] = useState(() =>
     canonicalUrl
@@ -237,7 +238,7 @@ const ShareBar = ({
             type="text"
             value={url}
             readOnly
-            aria-label="Article permalink"
+            aria-label={permalinkLabel}
             onFocus={(event) => event.target.select()}
           />
           <button

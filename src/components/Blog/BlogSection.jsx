@@ -1,15 +1,13 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
-import blogs from "./posts.js";
+import blogs, { byNewest } from "./posts.js";
 import { BLOG_INDEX_PATH, postPath } from "../../config/site";
 import { toDateTime } from "../../utils/date";
 import "./Blog.css";
 
 const BlogSection = () => {
   // Show the 5 newest technical articles in an editorial index on Home
-  const recentPosts = [...blogs]
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(0, 5);
+  const recentPosts = [...blogs].sort(byNewest).slice(0, 5);
 
   return (
     <section

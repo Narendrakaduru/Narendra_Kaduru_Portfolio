@@ -18,7 +18,7 @@
         {
           "matchingUrlPattern": "/$",
           "assertions": {
-            "categories:performance": ["warn", { "minScore": 0.45 }],
+            "categories:performance": ["error", { "minScore": 0.45 }],
             "categories:accessibility": ["error", { "minScore": 0.9 }],
             "categories:best-practices": ["warn", { "minScore": 0.9 }],
             "categories:seo": ["error", { "minScore": 0.9 }]
@@ -27,7 +27,7 @@
         {
           "matchingUrlPattern": "/(blogs|blog)/",
           "assertions": {
-            "categories:performance": ["warn", { "minScore": 0.8 }],
+            "categories:performance": ["error", { "minScore": 0.8 }],
             "categories:accessibility": ["error", { "minScore": 0.9 }],
             "categories:best-practices": ["warn", { "minScore": 0.9 }],
             "categories:seo": ["error", { "minScore": 0.9 }]

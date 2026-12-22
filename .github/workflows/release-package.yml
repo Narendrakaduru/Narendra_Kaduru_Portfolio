@@ -32,22 +32,28 @@ jobs:
     outputs:
       release_tag: ${{ steps.resolve_meta.outputs.tag }}
       image_repo: ${{ steps.resolve_meta.outputs.image_repo }}
+      is_latest: ${{ steps.resolve_meta.outputs.is_latest }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       - name: Enforce main-only release & resolve metadata
         id: resolve_meta
+        env:
+          # Passed through the environment: expressions are substituted before
+          # the shell parses the script, so an input interpolated inline could
+          # inject commands.
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ "${{ github.ref }}" != "refs/heads/main" ]; then
               echo "::error::Manual releases must be dispatched from the 'main' branch (got ${{ github.ref }})."
               exit 1
             fi
-            TAG="${{ inputs.version }}"
+            TAG="$INPUT_VERSION"
           else
             TAG="${GITHUB_REF_NAME}"
           fi
@@ -64,11 +70,22 @@ jobs:
           fi
 
           REPO_LOWER="$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')"
+
+          # Only the highest version keeps the `latest` tag; tagging an older
+          # hotfix must not move `latest` backwards.
+          LATEST_TAG="$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)"
+          HIGHEST="$(printf '%s\n%s\n' "$TAG" "$LATEST_TAG" | sort -V | tail -n1)"
+          if [ -z "$LATEST_TAG" ] || [ "$HIGHEST" = "$TAG" ]; then
+            echo "is_latest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_latest=false" >> "$GITHUB_OUTPUT"
+          fi
+
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "image_repo=ghcr.io/${REPO_LOWER}" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -92,7 +109,7 @@ jobs:
           cat release-assets/SHA256SUMS.txt
 
       - name: Upload release assets artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: release-assets
           path: release-assets/
@@ -111,13 +128,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 
       - name: Log in to GitHub Container Registry (GHCR)
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -125,15 +142,15 @@ jobs:
 
       - name: Extract Docker metadata
         id: meta
-        uses: docker/metadata-action@v6
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
           images: ${{ needs.build-release-bundle.outputs.image_repo }}
           tags: |
             type=raw,value=${{ needs.build-release-bundle.outputs.release_tag }}
-            type=raw,value=latest
+            type=raw,value=latest,enable=${{ needs.build-release-bundle.outputs.is_latest == 'true' }}
 
       - name: Build image locally for scanning
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           load: true
@@ -142,8 +159,21 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Smoke test the release image
+        run: |
+          docker run -d --name release-smoke -p 8080:8080 \
+            release-scan:${{ needs.build-release-bundle.outputs.release_tag }}
+          trap 'docker rm -f release-smoke >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:8080/ && break
+            sleep 1
+          done
+          curl -fsS -o /dev/null http://127.0.0.1:8080/
+          curl -fsS -o /dev/null http://127.0.0.1:8080/blogs/
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/does-not-exist)" = "404"
+
       - name: Scan image before publishing with Trivy
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: release-scan:${{ needs.build-release-bundle.outputs.release_tag }}
           ignore-unfixed: true
@@ -158,7 +188,7 @@ jobs:
 
       - name: Build and push package to GHCR (with provenance & SBOM)
         id: push
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           push: true
@@ -179,16 +209,16 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Download release assets
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: release-assets
           path: release-assets/
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         with:
           tag_name: ${{ needs.build-release-bundle.outputs.release_tag }}
           target_commitish: ${{ github.sha }}

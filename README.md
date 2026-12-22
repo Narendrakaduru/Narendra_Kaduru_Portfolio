@@ -156,11 +156,13 @@ The runtime image uses `nginx/nginx-unprivileged`, listens on port `8080`, serve
 
 ## CI
 
-Four workflows make up the pipeline:
+Six workflows make up the pipeline:
 
-- **`ci.yml`** (pull requests, pushes to `main`, manual dispatch) - the required gate. It calls the reusable test pipeline, runs a Docker build check, and ends with a single **CI Gate** job that branch protection can require.
-- **`test.yml`** - reusable (`workflow_call`) and manually dispatchable. Runs ESLint, blog integrity, Vitest, then the production build, Playwright (navigation, all 31 articles, initial-HTML SEO, social metadata, responsive, axe accessibility) and Lighthouse CI. Uploads the Playwright HTML report, Lighthouse reports, and traces/screenshots on failure.
+- **`ci.yml`** (pull requests, pushes to `main`, manual dispatch) - the required gate. It calls the reusable test pipeline, builds and smoke-tests the Docker image, and ends with a single **CI Gate** job that branch protection can require.
+- **`test.yml`** - reusable (`workflow_call`) and manually dispatchable. Runs ESLint, blog integrity, Vitest, then the production build, Playwright (navigation, all articles, initial-HTML SEO, social metadata, responsive, axe accessibility) and Lighthouse CI. Uploads the Playwright HTML report, Lighthouse reports, and traces/screenshots on failure.
+- **`deploy.yml`** (after CI succeeds on `main`, manual dispatch from `main`) - triggers the Netlify build hook only when the tested commit is still the tip of `main`; Netlify's own Git-triggered builds are skipped by `netlify.toml`.
 - **`security.yml`** (pushes, PRs, weekly schedule) - CodeQL SAST, dependency review on pull requests, `npm audit` for high/critical production advisories, and a Trivy filesystem scan whose SARIF results are uploaded to the Security tab while still failing the job on HIGH/CRITICAL.
-- **`release-package.yml`** (version tags and manual dispatch) - runs the full test suite as a release gate, builds the archives and checksums, builds and scans the container image *before* pushing it to GHCR, publishes it with build provenance and SBOM attestations, then creates the GitHub Release with the image digest.
+- **`release-package.yml`** (version tags and manual dispatch) - runs the full test suite as a release gate, builds the archives and checksums, builds, smoke-tests and scans the container image *before* pushing it to GHCR, publishes it with build provenance and SBOM attestations, then creates the GitHub Release with the image digest. Only the highest version keeps the `latest` image tag.
+- **`profile-readme.yml`** (after CI succeeds on `main`) - refreshes the "Latest Writing" section of the GitHub profile README.
 
 `.github/dependabot.yml` keeps npm packages, GitHub Actions and the Docker base image current on a weekly schedule. Dependency advisories in `prismjs`/`refractor` remain a documented follow-up until `react-syntax-highlighter` can be upgraded.

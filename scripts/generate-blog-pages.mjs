@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import blogs, { getRelatedPosts } from "../src/components/Blog/posts.js";
+import blogs, { byNewest, getRelatedPosts } from "../src/components/Blog/posts.js";
 import {
   BLOG_INDEX_PATH,
   SITE_NAME,
@@ -209,7 +209,7 @@ function writePage(relativeDir, meta) {
   fs.writeFileSync(path.join(dir, "index.html"), buildPage(meta), "utf8");
 }
 
-const posts = [...blogs].sort((a, b) => new Date(a.date) - new Date(b.date));
+const posts = [...blogs].sort((a, b) => -byNewest(a, b));
 
 // Read a PNG's intrinsic size so social crawlers get og:image dimensions.
 function pngSize(publicPath) {
@@ -275,9 +275,7 @@ function renderPostBody(post) {
 }
 
 function renderBlogIndexBody() {
-  const newestFirst = [...blogs].sort(
-    (a, b) => new Date(b.date) - new Date(a.date)
-  );
+  const newestFirst = [...blogs].sort(byNewest);
 
   return `
     <div class="seo-prerender">
@@ -298,9 +296,7 @@ function renderBlogIndexBody() {
 }
 
 function renderHomeBody() {
-  const recent = [...blogs]
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(0, 3);
+  const recent = [...blogs].sort(byNewest).slice(0, 3);
 
   return `
     <div class="seo-prerender">
@@ -365,7 +361,7 @@ function jsonLdForPost(post) {
     description: post.excerpt,
     image: post.image ? absoluteUrl(post.image) : absoluteUrl(SOCIAL_PREVIEW_IMAGE),
     datePublished: post.publishedAt || undefined,
-    dateModified: post.publishedAt || undefined,
+    dateModified: post.updatedAt || post.publishedAt || undefined,
     author: { "@type": "Person", name: SITE_NAME, url: `${SITE_URL}/` },
     publisher: { "@type": "Person", name: SITE_NAME },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -480,7 +476,7 @@ const sitemapEntries = [
   `<url><loc>${escapeXml(absoluteUrl("/"))}</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>`,
   `<url><loc>${escapeXml(absoluteUrl(BLOG_INDEX_PATH))}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
   ...posts.map((post) => {
-    const lastmod = toIsoDate(post.date);
+    const lastmod = toIsoDate(post.updated) || toIsoDate(post.date);
     return `<url><loc>${escapeXml(
       absoluteUrl(postPath(post.slug))
     )}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<changefreq>monthly</changefreq><priority>0.7</priority></url>`;
