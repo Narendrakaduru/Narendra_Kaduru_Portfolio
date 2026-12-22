@@ -144,9 +144,51 @@ test.describe("initial HTML metadata (no JavaScript)", () => {
   });
 
   test("blog pages expose BlogPosting JSON-LD", async ({ page }) => {
-    await page.goto(blogRoutes[0].staticPath);
-    await expect(
-      page.locator('script[type="application/ld+json"]')
-    ).not.toHaveCount(0);
+    const post = blogRoutes[0];
+    await page.goto(post.staticPath);
+
+    const blocks = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    const data = blocks
+      .map((block) => JSON.parse(block))
+      .find((entry) => entry["@type"] === "BlogPosting");
+
+    expect(data, "article should embed BlogPosting structured data").toBeTruthy();
+    expect(data.headline).toBe(post.title);
+    expect(data.description).toBe(post.excerpt);
+    expect(data.url).toBe(post.url);
+    expect(data.image).toBe(post.image);
+    expect(data.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}/);
+    expect(data.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}/);
+    expect(data.author?.name).toBe("Narendra Kaduru");
+  });
+});
+
+test.describe("client-rendered metadata", () => {
+  test("article cover dimensions survive hydration", async ({ page }) => {
+    const post = blogRoutes[0];
+    await page.goto(post.path);
+    await expect(page.locator(".post-container h1").first()).toBeVisible();
+
+    const cover = page.locator(".blog-feature-image");
+    await expect(cover).toBeVisible();
+    const natural = await cover.evaluate((img) => ({
+      width: img.naturalWidth,
+      height: img.naturalHeight,
+    }));
+    expect(natural.width).toBeGreaterThan(0);
+
+    // Helmet replaces the pre-rendered tags after mount: without the runtime
+    // dimensions these meta tags would disappear even though the static HTML
+    // had them.
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
+      "content",
+      String(natural.width)
+    );
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute(
+      "content",
+      String(natural.height)
+    );
   });
 });

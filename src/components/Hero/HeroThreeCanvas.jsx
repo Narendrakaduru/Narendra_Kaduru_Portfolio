@@ -147,11 +147,13 @@ const HeroThreeCanvas = ({ activeStage = 0 }) => {
 
     let rafId = null;
     const startTime = performance.now();
+    // Reused target for the per-frame scale lerp instead of allocating a
+    // Vector3 for every node on every frame.
+    const scaleTarget = new THREE.Vector3();
 
     const renderFrame = () => {
       if (isVisible) {
         const t = (performance.now() - startTime) / 1000;
-
         // Smooth camera parallax
         const targetCamX = pointer.x * 0.9;
         const targetCamY = 2.2 - pointer.y * 0.45;
@@ -165,7 +167,8 @@ const HeroThreeCanvas = ({ activeStage = 0 }) => {
             m.rotation.y = t * 0.4 + idx;
             m.rotation.x = t * 0.25;
             const pulse = idx === Math.floor((stageRef.current / 10) * 4) ? 1.28 : 1;
-            m.scale.lerp(new THREE.Vector3(pulse, pulse, pulse), 0.08);
+            scaleTarget.set(pulse, pulse, pulse);
+            m.scale.lerp(scaleTarget, 0.08);
           });
 
           packets.forEach((p) => {

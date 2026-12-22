@@ -37,7 +37,7 @@ const NotFound = () => (
               <ArrowLeft size={15} aria-hidden="true" />
               <span>Back to home</span>
             </Link>
-            <Link to="/blogs" className="eng-btn">
+            <Link to="/blogs/" className="eng-btn">
               <span>Browse articles</span>
             </Link>
           </div>

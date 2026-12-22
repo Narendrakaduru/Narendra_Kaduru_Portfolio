@@ -7,7 +7,7 @@ const posts = [
     title: "Getting Started with DevOps",
     image: "/blogs/images/getting-started-with-devops.png",
     date: "August 18, 2025",
-    read_time: "3",
+    read_time: "2",
     excerpt: "Kicking off my DevOps blog series! Here’s a quick guide to the essential tools and technologies every DevOps enthusiast should know.",
     tag: "General"
   },
@@ -17,7 +17,7 @@ const posts = [
     title: "Vagrant Command-Line Interface",
     image: "/blogs/images/vagrant-cli.png",
     date: "August 19, 2025",
-    read_time: "6",
+    read_time: "4",
     excerpt: "Vagrant Command-Line interface through which almost all interaction with Vagrant is done.",
     tag: "Vagrant"
   },
@@ -27,7 +27,7 @@ const posts = [
     title: "Install Vagrant on Ubuntu",
     image: "/blogs/images/vagrant-installation-on-ubuntu.png",
     date: "August 19, 2025",
-    read_time: "4",
+    read_time: "2",
     excerpt: "Learn how to install and set up Vagrant on Ubuntu step-by-step for managing development environments with ease.",
     tag: "Vagrant"
   },
@@ -37,7 +37,7 @@ const posts = [
     title: "Vagrant with the Docker Provider",
     image: "/blogs/images/vagrant-with-docker-provider.png",
     date: "August 20, 2025",
-    read_time: "5",
+    read_time: "2",
     excerpt: "Discover how to use Vagrant with Docker as a provider to quickly spin up and manage containerized environments with ease.",
     tag: "Vagrant"
   },
@@ -47,7 +47,7 @@ const posts = [
     title: "Vagrant with the VirtualBox Provider",
     image: "/blogs/images/vagrant-virtualbox-provider.png",
     date: "August 20, 2025",
-    read_time: "5",
+    read_time: "2",
     excerpt: "Learn how to use Vagrant with the VirtualBox provider to create and manage full virtual machines for reproducible development environments.",
     tag: "Vagrant"
   },
@@ -57,7 +57,7 @@ const posts = [
     title: "VirtualBox VM Settings in Vagrant",
     image: "/blogs/images/vagrant-virtualbox-custom-settings.png",
     date: "August 20, 2025",
-    read_time: "6",
+    read_time: "2",
     excerpt: "Configure VirtualBox memory, CPUs and the VM name for your Vagrant boxes.",
     tag: "Vagrant"
   },
@@ -67,7 +67,7 @@ const posts = [
     title: "Advanced VirtualBox Settings in Vagrant",
     image: "/blogs/images/vagrant-virtualbox-advanced-settings.png",
     date: "August 20, 2025",
-    read_time: "6",
+    read_time: "3",
     excerpt: "Customize VirtualBox clipboard, drag-and-drop, VRAM and provisioning in Vagrant.",
     tag: "Vagrant"
   },
@@ -77,229 +77,229 @@ const posts = [
     title: "Server Naming Convention Examples",
     image: "/blogs/images/server-naming-convention.png",
     date: "August 20, 2025",
-    read_time: "5",
+    read_time: "3",
     excerpt: "Name servers consistently with examples like PWAPPSRV003: type, OS brand, function and number.",
     tag: "Networking"
   },
   {
-    "id": 9,
-    "slug": "vagrant-shell-provisioner",
-    "title": "Vagrant Shell Provisioner Guide",
-    "image": "/blogs/images/vagrant-shell-provisioner.png",
-    "date": "August 21, 2025",
-    "read_time": "6",
-    "excerpt": "Run inline and external shell scripts inside a Vagrant VM with the shell provisioner.",
-    "tag": "Vagrant"
+    id: 9,
+    slug: "vagrant-shell-provisioner",
+    title: "Vagrant Shell Provisioner Guide",
+    image: "/blogs/images/vagrant-shell-provisioner.png",
+    date: "August 21, 2025",
+    read_time: "3",
+    excerpt: "Run inline and external shell scripts inside a Vagrant VM with the shell provisioner.",
+    tag: "Vagrant"
   },
     {
-    "id": 10,
-    "slug": "vagrant-file-provisioner",
-    "title": "Vagrant File Provisioner Guide",
-    "image": "/blogs/images/vagrant-file-provisioner.png",
-    "date": "August 21, 2025",
-    "read_time": "6",
-    "excerpt": "Copy files and directories into a Vagrant VM, then combine them with shell scripts.",
-    "tag": "Vagrant"
+    id: 10,
+    slug: "vagrant-file-provisioner",
+    title: "Vagrant File Provisioner Guide",
+    image: "/blogs/images/vagrant-file-provisioner.png",
+    date: "August 21, 2025",
+    read_time: "3",
+    excerpt: "Copy files and directories into a Vagrant VM, then combine them with shell scripts.",
+    tag: "Vagrant"
   },
   {
-    "id": 11,
-    "slug": "vagrant-ansible-provisioner",
-    "title": "Vagrant Ansible Provisioner Guide",
-    "image": "/blogs/images/vagrant-ansible-provisioner.png",
-    "date": "August 22, 2025",
-    "read_time": "5",
-    "excerpt": "Run Ansible playbooks automatically when a Vagrant VM boots, with a simple example.",
-    "tag": "Vagrant"
+    id: 11,
+    slug: "vagrant-ansible-provisioner",
+    title: "Vagrant Ansible Provisioner Guide",
+    image: "/blogs/images/vagrant-ansible-provisioner.png",
+    date: "August 22, 2025",
+    read_time: "3",
+    excerpt: "Run Ansible playbooks automatically when a Vagrant VM boots, with a simple example.",
+    tag: "Vagrant"
   },
   {
-    "id": 12,
-    "slug": "yaml-made-simple",
-    "title": "YAML Made Simple: Beginner's Guide",
-    "image": "/blogs/images/yaml-made-simple.png",
-    "date": "August 24, 2025",
-    "read_time": "6",
-    "excerpt": "Learn YAML basics and advanced features with real examples, plus mistakes to avoid.",
-    "tag": "Yaml"
+    id: 12,
+    slug: "yaml-made-simple",
+    title: "YAML Made Simple: Beginner's Guide",
+    image: "/blogs/images/yaml-made-simple.png",
+    date: "August 24, 2025",
+    read_time: "4",
+    excerpt: "Learn YAML basics and advanced features with real examples, plus mistakes to avoid.",
+    tag: "Yaml"
   },
   {
-    "id": 13,
-    "slug": "vagrant-multivm-setup",
-    "title": "Multi-VM Lab with Vagrant",
-    "image": "/blogs/images/vagrant-multivm-setup.png",
-    "date": "August 25, 2025",
-    "read_time": "5",
-    "excerpt": "Build a multi-VM lab with Vagrant: networking, provisioning and a ready-to-use Vagrantfile.",
-    "tag": "Vagrant"
+    id: 13,
+    slug: "vagrant-multivm-setup",
+    title: "Multi-VM Lab with Vagrant",
+    image: "/blogs/images/vagrant-multivm-setup.png",
+    date: "August 25, 2025",
+    read_time: "3",
+    excerpt: "Build a multi-VM lab with Vagrant: networking, provisioning and a ready-to-use Vagrantfile.",
+    tag: "Vagrant"
   },
   {
-    "id": 14,
-    "slug": "install-ansible-using-pip",
-    "title": "Install Ansible on Ubuntu Using pip",
-    "image": "/blogs/images/install-ansible-using-pip.png",
-    "date": "August 26, 2025",
-    "read_time": "3",
-    "excerpt": "Install Ansible with pip on Ubuntu, configure inventory and SSH keys, and run your first command.",
-    "tag": "Ansible"
+    id: 14,
+    slug: "install-ansible-using-pip",
+    title: "Install Ansible on Ubuntu Using pip",
+    image: "/blogs/images/install-ansible-using-pip.png",
+    date: "August 26, 2025",
+    read_time: "3",
+    excerpt: "Install Ansible with pip on Ubuntu, configure inventory and SSH keys, and run your first command.",
+    tag: "Ansible"
   },
   {
-    "id": 15,
-    "slug": "ansible-apt-module",
-    "title": "Mastering the Ansible apt Module",
-    "image": "/blogs/images/ansible-apt-module.png",
-    "date": "August 26, 2025",
-    "read_time": "4",
-    "excerpt": "Learn how to use the Ansible apt module to automate package management on Debian and Ubuntu systems.",
-    "tag": "Ansible"
+    id: 15,
+    slug: "ansible-apt-module",
+    title: "Mastering the Ansible apt Module",
+    image: "/blogs/images/ansible-apt-module.png",
+    date: "August 26, 2025",
+    read_time: "2",
+    excerpt: "Learn how to use the Ansible apt module to automate package management on Debian and Ubuntu systems.",
+    tag: "Ansible"
   },
   {
-    "id": 16,
-    "slug": "ansible-yum-module",
-    "title": "Mastering the Ansible yum Module",
-    "image": "/blogs/images/ansible-yum-module.png",
-    "date": "August 27, 2025",
-    "read_time": "4",
-    "excerpt": "Manage packages on CentOS and RHEL with the Ansible yum module: parameters, examples and best practices.",
-    "tag": "Ansible"
+    id: 16,
+    slug: "ansible-yum-module",
+    title: "Mastering the Ansible yum Module",
+    image: "/blogs/images/ansible-yum-module.png",
+    date: "August 27, 2025",
+    read_time: "2",
+    excerpt: "Manage packages on CentOS and RHEL with the Ansible yum module: parameters, examples and best practices.",
+    tag: "Ansible"
   },
   {
-    "id": 17,
-    "slug": "ansible-package-module",
-    "title": "Manage Packages with Ansible",
-    "image": "/blogs/images/ansible-package-module.png",
-    "date": "August 29, 2025",
-    "read_time": "5",
-    "excerpt": "Use the Ansible package module across OS families, install several packages at once and remove them.",
-    "tag": "Ansible"
+    id: 17,
+    slug: "ansible-package-module",
+    title: "Manage Packages with Ansible",
+    image: "/blogs/images/ansible-package-module.png",
+    date: "August 29, 2025",
+    read_time: "4",
+    excerpt: "Use the Ansible package module across OS families, install several packages at once and remove them.",
+    tag: "Ansible"
   },
   {
-    "id": 18,
-    "slug": "ansible-service-module",
-    "title": "Ansible Service Module Examples",
-    "image": "/blogs/images/ansible-service-module.png",
-    "date": "August 29, 2025",
-    "read_time": "5",
-    "excerpt": "Start, stop and restart services with the Ansible service module, using real playbook examples.",
-    "tag": "Ansible"
+    id: 18,
+    slug: "ansible-service-module",
+    title: "Ansible Service Module Examples",
+    image: "/blogs/images/ansible-service-module.png",
+    date: "August 29, 2025",
+    read_time: "4",
+    excerpt: "Start, stop and restart services with the Ansible service module, using real playbook examples.",
+    tag: "Ansible"
   },
   {
-    "id": 19,
-    "slug": "ansible-systemd-module",
-    "title": "Manage Systemd Services with Ansible",
-    "image": "/blogs/images/ansible-systemd-module.png",
-    "date": "August 29, 2025",
-    "read_time": "5",
-    "excerpt": "Manage systemd units with Ansible: start, enable, mask and reload services during rolling updates.",
-    "tag": "Ansible"
+    id: 19,
+    slug: "ansible-systemd-module",
+    title: "Manage Systemd Services with Ansible",
+    image: "/blogs/images/ansible-systemd-module.png",
+    date: "August 29, 2025",
+    read_time: "4",
+    excerpt: "Manage systemd units with Ansible: start, enable, mask and reload services during rolling updates.",
+    tag: "Ansible"
   },
   {
-    "id": 20,
-    "slug": "ansible-user-module",
-    "title": "Automate Users with Ansible",
-    "image": "/blogs/images/ansible-user-module.png",
-    "date": "August 30, 2025",
-    "read_time": "6",
-    "excerpt": "Create, modify and delete users with the Ansible user module, including groups, SSH keys and passwords.",
-    "tag": "Ansible"
+    id: 20,
+    slug: "ansible-user-module",
+    title: "Automate Users with Ansible",
+    image: "/blogs/images/ansible-user-module.png",
+    date: "August 30, 2025",
+    read_time: "5",
+    excerpt: "Create, modify and delete users with the Ansible user module, including groups, SSH keys and passwords.",
+    tag: "Ansible"
   },
   {
-    "id": 21,
-    "slug": "ansible-file-module",
-    "title": "Manage Files with Ansible",
-    "image": "/blogs/images/ansible-file-module.png",
-    "date": "September 2, 2025",
-    "read_time": "6",
-    "excerpt": "Manage files, directories, permissions and symlinks with the Ansible file module.",
-    "tag": "Ansible"
+    id: 21,
+    slug: "ansible-file-module",
+    title: "Manage Files with Ansible",
+    image: "/blogs/images/ansible-file-module.png",
+    date: "September 2, 2025",
+    read_time: "3",
+    excerpt: "Manage files, directories, permissions and symlinks with the Ansible file module.",
+    tag: "Ansible"
   },
   {
-    "id": 22,
-    "slug": "linux-networking-commands",
-    "title": "20 Linux Networking Commands",
-    "image": "/blogs/images/linux-networking-commands.png",
-    "date": "September 3, 2025",
-    "read_time": "7",
-    "excerpt": "Twenty essential Linux networking commands for beginners: interfaces, routes, DNS, ports and connectivity.",
-    "tag": "Linux"
+    id: 22,
+    slug: "linux-networking-commands",
+    title: "20 Linux Networking Commands",
+    image: "/blogs/images/linux-networking-commands.png",
+    date: "September 3, 2025",
+    read_time: "3",
+    excerpt: "Twenty essential Linux networking commands for beginners: interfaces, routes, DNS, ports and connectivity.",
+    tag: "Linux"
   },
   {
-    "id": 23,
-    "slug": "ansible-copy-module",
-    "title": "Copy Files with Ansible",
-    "image": "/blogs/images/ansible-copy-module.png",
-    "date": "September 5, 2025",
-    "read_time": "6",
-    "excerpt": "Copy files and directories to remote hosts with the Ansible copy module, or use template instead.",
-    "tag": "Ansible"
+    id: 23,
+    slug: "ansible-copy-module",
+    title: "Copy Files with Ansible",
+    image: "/blogs/images/ansible-copy-module.png",
+    date: "September 5, 2025",
+    read_time: "6",
+    excerpt: "Copy files and directories to remote hosts with the Ansible copy module, or use template instead.",
+    tag: "Ansible"
   },
   {
-    "id": 24,
-    "slug": "ansible-unarchive-module",
-    "title": "Ansible Archive vs Unarchive",
-    "image": "/blogs/images/ansible-unarchive-module.png",
-    "date": "September 5, 2025",
-    "read_time": "8",
-    "excerpt": "Compress and extract archives with Ansible: archive vs unarchive, examples and a full playbook.",
-    "tag": "Ansible"
+    id: 24,
+    slug: "ansible-unarchive-module",
+    title: "Ansible Archive vs Unarchive",
+    image: "/blogs/images/ansible-unarchive-module.png",
+    date: "September 5, 2025",
+    read_time: "6",
+    excerpt: "Compress and extract archives with Ansible: archive vs unarchive, examples and a full playbook.",
+    tag: "Ansible"
   },
   {
-    "id": 25,
-    "slug": "ansible-error-handling",
-    "title": "Ansible Error Handling",
-    "image": "/blogs/images/ansible-error-handling.png",
-    "date": "September 5, 2025",
-    "read_time": "4",
-    "excerpt": "Handle failures with register, failed_when and block/rescue/always in Ansible, with examples.",
-    "tag": "Ansible"
+    id: 25,
+    slug: "ansible-error-handling",
+    title: "Ansible Error Handling",
+    image: "/blogs/images/ansible-error-handling.png",
+    date: "September 5, 2025",
+    read_time: "3",
+    excerpt: "Handle failures with register, failed_when and block/rescue/always in Ansible, with examples.",
+    tag: "Ansible"
   },
   {
-    "id": 26,
-    "slug": "ansible-docker-image-module",
-    "title": "Manage Docker Images with Ansible",
-    "image": "/blogs/images/ansible-docker-image-module.png",
-    "date": "September 9, 2025",
-    "read_time": "5",
-    "excerpt": "Build, pull, archive and load Docker images with the Ansible docker_image module.",
-    "tag": "Ansible"
+    id: 26,
+    slug: "ansible-docker-image-module",
+    title: "Manage Docker Images with Ansible",
+    image: "/blogs/images/ansible-docker-image-module.png",
+    date: "September 9, 2025",
+    read_time: "3",
+    excerpt: "Build, pull, archive and load Docker images with the Ansible docker_image module.",
+    tag: "Ansible"
   },
   {
-    "id": 27,
-    "slug": "ansible-docker-container-module",
-    "title": "Manage Docker Containers with Ansible",
-    "image": "/blogs/images/ansible-docker-container-module.png",
-    "date": "September 9, 2025",
-    "read_time": "6",
-    "excerpt": "Run, stop, restart and remove containers with the Ansible docker_container module.",
-    "tag": "Ansible"
+    id: 27,
+    slug: "ansible-docker-container-module",
+    title: "Manage Docker Containers with Ansible",
+    image: "/blogs/images/ansible-docker-container-module.png",
+    date: "September 9, 2025",
+    read_time: "5",
+    excerpt: "Run, stop, restart and remove containers with the Ansible docker_container module.",
+    tag: "Ansible"
   },
   {
-    "id": 28,
-    "slug": "ansible-aws-ec2-instance",
-    "title": "Provision EC2 with Ansible",
-    "image": "/blogs/images/ansible-aws-ec2-instance.png",
-    "date": "September 9, 2025",
-    "read_time": "6",
-    "excerpt": "Launch, stop, start and terminate EC2 instances with Ansible, including credentials and Boto3 setup.",
-    "tag": "Ansible"
+    id: 28,
+    slug: "ansible-aws-ec2-instance",
+    title: "Provision EC2 with Ansible",
+    image: "/blogs/images/ansible-aws-ec2-instance.png",
+    date: "September 9, 2025",
+    read_time: "5",
+    excerpt: "Launch, stop, start and terminate EC2 instances with Ansible, including credentials and Boto3 setup.",
+    tag: "Ansible"
   },
   {
-    "id": 29,
-    "slug": "ansible-roles-and-galaxy",
-    "title": "Ansible Roles & Galaxy",
-    "image": "/blogs/images/ansible-roles-and-galaxy.png",
-    "date": "September 10, 2025",
-    "read_time": "6",
-    "excerpt": "Structure reusable automation with Ansible roles and share them through Galaxy, with an Nginx example.",
-    "tag": "Ansible"
+    id: 29,
+    slug: "ansible-roles-and-galaxy",
+    title: "Ansible Roles & Galaxy",
+    image: "/blogs/images/ansible-roles-and-galaxy.png",
+    date: "September 10, 2025",
+    read_time: "3",
+    excerpt: "Structure reusable automation with Ansible roles and share them through Galaxy, with an Nginx example.",
+    tag: "Ansible"
   },
   {
-    "id": 30,
-    "slug": "ansible-vault",
-    "title": "Secure Secrets with Ansible Vault",
-    "image": "/blogs/images/ansible-vault.png",
-    "date": "September 11, 2025",
-    "read_time": "4",
-    "excerpt": "Encrypt secrets with Ansible Vault: create, edit and run playbooks that use encrypted files.",
-    "tag": "Ansible"
+    id: 30,
+    slug: "ansible-vault",
+    title: "Secure Secrets with Ansible Vault",
+    image: "/blogs/images/ansible-vault.png",
+    date: "September 11, 2025",
+    read_time: "3",
+    excerpt: "Encrypt secrets with Ansible Vault: create, edit and run playbooks that use encrypted files.",
+    tag: "Ansible"
   },
   {
     id: 31,
@@ -307,7 +307,7 @@ const posts = [
     title: "10 LWC Performance Mistakes",
     image: "/blogs/images/lwc-performance-optimization-10-mistakes.png",
     date: "October 7, 2026",
-    read_time: "8",
+    read_time: "12",
     excerpt: "Avoid ten common Lightning Web Components mistakes around Apex calls, caching, SOQL and rendering.",
     tag: "Salesforce"
   },
@@ -329,7 +329,7 @@ const posts = [
     title: "LocalStack Alternatives: Floci",
     image: "/blogs/images/floci-local-aws-emulator.png",
     date: "December 16, 2026",
-    read_time: "8",
+    read_time: "10",
     excerpt: "How Floci, MiniStack, Moto and LocalStack compare on licence, cost and coverage for local AWS tests.",
     tag: "General"
   },
@@ -339,7 +339,7 @@ const posts = [
     title: "Agentic Pipelines: Tools, Not a Terminal",
     image: "/blogs/images/dumb-vs-agentic-pipelines.png",
     date: "December 19, 2026",
-    read_time: "7",
+    read_time: "9",
     excerpt: "Scripts execute, agents investigate. Keep the deterministic pipeline and add a scoped MCP tool surface for triage, with guardrails that cap blast radius.",
     tag: "DevOps"
   },
@@ -349,7 +349,7 @@ const posts = [
     title: "Why Boring Pipelines Ship More",
     image: "/blogs/images/jenkins-vs-gitlab-ci.png",
     date: "December 21, 2026",
-    read_time: "6",
+    read_time: "7",
     excerpt: "Jenkins vs GitLab CI: Jenkins never says no, GitLab says no often. What each system's defaults cost you, and how to make Jenkins boring on purpose.",
     tag: "DevOps"
   },
@@ -364,10 +364,15 @@ const blogs = posts.map((post) => {
     ...post,
     read_time: Number.isFinite(readTime) ? readTime : post.read_time,
     publishedAt: toDateTime(post.date) ?? null,
+    // Optional editorial "updated" date; freshness metadata falls back to the
+    // publish date when it is absent.
+    updatedAt: toDateTime(post.updated) ?? null,
   };
 });
 
-const byNewest = (a, b) =>
+// Shared ordering so the app, the static generator and the README updater all
+// sort by the normalized UTC date instead of re-parsing display dates.
+export const byNewest = (a, b) =>
   new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0);
 
 // Related articles: same category first, then the most recent others. Shared
