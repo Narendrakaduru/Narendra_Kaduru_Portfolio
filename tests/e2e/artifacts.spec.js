@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
 import { blogRoutes } from "../fixtures/blog-routes.js";
 import { SITE_URL } from "../../src/config/site.js";
 
@@ -122,6 +124,41 @@ test.describe("generated deployment artifacts", () => {
         description.length,
         `${post.slug}: description is ${description.length} chars (max 160) - Google truncates it, shorten the excerpt in posts.js`
       ).toBeLessThanOrEqual(160);
+    }
+  });
+
+  test("article HTML is clean for cross-posting importers", async ({
+    request,
+  }) => {
+    for (const post of blogRoutes) {
+      const response = await request.get(post.staticPath);
+      expect(response.status(), `${post.slug} should serve a static page`).toBe(200);
+      const html = await response.text();
+
+      const start = html.indexOf('<div class="seo-prerender">');
+      expect(start, `${post.slug} should prerender an article body`).toBeGreaterThan(-1);
+      const end = html.indexOf("</div>", start);
+      const body = html.slice(start, end === -1 ? undefined : end);
+
+      // Medium/Dev.to importers turn <hr>, <br> and raw source newlines into
+      // empty paragraphs, which is what used to bloat imported drafts.
+      expect(body, `${post.slug} should not contain rules`).not.toMatch(/<hr\b/);
+      expect(body, `${post.slug} should not contain hard breaks`).not.toMatch(/<br\b/);
+      expect(body.replace(/<pre[\s\S]*?<\/pre>/g, ""), `${post.slug} should be one line`).not.toContain("\n");
+
+      // Code blocks must survive as real multiline <pre><code> blocks.
+      const markdown = fs.readFileSync(
+        path.join(process.cwd(), "public", "blogs", `${post.slug}.md`),
+        "utf8"
+      );
+      if (/^(```|~~~)/m.test(markdown.replace(/\r\n?/g, "\n"))) {
+        expect(body, `${post.slug} should keep its code blocks`).toMatch(
+          /<pre><code[^>]*>[\s\S]*?<\/code><\/pre>/
+        );
+      }
+
+      // Root-relative assets would break on the importing host.
+      expect(body).not.toMatch(/\b(?:src|href)="\/(?!\/)/);
     }
   });
 });

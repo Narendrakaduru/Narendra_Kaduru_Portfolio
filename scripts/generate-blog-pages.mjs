@@ -1,9 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import blogs, { byNewest, getRelatedPosts } from "../src/components/Blog/posts.js";
 import {
   BLOG_INDEX_PATH,
@@ -15,6 +11,7 @@ import {
   absoluteUrl,
   postPath,
 } from "../src/config/site.js";
+import { cleanImportHtml, renderImportableMarkdown } from "./lib/import-html.mjs";
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, "dist");
@@ -226,17 +223,6 @@ function markdownFile(slug) {
   return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
 }
 
-function renderMarkdown(markdown) {
-  if (!markdown.trim()) return "";
-  return renderToStaticMarkup(
-    createElement(
-      ReactMarkdown,
-      { remarkPlugins: [remarkGfm] },
-      markdown
-    )
-  );
-}
-
 function renderRelated(post) {
   const related = getRelatedPosts(post);
   if (related.length === 0) return "";
@@ -256,12 +242,12 @@ function renderRelated(post) {
 
 function renderPostBody(post) {
   const markdown = markdownFile(post.slug);
-  const article = renderMarkdown(markdown);
+  const article = renderImportableMarkdown(markdown);
   const image = post.image
     ? `<p><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="1200" height="630" /></p>`
     : "";
 
-  return `
+  const body = `
     <div class="seo-prerender">
       <p><a href="${BLOG_INDEX_PATH}">&larr; Back to Engineering Journal</a></p>
       <p class="seo-meta">${escapeHtml(post.tag)} &middot; <time datetime="${post.publishedAt || ""}">${escapeHtml(post.date)}</time> &middot; ${escapeHtml(post.read_time)} min read</p>
@@ -272,6 +258,10 @@ function renderPostBody(post) {
       </article>
       ${renderRelated(post)}
     </div>`;
+
+  // Importers see this markup, not the React app: a single line with no
+  // stray breaks or separators, and absolute asset URLs.
+  return cleanImportHtml(body, { siteUrl: SITE_URL });
 }
 
 function renderBlogIndexBody() {
