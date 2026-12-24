@@ -97,6 +97,20 @@ describe("import-html", () => {
     expect(block.code).toBe("root:\n  child: value\n\n\ttabbed: yes");
   });
 
+  it("turns tables into Medium-friendly lists", () => {
+    const html = renderImportableMarkdown(
+      "| Aspect | Dumb pipeline | Agentic pipeline |\n| --- | --- | --- |\n| Failure | Stops, reports red | **Investigates**, forms a hypothesis |\n| Fix | Human writes it | Agent drafts a PR |\n"
+    );
+
+    expect(html).not.toMatch(/<table\b/);
+    expect(html).toContain(
+      "<ul><li><strong>Failure</strong> — <em>Dumb pipeline</em>: Stops, reports red; <em>Agentic pipeline</em>: <strong>Investigates</strong>, forms a hypothesis</li>"
+    );
+    expect(html).toContain(
+      "<li><strong>Fix</strong> — <em>Dumb pipeline</em>: Human writes it; <em>Agentic pipeline</em>: Agent drafts a PR</li>"
+    );
+  });
+
   it("does not leave raw newlines outside code blocks", () => {
     const html = renderImportableMarkdown(
       "First line\nsecond line\n\n- item one\n- item two\n\n```yaml\nkey: value\n```\n"
@@ -160,6 +174,9 @@ describe("import-html", () => {
           );
           expect(rendered[index].code, `code block ${index + 1}`).toBe(fence.code);
         });
+
+        // No table survives: Medium mangles table rows on import.
+        expect(html).not.toMatch(/<table\b/);
 
         // No relative asset or link survives the import conversion.
         expect(html).not.toMatch(/\b(?:src|href)="\/(?!\/)/);

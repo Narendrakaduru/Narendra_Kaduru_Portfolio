@@ -17,12 +17,17 @@ import remarkGfm from "remark-gfm";
  *   line breaks (Medium flattens <pre><code> to a single line), figure spaces
  *   for indentation and alignment, a word joiner before each expanded tab, and
  *   &nbsp; for empty lines so the block is not split in two;
+ * - tables are rewritten as lists: Medium has no table element and mangles
+ *   rows it cannot map, duplicating the article's lead image for each row;
  * - root-relative links/images become absolute so they resolve from any host.
  */
 
 const PRE_BLOCK = /(<pre[\s\S]*?<\/pre>)/gi;
 const CODE_BLOCK =
   /<pre><code(?: class="language-[^"]*")?>([\s\S]*?)<\/code><\/pre>/g;
+const TABLE_BLOCK = /<table[\s\S]*?<\/table>/gi;
+const TABLE_ROW = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+const TABLE_CELL = /<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi;
 const FIGURE_SPACE = "\u2007";
 const WORD_JOINER = "\u2060";
 const HTML_ENTITIES = {
@@ -68,6 +73,53 @@ export function toMediumPreBlock(code) {
     .join("<br>");
 
   return `<pre>${body}</pre>`;
+}
+
+/**
+ * Medium has no table block. An imported <table> gets mangled (its rows can
+ * even pull in the article's lead image), so turn each body row into a list
+ * item: bold row label, then header-labelled cell values. Inline markup in
+ * cells (<code>, <strong>, links) is kept.
+ */
+export function toMediumList(tableHtml) {
+  const rows = [...String(tableHtml ?? "").matchAll(TABLE_ROW)].map((row) =>
+    [...row[1].matchAll(TABLE_CELL)].map((cell) =>
+      cell[1].replace(/\s+/g, " ").trim()
+    )
+  );
+
+  if (rows.length === 0) return "";
+
+  const [header, ...bodyRows] = rows;
+  const rowsToRender = bodyRows.length > 0 ? bodyRows : [header];
+  const multiColumn = Math.max(...rows.map((row) => row.length)) > 2;
+
+  const items = rowsToRender
+    .map((row) => {
+      const label = row[0] || "";
+      const details = [];
+
+      for (let i = 1; i < row.length; i += 1) {
+        const cell = row[i];
+        if (!cell) continue;
+        if (multiColumn) {
+          const heading = header[i] || `Column ${i + 1}`;
+          details.push(`<em>${heading}</em>: ${cell}`);
+        } else {
+          details.push(cell);
+        }
+      }
+
+      const detailText = details.join("; ");
+      if (label && detailText) {
+        return `<li><strong>${label}</strong> — ${detailText}</li>`;
+      }
+      return `<li>${label || detailText}</li>`;
+    })
+    .filter((item) => item !== "<li></li>")
+    .join("");
+
+  return items ? `<ul>${items}</ul>` : "";
 }
 
 export function normalizeMarkdown(markdown) {
@@ -144,7 +196,9 @@ export function renderImportableMarkdown(markdown, { siteUrl } = {}) {
       { remarkPlugins: [remarkGfm] },
       normalized
     )
-  ).replace(CODE_BLOCK, (_, code) => toMediumPreBlock(decodeHtmlEntities(code)));
+  )
+    .replace(CODE_BLOCK, (_, code) => toMediumPreBlock(decodeHtmlEntities(code)))
+    .replace(TABLE_BLOCK, (table) => toMediumList(table));
 
   return cleanImportHtml(html, { siteUrl });
 }

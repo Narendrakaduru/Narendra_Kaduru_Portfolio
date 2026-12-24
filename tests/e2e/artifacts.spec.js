@@ -149,6 +149,11 @@ test.describe("generated deployment artifacts", () => {
       expect(withoutCode, `${post.slug} should not contain prose hard breaks`).not.toMatch(/<br\b/);
       expect(withoutCode, `${post.slug} should be one line`).not.toContain("\n");
 
+      // Medium has no table element and mangles imported rows.
+      expect(body, `${post.slug} should not keep raw tables`).not.toMatch(
+        /<table\b/
+      );
+
       // Code blocks use Medium's <pre> shape (bare pre, <br> line breaks).
       expect(body, `${post.slug} should not flatten code blocks`).not.toMatch(
         /<pre><code/
