@@ -697,9 +697,14 @@
   stroke-width: 1.8;
 }
 
-.post-share-btn i {
-  font-size: 1rem;
-  line-height: 1;
+.post-share-brand-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.post-share--card .post-share-brand-icon {
+  width: 18px;
+  height: 18px;
 }
 
 .post-share-btn--copy,
