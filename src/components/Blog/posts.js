@@ -358,8 +358,8 @@ const posts = [
     slug: "aws-amplify-gen-2-vs-gen-3",
     title: "AWS Amplify in 2026: Gen 2 vs Gen 3",
     image: "/blogs/images/aws-amplify-gen-2-vs-gen-3.png",
-    date: "December 24, 2026",
-    read_time: "9",
+    date: "December 25, 2026",
+    read_time: "11",
     excerpt: "AWS Amplify is now three products. A practical DevOps guide to Gen 1 end of life, Gen 2 TypeScript backends, and the new Gen 3 CLI.",
     tag: "DevOps"
   },
