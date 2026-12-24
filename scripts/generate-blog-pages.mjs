@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import blogs, { byNewest, getRelatedPosts } from "../src/components/Blog/posts.js";
 import {
   BLOG_INDEX_PATH,
@@ -11,7 +15,6 @@ import {
   absoluteUrl,
   postPath,
 } from "../src/config/site.js";
-import { cleanImportHtml, renderImportableMarkdown } from "./lib/import-html.mjs";
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, "dist");
@@ -40,6 +43,19 @@ const escapeXml = (value) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
+
+// Static prerendered pages for crawlers: standard markdown HTML with
+// root-relative links and images resolved to the canonical origin.
+const absolutizeUrls = (html) =>
+  html.replace(
+    /\b(src|href)="(\/(?!\/)[^"]*)"/g,
+    (_, attribute, urlPath) => `${attribute}="${SITE_URL}${urlPath}"`
+  );
+
+const renderArticleMarkdown = (markdown) =>
+  renderToStaticMarkup(
+    createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, markdown)
+  );
 
 function toIsoDate(value) {
   const raw = String(value ?? "").trim();
@@ -242,24 +258,24 @@ function renderRelated(post) {
 
 function renderPostBody(post) {
   const markdown = markdownFile(post.slug);
-  const article = renderImportableMarkdown(markdown);
-  // The cover is already og:image / twitter:image (and the React feature
-  // image). Emitting it inline as well makes Medium import it twice: once as
-  // the story header and once as the first paragraph image.
+  const article = renderArticleMarkdown(markdown);
+  const image = post.image
+    ? `<p><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="1200" height="630" /></p>`
+    : "";
+
   const body = `
     <div class="seo-prerender">
       <p><a href="${BLOG_INDEX_PATH}">&larr; Back to Engineering Journal</a></p>
       <p class="seo-meta">${escapeHtml(post.tag)} &middot; <time datetime="${post.publishedAt || ""}">${escapeHtml(post.date)}</time> &middot; ${escapeHtml(post.read_time)} min read</p>
       <p class="seo-byline">By <a href="/">Narendra Kaduru</a>, DevOps and Cloud Engineer</p>
+      ${image}
       <article>
         ${article || `<p>${escapeHtml(post.excerpt)}</p>`}
       </article>
       ${renderRelated(post)}
     </div>`;
 
-  // Importers see this markup, not the React app: a single line with no
-  // stray breaks or separators, and absolute asset URLs.
-  return cleanImportHtml(body, { siteUrl: SITE_URL });
+  return absolutizeUrls(body);
 }
 
 function renderBlogIndexBody() {

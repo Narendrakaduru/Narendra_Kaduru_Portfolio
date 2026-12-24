@@ -148,7 +148,7 @@ test.describe("generated deployment artifacts", () => {
     }
   });
 
-  test("article HTML is clean for cross-posting importers", async ({
+  test("article static HTML prerenders the full markdown body", async ({
     request,
   }) => {
     for (const post of blogRoutes) {
@@ -161,42 +161,29 @@ test.describe("generated deployment artifacts", () => {
       const end = html.indexOf("</div>", start);
       const body = html.slice(start, end === -1 ? undefined : end);
 
-      // Medium/Dev.to importers turn <hr> and prose <br> into empty
-      // paragraphs, which is what used to bloat imported drafts. Breaks inside
-      // code blocks are intentional: Medium only keeps code line breaks with
-      // bare <pre> + <br>.
-      const withoutCode = body.replace(/<pre[\s\S]*?<\/pre>/g, "");
-      expect(body, `${post.slug} should not contain rules`).not.toMatch(/<hr\b/);
-      expect(withoutCode, `${post.slug} should not contain prose hard breaks`).not.toMatch(/<br\b/);
-      expect(withoutCode, `${post.slug} should be one line`).not.toContain("\n");
-
-      // Medium uses og:image as the story header; inlining the cover again
-      // makes the header image appear twice in the imported draft.
-      expect(
-        body,
-        `${post.slug} should not inline the cover image`
-      ).not.toContain(`<img src="${post.image}"`);
-
-      // Medium has no table element and mangles imported rows.
-      expect(body, `${post.slug} should not keep raw tables`).not.toMatch(
-        /<table\b/
+      expect(body, `${post.slug} should prerender an article`).toContain("<article>");
+      expect(body, `${post.slug} should prerender a heading`).toContain("<h1>");
+      expect(body, `${post.slug} should include the cover`).toContain(
+        `<img src="${post.image}"`
+      );
+      // Standard semantic HTML: no importer-only spacing characters.
+      expect(body, `${post.slug} should use ordinary spaces`).not.toMatch(
+        /[\u2007\u2060]/
       );
 
-      // Code blocks use Medium's <pre> shape (bare pre, <br> line breaks).
-      expect(body, `${post.slug} should not flatten code blocks`).not.toMatch(
-        /<pre><code/
-      );
       const markdown = fs.readFileSync(
         path.join(process.cwd(), "public", "blogs", `${post.slug}.md`),
         "utf8"
-      );
-      if (/^(```|~~~)/m.test(markdown.replace(/\r\n?/g, "\n"))) {
+      ).replace(/\r\n?/g, "\n");
+      if (/^(```|~~~)/m.test(markdown)) {
         expect(body, `${post.slug} should keep its code blocks`).toMatch(
-          /<pre>[\s\S]*?<\/pre>/
+          /<pre><code[\s\S]*?<\/code><\/pre>/
         );
       }
+      if (/^\|.*\|[ \t]*$/m.test(markdown)) {
+        expect(body, `${post.slug} should keep its tables`).toMatch(/<table\b/);
+      }
 
-      // Root-relative assets would break on the importing host.
       expect(body).not.toMatch(/\b(?:src|href)="\/(?!\/)/);
     }
   });
