@@ -243,16 +243,14 @@ function renderRelated(post) {
 function renderPostBody(post) {
   const markdown = markdownFile(post.slug);
   const article = renderImportableMarkdown(markdown);
-  const image = post.image
-    ? `<p><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="1200" height="630" /></p>`
-    : "";
-
+  // The cover is already og:image / twitter:image (and the React feature
+  // image). Emitting it inline as well makes Medium import it twice: once as
+  // the story header and once as the first paragraph image.
   const body = `
     <div class="seo-prerender">
       <p><a href="${BLOG_INDEX_PATH}">&larr; Back to Engineering Journal</a></p>
       <p class="seo-meta">${escapeHtml(post.tag)} &middot; <time datetime="${post.publishedAt || ""}">${escapeHtml(post.date)}</time> &middot; ${escapeHtml(post.read_time)} min read</p>
       <p class="seo-byline">By <a href="/">Narendra Kaduru</a>, DevOps and Cloud Engineer</p>
-      ${image}
       <article>
         ${article || `<p>${escapeHtml(post.excerpt)}</p>`}
       </article>

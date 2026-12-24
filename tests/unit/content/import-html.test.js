@@ -78,9 +78,7 @@ describe("import-html", () => {
 
     // Medium flattens <pre><code> to one line; bare <pre> with <br> keeps the
     // blank line and both statements in one block.
-    expect(html).toContain(
-      "<pre>echo\u2007one<br>&nbsp;<br>echo\u2007two</pre>"
-    );
+    expect(html).toContain("<pre>echo one<br>&nbsp;<br>echo two</pre>");
     expect(html).not.toMatch(/<pre><code/);
     expect(html).not.toMatch(/<\/pre>\s+</);
   });
@@ -92,9 +90,22 @@ describe("import-html", () => {
     const [block] = htmlCodeBlocks(html);
 
     expect(block.body).toBe(
-      `root:<br>\u2007\u2007child:\u2007value<br>&nbsp;<br>\u2060\u2007\u2007\u2007\u2007tabbed:\u2007yes`
+      `root:<br>\u2007\u2007child: value<br>&nbsp;<br>\u2060\u2007\u2007\u2007\u2007tabbed: yes`
     );
     expect(block.code).toBe("root:\n  child: value\n\n\ttabbed: yes");
+  });
+
+  it("keeps ordinary single spaces readable and encodes only collapsible runs", () => {
+    const html = renderImportableMarkdown(
+      "```python\nvalue = 'hello world'  # aligned   comment\n```\n"
+    );
+    const [block] = htmlCodeBlocks(html);
+
+    expect(block.body).toBe(
+      `value = 'hello world'\u2007\u2007# aligned\u2007\u2007\u2007comment`
+    );
+    expect(block.code).toBe("value = 'hello world'  # aligned   comment");
+    expect(block.body).toContain("value = 'hello world'");
   });
 
   it("turns tables into Medium-friendly lists", () => {

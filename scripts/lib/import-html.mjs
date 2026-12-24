@@ -15,7 +15,8 @@ import remarkGfm from "remark-gfm";
  *   paragraph breaks;
  * - code blocks are written in Medium's own <pre> shape: bare <pre> with <br>
  *   line breaks (Medium flattens <pre><code> to a single line), figure spaces
- *   for indentation and alignment, a word joiner before each expanded tab, and
+ *   only for collapsible whitespace (indentation, runs of 2+ spaces, spaces
+ *   beside other whitespace), a word joiner before each expanded tab, and
  *   &nbsp; for empty lines so the block is not split in two;
  * - tables are rewritten as lists: Medium has no table element and mangles
  *   rows it cannot map, duplicating the article's lead image for each row;
@@ -52,10 +53,11 @@ function escapeCodeHtml(value) {
 }
 
 /**
- * Medium's importer keeps code blocks whole only in this shape. Collapsible
- * spaces become figure spaces so runs of indentation and aligned comments
- * survive, tabs become a word joiner plus four figure spaces, and empty lines
- * become &nbsp; so they do not split the block. No trailing <br>.
+ * Medium's importer keeps code blocks whole only in this shape. Only spaces
+ * Medium would collapse (indentation, runs, spaces beside other whitespace)
+ * become figure spaces; ordinary single spaces stay ordinary spaces so code
+ * reads and copies cleanly. Tabs become a word joiner plus four figure spaces,
+ * and empty lines become &nbsp; so they do not split the block. No trailing <br>.
  */
 export function toMediumPreBlock(code) {
   const lines = String(code ?? "")
@@ -68,7 +70,11 @@ export function toMediumPreBlock(code) {
       if (line === "") return "&nbsp;";
       return escapeCodeHtml(line)
         .replace(/\t/g, `${WORD_JOINER}${FIGURE_SPACE.repeat(4)}`)
-        .replace(/ /g, FIGURE_SPACE);
+        .replace(/ {2,}/g, (run) => FIGURE_SPACE.repeat(run.length))
+        .replace(/^ /, FIGURE_SPACE)
+        .replace(/ $/, FIGURE_SPACE)
+        .replace(new RegExp(`(${FIGURE_SPACE}) `, "g"), `$1${FIGURE_SPACE}`)
+        .replace(new RegExp(` (${FIGURE_SPACE})`, "g"), `${FIGURE_SPACE}$1`);
     })
     .join("<br>");
 

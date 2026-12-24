@@ -170,6 +170,13 @@ test.describe("generated deployment artifacts", () => {
       expect(withoutCode, `${post.slug} should not contain prose hard breaks`).not.toMatch(/<br\b/);
       expect(withoutCode, `${post.slug} should be one line`).not.toContain("\n");
 
+      // Medium uses og:image as the story header; inlining the cover again
+      // makes the header image appear twice in the imported draft.
+      expect(
+        body,
+        `${post.slug} should not inline the cover image`
+      ).not.toContain(`<img src="${post.image}"`);
+
       // Medium has no table element and mangles imported rows.
       expect(body, `${post.slug} should not keep raw tables`).not.toMatch(
         /<table\b/
