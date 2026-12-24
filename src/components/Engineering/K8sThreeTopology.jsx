@@ -42,7 +42,7 @@ const K8sThreeTopology = ({ nodes }) => {
     container.appendChild(renderer.domElement);
 
     // Base grid
-    const grid = new THREE.GridHelper(18, 18, 0x1e293b, 0x0f172a);
+    const grid = new THREE.GridHelper(18, 18, 0xc9bfae, 0xd8d0c2);
     grid.position.y = -1.6;
     grid.material.transparent = true;
     grid.material.opacity = 0.55;
@@ -73,7 +73,7 @@ const K8sThreeTopology = ({ nodes }) => {
     const nodeGeo = new THREE.BoxGeometry(1.7, 0.28, 1.7);
     const nodeEdgeGeo = new THREE.EdgesGeometry(nodeGeo);
     const nodeMat = new THREE.MeshBasicMaterial({
-      color: 0x0d1526,
+      color: 0xe7dfd2,
       transparent: true,
       opacity: 0.9,
     });
@@ -305,7 +305,7 @@ const K8sThreeTopology = ({ nodes }) => {
       <div className="webgl-hud-overlay" />
       <div className="webgl-badge-bar">
         <span>3D Cluster Mesh · Control Plane + 3 Worker Nodes</span>
-        <span style={{ color: "#38BDF8" }}>Drag to orbit</span>
+        <span style={{ color: "#a14224" }}>Drag to orbit</span>
       </div>
     </div>
   );

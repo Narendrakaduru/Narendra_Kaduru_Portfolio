@@ -5,7 +5,7 @@ export function SectionPlaceholder({ minHeight = 260 }) {
     <div
       style={{
         minHeight,
-        borderTop: "1px solid rgba(148, 163, 184, 0.12)",
+        borderTop: "1px solid rgba(25,23,20, 0.12)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",

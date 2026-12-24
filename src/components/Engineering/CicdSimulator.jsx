@@ -300,7 +300,7 @@ const CicdSimulator = () => {
               style={{
                 fontFamily: "var(--font-mono)",
                 fontSize: "0.74rem",
-                color: runOutcome === "failed" ? "#EF4444" : "#94A3B8",
+                color: runOutcome === "failed" ? "#a52a1f" : "#6b645a",
               }}
             >
               {runOutcome === "failed" ? "HALTED" : `PROGRESS ${progressPct}%`}
@@ -330,7 +330,10 @@ const CicdSimulator = () => {
                 >
                   <div className="cicd-stage-top">
                     <span className="cicd-stage-num">
-                      STAGE {String(idx + 1).padStart(2, "0")}
+                      <span className="cicd-stage-num-label">Stage</span>
+                      <span className="cicd-stage-num-value">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
                     </span>
                     <span className={`cicd-stage-status cicd-stage-status--${st}`}>
                       {st}
@@ -370,39 +373,31 @@ const CicdSimulator = () => {
             <div>
               <div className="eng-terminal-bar">
                 <span>Stage {String(selectedStageIdx + 1).padStart(2, "0")} Details</span>
-                <span style={{ color: "#38BDF8" }}>{inspectedStatus.toUpperCase()}</span>
+                <span className={`cicd-inspector-status cicd-inspector-status--${inspectedStatus}`}>
+                  {inspectedStatus.toUpperCase()}
+                </span>
               </div>
               <div className="cicd-inspector-body">
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 600, margin: "0 0 0.4rem" }}>
-                  {inspectedStage.title}
-                </h3>
-                <p style={{ fontSize: "0.86rem", color: "#94A3B8", margin: "0 0 1rem" }}>
-                  {inspectedStage.summary}
-                </p>
+                <h3 className="cicd-inspector-title">{inspectedStage.title}</h3>
+                <p className="cicd-inspector-summary">{inspectedStage.summary}</p>
 
                 <div className="cicd-inspector-row">
-                  <span style={{ color: "var(--text-dim)" }}>Toolchain</span>
-                  <span>{inspectedStage.tools}</span>
+                  <span className="cicd-inspector-label">Toolchain</span>
+                  <span className="cicd-inspector-value">{inspectedStage.tools}</span>
                 </div>
                 <div className="cicd-inspector-row">
-                  <span style={{ color: "var(--text-dim)" }}>Output Artifact</span>
-                  <span style={{ color: "#38BDF8" }}>{inspectedStage.artifact}</span>
+                  <span className="cicd-inspector-label">Output Artifact</span>
+                  <span className="cicd-inspector-value cicd-inspector-value--artifact">
+                    {inspectedStage.artifact}
+                  </span>
                 </div>
                 <div className="cicd-inspector-row">
-                  <span style={{ color: "var(--text-dim)" }}>Simulated Duration</span>
-                  <span>{inspectedStage.duration}</span>
+                  <span className="cicd-inspector-label">Simulated Duration</span>
+                  <span className="cicd-inspector-value">{inspectedStage.duration}</span>
                 </div>
               </div>
             </div>
-            <div
-              style={{
-                padding: "0.75rem 1.15rem",
-                borderTop: "1px solid var(--line-hairline)",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.7rem",
-                color: "var(--text-dim)",
-              }}
-            >
+            <div className="cicd-inspector-note">
               Client-side simulation modeled on enterprise CI/CD pipelines (not connected to live infrastructure).
             </div>
           </aside>
@@ -433,12 +428,12 @@ const CicdSimulator = () => {
         {runOutcome === "failed" && (
           <div className="cicd-final-banner cicd-final-banner--failed" role="status">
             <div className="cicd-final-cell">
-              <CheckCircle2 size={16} color="#22C55E" />
-              <span style={{ color: "#22C55E" }}>BUILD COMPLETED</span>
+              <CheckCircle2 size={16} color="#2f6b45" />
+              <span style={{ color: "#2f6b45" }}>BUILD COMPLETED</span>
             </div>
             <div className="cicd-final-cell">
-              <CheckCircle2 size={16} color="#22C55E" />
-              <span style={{ color: "#22C55E" }}>QUALITY GATE PASSED</span>
+              <CheckCircle2 size={16} color="#2f6b45" />
+              <span style={{ color: "#2f6b45" }}>QUALITY GATE PASSED</span>
             </div>
             <div className="cicd-final-cell">
               <AlertTriangle size={16} />

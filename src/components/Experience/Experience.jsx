@@ -6,7 +6,7 @@ const CAREER_CHAPTERS = [
     marker: "Current Role",
     current: true,
     role: "Senior Software Engineer",
-    org: "VisionsDream Cloud",
+    org: "Hyderabad, India",
     narrative:
       "Architecting and maintaining production DevOps delivery systems—spanning Jenkins pipeline development, Ansible automation, Docker & Kubernetes orchestration, DevSecOps security integration, database migration automation, and monitoring & observability.",
     tags: [
@@ -75,13 +75,13 @@ const EDUCATION = [
     degree: "Master of Computer Science",
     duration: "2015 – 2018",
     school: "JNTU ANANTAPUR",
-    note: "Hands-on experience with Angular, Node.js, and MongoDB. Graduated with First Class with Distinction.",
+    note: "Built a strong foundation in computer science fundamentals through hands-on project work in Angular, Node.js, and MongoDB. Graduated First Class with Distinction.",
   },
   {
     degree: "Bachelor of Computer Science",
     duration: "2011 – 2015",
     school: "JNTU ANANTAPUR",
-    note: "Learned HTML, CSS, and JavaScript. Graduated with First Class.",
+    note: "Established core programming and web development fundamentals with HTML, CSS, and JavaScript, graduating First Class.",
   },
 ];
 
@@ -163,13 +163,13 @@ const Experience = () => {
           </div>
           {EDUCATION.map((edu) => (
             <div key={edu.degree}>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: "#38BDF8" }}>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: "#a14224" }}>
                 {edu.duration} · {edu.school}
               </div>
               <h3 style={{ fontSize: "1rem", fontWeight: 600, margin: "0.25rem 0 0.35rem" }}>
                 {edu.degree}
               </h3>
-              <p style={{ fontSize: "0.86rem", color: "#94A3B8", margin: 0 }}>{edu.note}</p>
+              <p style={{ fontSize: "0.86rem", color: "#6b645a", margin: 0 }}>{edu.note}</p>
             </div>
           ))}
         </div>

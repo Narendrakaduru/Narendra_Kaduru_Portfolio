@@ -213,10 +213,10 @@ export default function Contact() {
                     style={{
                       color:
                         i === 0
-                          ? "#38BDF8"
+                          ? "#a14224"
                           : i === 1
-                          ? "#22C55E"
-                          : "#F1F5F9",
+                          ? "#2f6b45"
+                          : "#191714",
                       marginBottom: "0.25rem",
                     }}
                   >
@@ -234,7 +234,7 @@ export default function Contact() {
                 fontFamily: "var(--font-mono)",
                 fontSize: "0.72rem",
                 letterSpacing: "0.12em",
-                color: "#38BDF8",
+                color: "#a14224",
                 marginBottom: "1rem",
               }}
             >

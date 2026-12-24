@@ -9,7 +9,7 @@ const SCENARIOS = {
   nominal: {
     label: "Nominal Steady State",
     alertState: "0 Firing Alerts",
-    alertColor: "#22C55E",
+    alertColor: "#2f6b45",
     cpuRange: [30, 46],
     memRange: [54, 62],
     latencyRange: [22, 34],
@@ -25,7 +25,7 @@ const SCENARIOS = {
   spike: {
     label: "Traffic Spike (2.4x)",
     alertState: "HPA Scaling Active",
-    alertColor: "#38BDF8",
+    alertColor: "#a14224",
     cpuRange: [62, 78],
     memRange: [66, 76],
     latencyRange: [38, 56],
@@ -41,7 +41,7 @@ const SCENARIOS = {
   anomaly: {
     label: "Latency Anomaly",
     alertState: "1 Alert Firing",
-    alertColor: "#F59E0B",
+    alertColor: "#85510f",
     cpuRange: [74, 89],
     memRange: [72, 84],
     latencyRange: [118, 172],
@@ -134,10 +134,10 @@ const ObservabilitySection = () => {
 
   const chartStroke =
     scenarioKey === "anomaly"
-      ? "#F59E0B"
+      ? "#85510f"
       : scenarioKey === "spike"
-      ? "#38BDF8"
-      : "#22C55E";
+      ? "#a14224"
+      : "#2f6b45";
 
   const layers = [
     {
@@ -148,7 +148,7 @@ const ObservabilitySection = () => {
       value: `CPU ${latestCpu}%`,
       sub: `Memory ${latestMem}% · 3/3 nodes`,
       meter: latestCpu,
-      color: latestCpu > 75 ? "#F59E0B" : "#38BDF8",
+      color: latestCpu > 75 ? "#85510f" : "#a14224",
       promql: "100 - avg(rate(node_cpu_seconds_total[5m])) * 100",
     },
     {
@@ -159,7 +159,7 @@ const ObservabilitySection = () => {
       value: activeCfg.podHealth,
       sub: activeCfg.deploymentStatus,
       meter: scenarioKey === "anomaly" ? 83 : 100,
-      color: scenarioKey === "anomaly" ? "#F59E0B" : "#22C55E",
+      color: scenarioKey === "anomaly" ? "#85510f" : "#2f6b45",
       promql: "kube_deployment_status_replicas_available{namespace='production'}",
     },
     {
@@ -256,7 +256,7 @@ const ObservabilitySection = () => {
               className="eng-btn"
               style={
                 scenarioKey === "anomaly"
-                  ? { borderColor: "#F59E0B", color: "#F59E0B", background: "rgba(245, 158, 11, 0.08)" }
+                  ? { borderColor: "#85510f", color: "#85510f", background: "rgba(133,81,15, 0.08)" }
                   : undefined
               }
               onClick={() => switchScenario("anomaly")}
@@ -344,7 +344,7 @@ const ObservabilitySection = () => {
           <div className="obs-right-stack">
             <div className="obs-chart-panel genjutsu-frame">
               <div className="obs-chart-head">
-                <span style={{ fontSize: "0.72rem", color: "#94A3B8" }}>
+                <span style={{ fontSize: "0.72rem", color: "#6b645a" }}>
                   GRAFANA TRACE · P95 LATENCY (MS)
                 </span>
                 <span style={{ fontSize: "1.1rem", fontWeight: 700, color: chartStroke }}>
@@ -366,11 +366,11 @@ const ObservabilitySection = () => {
                   y1="56"
                   x2="420"
                   y2="56"
-                  stroke="rgba(245, 158, 11, 0.4)"
+                  stroke="rgba(133,81,15, 0.4)"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
-                <text x="6" y="51" fill="#F59E0B" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+                <text x="6" y="51" fill="#85510f" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
                   SLO 100ms
                 </text>
 
@@ -402,12 +402,12 @@ const ObservabilitySection = () => {
                     style={{
                       color:
                         entry.level === "ok"
-                          ? "#22C55E"
+                          ? "#2f6b45"
                           : entry.level === "warn"
-                          ? "#F59E0B"
+                          ? "#85510f"
                           : entry.level === "muted"
-                          ? "#94A3B8"
-                          : "#CBD5E1",
+                          ? "#6b645a"
+                          : "#3f3a33",
                       marginBottom: "0.35rem",
                     }}
                   >

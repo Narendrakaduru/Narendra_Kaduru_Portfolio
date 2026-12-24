@@ -140,20 +140,26 @@ test.describe("generated deployment artifacts", () => {
       const end = html.indexOf("</div>", start);
       const body = html.slice(start, end === -1 ? undefined : end);
 
-      // Medium/Dev.to importers turn <hr>, <br> and raw source newlines into
-      // empty paragraphs, which is what used to bloat imported drafts.
+      // Medium/Dev.to importers turn <hr> and prose <br> into empty
+      // paragraphs, which is what used to bloat imported drafts. Breaks inside
+      // code blocks are intentional: Medium only keeps code line breaks with
+      // bare <pre> + <br>.
+      const withoutCode = body.replace(/<pre[\s\S]*?<\/pre>/g, "");
       expect(body, `${post.slug} should not contain rules`).not.toMatch(/<hr\b/);
-      expect(body, `${post.slug} should not contain hard breaks`).not.toMatch(/<br\b/);
-      expect(body.replace(/<pre[\s\S]*?<\/pre>/g, ""), `${post.slug} should be one line`).not.toContain("\n");
+      expect(withoutCode, `${post.slug} should not contain prose hard breaks`).not.toMatch(/<br\b/);
+      expect(withoutCode, `${post.slug} should be one line`).not.toContain("\n");
 
-      // Code blocks must survive as real multiline <pre><code> blocks.
+      // Code blocks use Medium's <pre> shape (bare pre, <br> line breaks).
+      expect(body, `${post.slug} should not flatten code blocks`).not.toMatch(
+        /<pre><code/
+      );
       const markdown = fs.readFileSync(
         path.join(process.cwd(), "public", "blogs", `${post.slug}.md`),
         "utf8"
       );
       if (/^(```|~~~)/m.test(markdown.replace(/\r\n?/g, "\n"))) {
         expect(body, `${post.slug} should keep its code blocks`).toMatch(
-          /<pre><code[^>]*>[\s\S]*?<\/code><\/pre>/
+          /<pre>[\s\S]*?<\/pre>/
         );
       }
 

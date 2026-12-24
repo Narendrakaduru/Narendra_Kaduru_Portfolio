@@ -40,18 +40,18 @@ const PLAYBOOK_STEPS = [
 
 function getLineColor(line) {
   if (line.startsWith("PLAY ") || line.startsWith("TASK ") || line.startsWith("RUNNING HANDLER")) {
-    return "#38BDF8";
+    return "#a14224";
   }
   if (line.startsWith("changed:")) {
-    return "#F59E0B";
+    return "#85510f";
   }
   if (line.startsWith("ok:") || line.includes("failed=0")) {
-    return "#22C55E";
+    return "#2f6b45";
   }
   if (line.startsWith("[JENKINS]") || line.startsWith("[ANSIBLE]") || line.startsWith("[VAULT]")) {
-    return "#94A3B8";
+    return "#6b645a";
   }
-  return "#CBD5E1";
+  return "#3f3a33";
 }
 
 const InfraAutomation = () => {
@@ -127,7 +127,7 @@ const InfraAutomation = () => {
               <span>{running ? "Executing Playbook..." : "Run Ansible Playbook"}</span>
             </button>
           </div>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: running ? "#38BDF8" : "#22C55E" }}>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: running ? "#a14224" : "#2f6b45" }}>
             {running ? "JENKINS -> ANSIBLE RUNNING" : "PLAY RECAP: IDEMPOTENT & VALIDATED"}
           </span>
         </div>
@@ -138,7 +138,7 @@ const InfraAutomation = () => {
             <div className="k8s-plane-box" style={{ marginBottom: "1rem" }}>
               <div className="k8s-plane-title">
                 <span>Execution Chain</span>
-                <span style={{ color: "#38BDF8" }}>JENKINS + ANSIBLE</span>
+                <span style={{ color: "#a14224" }}>JENKINS + ANSIBLE</span>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center", fontFamily: "var(--font-mono)", fontSize: "0.75rem" }}>
                 <span className="k8s-chip k8s-chip--active">Git Repository</span>
@@ -147,7 +147,7 @@ const InfraAutomation = () => {
                 <span style={{ color: "var(--text-dim)" }}>→</span>
                 <span className="k8s-chip k8s-chip--active">Ansible Playbook</span>
                 <span style={{ color: "var(--text-dim)" }}>→</span>
-                <span className="k8s-chip" style={{ borderColor: isComplete ? "#22C55E" : undefined, color: isComplete ? "#22C55E" : undefined }}>
+                <span className="k8s-chip" style={{ borderColor: isComplete ? "#2f6b45" : undefined, color: isComplete ? "#2f6b45" : undefined }}>
                   Config Applied
                 </span>
               </div>
@@ -169,14 +169,14 @@ const InfraAutomation = () => {
                     }`}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.4rem" }}>
-                      <span style={{ color: "#F1F5F9", fontWeight: 600 }}>{host.name}</span>
-                      <ServerCog size={14} color={isOk ? "#22C55E" : "#38BDF8"} />
+                      <span style={{ color: "#191714", fontWeight: 600 }}>{host.name}</span>
+                      <ServerCog size={14} color={isOk ? "#2f6b45" : "#a14224"} />
                     </div>
-                    <div style={{ color: "#94A3B8", marginBottom: "0.35rem" }}>{host.role}</div>
+                    <div style={{ color: "#6b645a", marginBottom: "0.35rem" }}>{host.role}</div>
                     <div style={{ color: "var(--text-dim)", fontSize: "0.66rem", marginBottom: "0.55rem" }}>
                       {host.tasks}
                     </div>
-                    <div style={{ color: isOk ? "#22C55E" : "#38BDF8" }}>
+                    <div style={{ color: isOk ? "#2f6b45" : "#a14224" }}>
                       {isExecuting ? "TASK: CHANGED" : isOk ? "STATE: APPLIED" : "DISCOVERED"}
                     </div>
                   </div>
@@ -196,7 +196,7 @@ const InfraAutomation = () => {
               className="eng-terminal-body"
               style={{ fontSize: "0.73rem", maxHeight: "340px", overflowY: "auto" }}
             >
-              <div style={{ color: "#38BDF8", marginBottom: "0.5rem" }}>
+              <div style={{ color: "#a14224", marginBottom: "0.5rem" }}>
                 $ ansible-playbook -i inventory/hosts.ini site.yml --diff
               </div>
               {PLAYBOOK_STEPS.slice(0, step + 1).map((line, i) => (

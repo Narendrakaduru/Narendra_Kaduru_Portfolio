@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion as Motion } from "motion/react";
+import { motion as Motion, useInView } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Pause, Play } from "lucide-react";
@@ -80,13 +80,13 @@ function PillarDiagram({ index }) {
     >
       <defs>
         <linearGradient id="philGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#22C55E" />
+          <stop offset="0%" stopColor="#a14224" />
+          <stop offset="100%" stopColor="#2f6b45" />
         </linearGradient>
       </defs>
 
       {/* Subtle architectural baseline */}
-      <line x1="16" y1="55" x2="344" y2="55" stroke="rgba(148,163,184,0.16)" strokeWidth="1" strokeDasharray="4 4" />
+      <line x1="16" y1="55" x2="344" y2="55" stroke="rgba(25,23,20,0.16)" strokeWidth="1" strokeDasharray="4 4" />
 
       {index === 0 && (
         <g>
@@ -94,45 +94,45 @@ function PillarDiagram({ index }) {
             const x = 36 + i * 94;
             return (
               <g key={label} transform={`translate(${x}, 55)`}>
-                <rect x="-34" y="-18" width="68" height="36" rx="3" fill="#0B111E" stroke={i === 3 ? "#22C55E" : "#38BDF8"} strokeWidth="1.2" />
-                <text x="0" y="4" textAnchor="middle" fill="#F1F5F9" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+                <rect x="-34" y="-18" width="68" height="36" rx="3" fill="#fffdf8" stroke={i === 3 ? "#2f6b45" : "#a14224"} strokeWidth="1.2" />
+                <text x="0" y="4" textAnchor="middle" fill="#191714" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
                   {label}
                 </text>
               </g>
             );
           })}
-          <circle cx="83" cy="55" r="3" fill="#38BDF8" />
-          <circle cx="177" cy="55" r="3" fill="#38BDF8" />
-          <circle cx="271" cy="55" r="3" fill="#22C55E" />
+          <circle cx="83" cy="55" r="3" fill="#a14224" />
+          <circle cx="177" cy="55" r="3" fill="#a14224" />
+          <circle cx="271" cy="55" r="3" fill="#2f6b45" />
         </g>
       )}
 
       {index === 1 && (
         <g>
-          <rect x="24" y="37" width="76" height="36" rx="3" fill="#0B111E" stroke="#38BDF8" strokeWidth="1.2" />
-          <text x="62" y="59" textAnchor="middle" fill="#F1F5F9" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Source</text>
+          <rect x="24" y="37" width="76" height="36" rx="3" fill="#fffdf8" stroke="#a14224" strokeWidth="1.2" />
+          <text x="62" y="59" textAnchor="middle" fill="#191714" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Source</text>
 
-          <polygon points="180,21 212,35 212,68 180,90 148,68 148,35" fill="#0D1726" stroke="#8B5CF6" strokeWidth="1.5" />
-          <text x="180" y="53" textAnchor="middle" fill="#F1F5F9" fontSize="8.5" fontFamily="JetBrains Mono, monospace">SAST/SCA</text>
-          <text x="180" y="65" textAnchor="middle" fill="#22C55E" fontSize="8" fontFamily="JetBrains Mono, monospace">GATE PASS</text>
+          <polygon points="180,21 212,35 212,68 180,90 148,68 148,35" fill="#f6f1e8" stroke="#a14224" strokeWidth="1.5" />
+          <text x="180" y="53" textAnchor="middle" fill="#191714" fontSize="8.5" fontFamily="JetBrains Mono, monospace">SAST/SCA</text>
+          <text x="180" y="65" textAnchor="middle" fill="#2f6b45" fontSize="8" fontFamily="JetBrains Mono, monospace">GATE PASS</text>
 
-          <rect x="260" y="37" width="76" height="36" rx="3" fill="#0B111E" stroke="#22C55E" strokeWidth="1.2" />
-          <text x="298" y="59" textAnchor="middle" fill="#22C55E" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Verified</text>
+          <rect x="260" y="37" width="76" height="36" rx="3" fill="#fffdf8" stroke="#2f6b45" strokeWidth="1.2" />
+          <text x="298" y="59" textAnchor="middle" fill="#2f6b45" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Verified</text>
         </g>
       )}
 
       {index === 2 && (
         <g>
-          <rect x="22" y="35" width="84" height="40" rx="3" fill="#0B111E" stroke="#38BDF8" strokeWidth="1.2" />
-          <text x="64" y="53" textAnchor="middle" fill="#F1F5F9" fontSize="9" fontFamily="JetBrains Mono, monospace">Git State</text>
-          <text x="64" y="65" textAnchor="middle" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">rev 8f4a21c</text>
+          <rect x="22" y="35" width="84" height="40" rx="3" fill="#fffdf8" stroke="#a14224" strokeWidth="1.2" />
+          <text x="64" y="53" textAnchor="middle" fill="#191714" fontSize="9" fontFamily="JetBrains Mono, monospace">Git State</text>
+          <text x="64" y="65" textAnchor="middle" fill="#a14224" fontSize="8" fontFamily="JetBrains Mono, monospace">rev 8f4a21c</text>
 
-          <circle cx="180" cy="55" r="26" fill="#0B111E" stroke="url(#philGrad)" strokeWidth="1.6" />
-          <text x="180" y="58" textAnchor="middle" fill="#F1F5F9" fontSize="9" fontFamily="JetBrains Mono, monospace">Argo CD</text>
+          <circle cx="180" cy="55" r="26" fill="#fffdf8" stroke="url(#philGrad)" strokeWidth="1.6" />
+          <text x="180" y="58" textAnchor="middle" fill="#191714" fontSize="9" fontFamily="JetBrains Mono, monospace">Argo CD</text>
 
-          <rect x="254" y="35" width="84" height="40" rx="3" fill="#0B111E" stroke="#22C55E" strokeWidth="1.2" />
-          <text x="296" y="53" textAnchor="middle" fill="#F1F5F9" fontSize="9" fontFamily="JetBrains Mono, monospace">Cluster</text>
-          <text x="296" y="65" textAnchor="middle" fill="#22C55E" fontSize="8" fontFamily="JetBrains Mono, monospace">Synced</text>
+          <rect x="254" y="35" width="84" height="40" rx="3" fill="#fffdf8" stroke="#2f6b45" strokeWidth="1.2" />
+          <text x="296" y="53" textAnchor="middle" fill="#191714" fontSize="9" fontFamily="JetBrains Mono, monospace">Cluster</text>
+          <text x="296" y="65" textAnchor="middle" fill="#2f6b45" fontSize="8" fontFamily="JetBrains Mono, monospace">Synced</text>
         </g>
       )}
 
@@ -144,8 +144,8 @@ function PillarDiagram({ index }) {
             stroke="url(#philGrad)"
             strokeWidth="2.2"
           />
-          <circle cx="204" cy="28" r="4" fill="#38BDF8" />
-          <circle cx="342" cy="30" r="4" fill="#22C55E" />
+          <circle cx="204" cy="28" r="4" fill="#a14224" />
+          <circle cx="342" cy="30" r="4" fill="#2f6b45" />
           <text x="20" y="24" fill="var(--text-dim)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
             METRICS · TRACES · ALERTS
           </text>
@@ -154,14 +154,14 @@ function PillarDiagram({ index }) {
 
       {index === 4 && (
         <g>
-          <rect x="28" y="35" width="82" height="40" rx="3" fill="#0B111E" stroke="#38BDF8" strokeWidth="1.2" />
-          <text x="69" y="59" textAnchor="middle" fill="#F1F5F9" fontSize="9" fontFamily="JetBrains Mono, monospace">HPA Trigger</text>
+          <rect x="28" y="35" width="82" height="40" rx="3" fill="#fffdf8" stroke="#a14224" strokeWidth="1.2" />
+          <text x="69" y="59" textAnchor="middle" fill="#191714" fontSize="9" fontFamily="JetBrains Mono, monospace">HPA Trigger</text>
 
           {[0, 1, 2].map((pod) => (
             <g key={pod} transform={`translate(${160 + pod * 62}, 55)`}>
-              <rect x="-22" y="-20" width="44" height="40" rx="3" fill="#0B111E" stroke="#22C55E" strokeWidth="1.2" />
-              <circle cx="0" cy="-5" r="3" fill="#22C55E" />
-              <text x="0" y="11" textAnchor="middle" fill="#CBD5E1" fontSize="8" fontFamily="JetBrains Mono, monospace">
+              <rect x="-22" y="-20" width="44" height="40" rx="3" fill="#fffdf8" stroke="#2f6b45" strokeWidth="1.2" />
+              <circle cx="0" cy="-5" r="3" fill="#2f6b45" />
+              <text x="0" y="11" textAnchor="middle" fill="#3f3a33" fontSize="8" fontFamily="JetBrains Mono, monospace">
                 pod-{pod + 1}
               </text>
             </g>
@@ -175,6 +175,8 @@ function PillarDiagram({ index }) {
 const Philosophy = () => {
   const sectionRef = useRef(null);
   const marqueeRef = useRef(null);
+  const trackRef = useRef(null);
+  const trackInView = useInView(trackRef, { once: true, amount: 0.2 });
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoCycle, setAutoCycle] = useState(true);
   const railRefs = useRef([]);
@@ -306,7 +308,7 @@ const Philosophy = () => {
               y1="14"
               x2="540"
               y2="14"
-              stroke="rgba(148, 163, 184, 0.18)"
+              stroke="rgba(25,23,20, 0.18)"
               strokeWidth="1.5"
               strokeDasharray="4 4"
             />
@@ -315,7 +317,7 @@ const Philosophy = () => {
               y1="14"
               x2={activeRailX}
               y2="14"
-              stroke="#38BDF8"
+              stroke="#a14224"
               strokeWidth="2"
               style={{ transition: "x2 0.45s cubic-bezier(0.22, 1, 0.36, 1)" }}
             />
@@ -328,7 +330,7 @@ const Philosophy = () => {
                   cx={cx}
                   cy="14"
                   r={idx === activeIndex ? 5 : 3.5}
-                  fill={idx === activeIndex ? "#38BDF8" : isPassed ? "#22C55E" : "#334155"}
+                  fill={idx === activeIndex ? "#a14224" : isPassed ? "#2f6b45" : "#b3aa9c"}
                   style={{ transition: "all 0.3s ease" }}
                 />
               );
@@ -366,7 +368,7 @@ const Philosophy = () => {
 
         {/* Editorial Split Stage */}
         <div className="philosophy-stage">
-          <div className="philosophy-track">
+          <div className="philosophy-track" ref={trackRef}>
             {PILLARS.map((item, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -390,8 +392,7 @@ const Philosophy = () => {
                     <Motion.p
                       className="philosophy-phrase"
                       initial={{ y: "100%", opacity: 0 }}
-                      whileInView={{ y: "0%", opacity: 1 }}
-                      viewport={{ once: true, amount: 0.25 }}
+                      animate={trackInView ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
                       transition={{
                         duration: 0.55,
                         delay: idx * 0.06,
@@ -435,7 +436,7 @@ const Philosophy = () => {
                 </div>
                 <div className="philosophy-practice-item">
                   <span>Result</span>
-                  <span style={{ color: "#22C55E" }}>{activePillar.outcome}</span>
+                  <span style={{ color: "#2f6b45" }}>{activePillar.outcome}</span>
                 </div>
               </div>
             </div>
@@ -446,7 +447,7 @@ const Philosophy = () => {
           <div className="philosophy-marquee-inner" ref={marqueeRef}>
             {[...TERMS, ...TERMS].map((term, i) => (
               <span key={i}>
-                {term} <span style={{ color: "#38BDF8" }}>·</span>
+                {term} <span style={{ color: "#a14224" }}>·</span>
               </span>
             ))}
           </div>

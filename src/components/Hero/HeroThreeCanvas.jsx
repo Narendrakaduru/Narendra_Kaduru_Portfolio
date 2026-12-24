@@ -36,10 +36,10 @@ const HeroThreeCanvas = ({ activeStage = 0 }) => {
     container.appendChild(renderer.domElement);
 
     // Subtle 3D architectural floor grid
-    const grid = new THREE.GridHelper(46, 36, 0x1e293b, 0x111827);
+    const grid = new THREE.GridHelper(46, 36, 0xc9bfae, 0xd8d0c2);
     grid.position.y = -3.8;
     grid.material.transparent = true;
-    grid.material.opacity = 0.34;
+    grid.material.opacity = 0.42;
     scene.add(grid);
 
     // 3D Spline Delivery Conduit

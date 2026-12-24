@@ -25,6 +25,19 @@ const entityMap = {
 const decodeEntities = (value) =>
   value.replace(/&(?:amp|quot|lt|gt|#x27|#39);/g, (entity) => entityMap[entity]);
 
+function decodeMediumPre(body) {
+  const lines = body.split("<br>").map((line) => {
+    if (line === "&nbsp;") return "";
+    const text = decodeEntities(
+      line
+        .replace(/\u2060\u2007{4}/g, "\t")
+        .replace(/\u2007/g, " ")
+    );
+    return text;
+  });
+  return lines.join("\n");
+}
+
 function markdownFences(markdown) {
   const fences = [];
   const normalized = String(markdown).replace(/\r\n?/g, "\n");
@@ -40,11 +53,11 @@ function markdownFences(markdown) {
 
 function htmlCodeBlocks(html) {
   const blocks = [];
-  const pattern = /<pre><code(?: class="language-([^"]+)")?>([\s\S]*?)<\/code><\/pre>/g;
+  const pattern = /<pre>([\s\S]*?)<\/pre>/g;
   for (const match of html.matchAll(pattern)) {
     blocks.push({
-      language: match[1] || "",
-      code: decodeEntities(match[2]).replace(/\n+$/, ""),
+      body: match[1],
+      code: decodeMediumPre(match[1]),
     });
   }
   return blocks;
@@ -57,16 +70,31 @@ describe("import-html", () => {
     );
 
     expect(html).not.toMatch(/<hr\b/);
-    expect(html).not.toMatch(/<br\b/);
+    expect(html.replace(/<pre[\s\S]*?<\/pre>/g, "")).not.toMatch(/<br\b/);
     expect(html).not.toContain("---");
     expect(html).toContain(
       "<p>Wrapped paragraph with a hard break and a trailing line.</p>"
     );
 
-    // The code block keeps its blank line and both statements.
+    // Medium flattens <pre><code> to one line; bare <pre> with <br> keeps the
+    // blank line and both statements in one block.
     expect(html).toContain(
-      '<pre><code class="language-bash">echo one\n\necho two\n</code></pre>'
+      "<pre>echo\u2007one<br>&nbsp;<br>echo\u2007two</pre>"
     );
+    expect(html).not.toMatch(/<pre><code/);
+    expect(html).not.toMatch(/<\/pre>\s+</);
+  });
+
+  it("preserves indentation, tabs and empty lines in Medium code blocks", () => {
+    const html = renderImportableMarkdown(
+      "```yaml\nroot:\n  child: value\n\n\ttabbed: yes\n```\n"
+    );
+    const [block] = htmlCodeBlocks(html);
+
+    expect(block.body).toBe(
+      `root:<br>\u2007\u2007child:\u2007value<br>&nbsp;<br>\u2060\u2007\u2007\u2007\u2007tabbed:\u2007yes`
+    );
+    expect(block.code).toBe("root:\n  child: value\n\n\ttabbed: yes");
   });
 
   it("does not leave raw newlines outside code blocks", () => {
@@ -76,6 +104,7 @@ describe("import-html", () => {
     const withoutCode = html.replace(/<pre[\s\S]*?<\/pre>/g, "");
 
     expect(withoutCode).not.toContain("\n");
+    expect(html).not.toContain("\n");
   });
 
   it("makes root-relative links and images absolute", () => {
@@ -111,20 +140,24 @@ describe("import-html", () => {
         const html = renderImportableMarkdown(markdown, { siteUrl: SITE_URL });
 
         expect(html).not.toMatch(/<hr\b/);
-        expect(html).not.toMatch(/<br\b/);
+        expect(html.replace(/<pre[\s\S]*?<\/pre>/g, "")).not.toMatch(/<br\b/);
         expect(html.replace(/<pre[\s\S]*?<\/pre>/g, "")).not.toContain("\n");
 
         const source = markdownFences(markdown);
         const rendered = htmlCodeBlocks(html);
         expect(rendered.length, "code block count").toBe(source.length);
+        expect(html).not.toMatch(/<pre><code/);
 
         source.forEach((fence, index) => {
-          if (fence.language) {
+          if (fence.code.includes("\n")) {
             expect(
-              rendered[index].language,
-              `language of code block ${index + 1}`
-            ).toBe(fence.language);
+              rendered[index].body,
+              `code block ${index + 1} should use <br> line breaks`
+            ).toContain("<br>");
           }
+          expect(rendered[index].body, `code block ${index + 1} trailing br`).not.toMatch(
+            /<br>$/
+          );
           expect(rendered[index].code, `code block ${index + 1}`).toBe(fence.code);
         });
 

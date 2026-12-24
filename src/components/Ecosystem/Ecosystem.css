@@ -1,14 +1,16 @@
 .eco-layout {
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
-  gap: 1.5rem;
+  gap: 1.75rem;
   align-items: start;
 }
 
 .eco-canvas {
   border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
+  background: var(--bg-elevated);
   padding: 1rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
 }
 
 .eco-domain-bar {
@@ -20,11 +22,13 @@
 
 .eco-domain-btn {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  padding: 0.35rem 0.65rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.7rem;
   border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
+  border-radius: var(--radius-xs);
+  background: var(--bg-elevated);
   color: var(--text-muted);
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
@@ -32,9 +36,9 @@
 
 .eco-domain-btn:hover,
 .eco-domain-btn--active {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
-  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--accent-rust);
+  color: var(--accent-rust);
+  background: rgba(161, 66, 36, 0.06);
 }
 
 .eco-svg {
@@ -45,8 +49,10 @@
 
 .eco-inspector {
   border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
-  padding: 1.25rem;
+  background: var(--bg-elevated);
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
 }
 
 /* The inspector content changes per domain. Match the 3D canvas height and
@@ -62,32 +68,35 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin: 0.9rem 0 1.1rem;
+  margin: 0.9rem 0 1.15rem;
 }
 
 .eco-tool-chip {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.32rem 0.6rem;
+  font-size: 0.68rem;
+  padding: 0.35rem 0.62rem;
   border: 1px solid var(--line-hairline);
-  background: var(--bg-surface);
+  border-radius: var(--radius-xs);
+  background: var(--bg-terminal);
   color: var(--text-primary);
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .eco-tool-chip:hover,
 .eco-tool-chip--active {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
+  border-color: var(--accent-rust);
+  color: var(--accent-rust);
+  background: rgba(161, 66, 36, 0.06);
 }
 
 .eco-conn-row {
   display: flex;
   justify-content: space-between;
+  gap: 1rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.45rem 0;
+  font-size: 0.7rem;
+  padding: 0.55rem 0;
   border-bottom: 1px solid var(--line-hairline);
   color: var(--text-muted);
 }
@@ -108,18 +117,19 @@
   top: 0;
   left: 0;
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.64rem;
   color: var(--text-primary);
-  background: rgba(8, 11, 18, 0.78);
-  padding: 0.14rem 0.42rem;
+  background: rgba(255, 253, 248, 0.86);
+  padding: 0.16rem 0.45rem;
   border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-xs);
   white-space: nowrap;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .eco-3d-tag--active {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
+  border-color: var(--accent-rust);
+  color: var(--accent-rust);
 }
 
 @media (max-width: 1040px) {

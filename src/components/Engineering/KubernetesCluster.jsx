@@ -304,23 +304,23 @@ const KubernetesCluster = () => {
         <div className="k8s-status-strip">
           <div className="k8s-status-cell">
             <span style={{ color: "var(--text-dim)" }}>CLUSTER</span>
-            <span style={{ color: clusterStatus.cluster === "HEALTHY" ? "#22C55E" : "#38BDF8" }}>
+            <span style={{ color: clusterStatus.cluster === "HEALTHY" ? "#2f6b45" : "#a14224" }}>
               {clusterStatus.cluster}
             </span>
           </div>
           <div className="k8s-status-cell">
             <span style={{ color: "var(--text-dim)" }}>NODES</span>
-            <span style={{ color: "#22C55E" }}>{clusterStatus.nodes} (3/3)</span>
+            <span style={{ color: "#2f6b45" }}>{clusterStatus.nodes} (3/3)</span>
           </div>
           <div className="k8s-status-cell">
             <span style={{ color: "var(--text-dim)" }}>PODS</span>
-            <span style={{ color: clusterStatus.pods === "RUNNING" ? "#22C55E" : "#F59E0B" }}>
+            <span style={{ color: clusterStatus.pods === "RUNNING" ? "#2f6b45" : "#85510f" }}>
               {clusterStatus.pods}
             </span>
           </div>
           <div className="k8s-status-cell">
             <span style={{ color: "var(--text-dim)" }}>DEPLOYMENT</span>
-            <span style={{ color: clusterStatus.deployment === "AVAILABLE" ? "#22C55E" : "#38BDF8" }}>
+            <span style={{ color: clusterStatus.deployment === "AVAILABLE" ? "#2f6b45" : "#a14224" }}>
               {clusterStatus.deployment}
             </span>
           </div>
@@ -345,7 +345,7 @@ const KubernetesCluster = () => {
               <span>Reset Steady</span>
             </button>
           </div>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: "#38BDF8" }}>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: "#a14224" }}>
             {modeLabel}
           </span>
         </div>
@@ -358,8 +358,8 @@ const KubernetesCluster = () => {
               {nodes.map((node) => (
                 <div className="k8s-worker-node" key={node.name}>
                   <div className="k8s-worker-head">
-                    <span style={{ color: "#F1F5F9", fontWeight: 600 }}>{node.name}</span>
-                    <span style={{ color: "#22C55E" }}>READY</span>
+                    <span style={{ color: "#191714", fontWeight: 600 }}>{node.name}</span>
+                    <span style={{ color: "#2f6b45" }}>READY</span>
                   </div>
                   <div
                     style={{
@@ -384,15 +384,15 @@ const KubernetesCluster = () => {
                           : "creating";
                       const statusColor =
                         podMod === "running"
-                          ? "#22C55E"
+                          ? "#2f6b45"
                           : podMod === "failed"
-                          ? "#EF4444"
-                          : "#38BDF8";
+                          ? "#a52a1f"
+                          : "#a14224";
 
                       return (
                         <div className={`k8s-pod-item k8s-pod-item--${podMod}`} key={pod.id}>
                           <div style={{ minWidth: 0 }}>
-                            <div style={{ color: "#F1F5F9", overflow: "hidden", textOverflow: "ellipsis" }}>
+                            <div style={{ color: "#191714", overflow: "hidden", textOverflow: "ellipsis" }}>
                               {pod.id}
                             </div>
                             <div style={{ color: "var(--text-dim)", fontSize: "0.62rem" }}>
@@ -410,21 +410,21 @@ const KubernetesCluster = () => {
 
             {/* Animated Ingress Traffic SVG Bridge */}
             <svg viewBox="0 0 600 34" style={{ width: "100%", height: "28px" }} aria-hidden="true">
-              <line x1="300" y1="0" x2="300" y2="14" stroke="#38BDF8" strokeWidth="1.5" />
-              <line x1="95" y1="14" x2="505" y2="14" stroke="rgba(56,189,248,0.45)" strokeWidth="1.2" />
-              <line x1="95" y1="14" x2="95" y2="34" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
-              <line x1="300" y1="14" x2="300" y2="34" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
-              <line x1="505" y1="14" x2="505" y2="34" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 3" />
-              <circle cx="95" cy="14" r="2.5" fill="#38BDF8" />
-              <circle cx="300" cy="14" r="2.5" fill="#38BDF8" />
-              <circle cx="505" cy="14" r="2.5" fill="#38BDF8" />
+              <line x1="300" y1="0" x2="300" y2="14" stroke="#a14224" strokeWidth="1.5" />
+              <line x1="95" y1="14" x2="505" y2="14" stroke="rgba(161,66,36,0.45)" strokeWidth="1.2" />
+              <line x1="95" y1="14" x2="95" y2="34" stroke="#a14224" strokeWidth="1.2" strokeDasharray="3 3" />
+              <line x1="300" y1="14" x2="300" y2="34" stroke="#a14224" strokeWidth="1.2" strokeDasharray="3 3" />
+              <line x1="505" y1="14" x2="505" y2="34" stroke="#a14224" strokeWidth="1.2" strokeDasharray="3 3" />
+              <circle cx="95" cy="14" r="2.5" fill="#a14224" />
+              <circle cx="300" cy="14" r="2.5" fill="#a14224" />
+              <circle cx="505" cy="14" r="2.5" fill="#a14224" />
             </svg>
 
             <div className="k8s-layer-row">
               <div className="k8s-plane-box">
                 <div className="k8s-plane-title">
                   <span>Control Plane</span>
-                  <span style={{ color: "#22C55E" }}>v1.31 READY</span>
+                  <span style={{ color: "#2f6b45" }}>v1.31 READY</span>
                 </div>
                 <div className="k8s-chips">
                   <span className="k8s-chip k8s-chip--active">kube-apiserver</span>
@@ -437,7 +437,7 @@ const KubernetesCluster = () => {
               <div className="k8s-plane-box">
                 <div className="k8s-plane-title">
                   <span>Networking &amp; Config</span>
-                  <span style={{ color: "#38BDF8" }}>HELM REV 14</span>
+                  <span style={{ color: "#a14224" }}>HELM REV 14</span>
                 </div>
                 <div className="k8s-chips">
                   <span className="k8s-chip k8s-chip--active">Ingress: app.prod</span>
@@ -479,14 +479,14 @@ const KubernetesCluster = () => {
                 className="eng-terminal-body"
                 style={{ flex: 1, whiteSpace: "pre", fontSize: "0.73rem", minHeight: "190px" }}
               >
-                <div style={{ color: "#38BDF8", marginBottom: "0.5rem" }}>
+                <div style={{ color: "#a14224", marginBottom: "0.5rem" }}>
                   $ {activeCmd}
                 </div>
-                <div style={{ color: "#CBD5E1" }}>{terminalOut}</div>
+                <div style={{ color: "#3f3a33" }}>{terminalOut}</div>
               </div>
 
               <form className="k8s-terminal-input-row" onSubmit={handleSubmitCmd}>
-                <span style={{ color: "#22C55E" }}>$</span>
+                <span style={{ color: "#2f6b45" }}>$</span>
                 <input
                   type="text"
                   className="k8s-terminal-input"

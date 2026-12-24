@@ -277,7 +277,7 @@ export default function Projects() {
                       margin: 0,
                       whiteSpace: "pre-wrap",
                       fontSize: "0.74rem",
-                      color: "#CBD5E1",
+                      color: "#3f3a33",
                     }}
                   >
                     {study.snippet}

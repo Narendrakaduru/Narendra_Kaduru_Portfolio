@@ -201,12 +201,12 @@ function RouteFallback() {
     <div
       style={{
         minHeight: "100vh",
-        background: "#080B12",
+        background: "#fffdf8",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         fontFamily: "var(--font-mono)",
-        color: "#38BDF8",
+        color: "#a14224",
         fontSize: "0.85rem",
         letterSpacing: "0.1em",
       }}

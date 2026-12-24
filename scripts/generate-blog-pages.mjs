@@ -54,10 +54,10 @@ function toIsoDate(value) {
 const PRERENDER_STYLES = `
     <style id="seo-prerender-style">
       .seo-prerender{max-width:860px;margin:0 auto;padding:3rem 1.5rem 5rem}
-      .seo-prerender h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 1rem}
-      .seo-prerender h2{font-size:1.35rem;margin:2.2rem 0 .8rem}
+      .seo-prerender h1{font-family:var(--font-display);font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:500;line-height:1.05;letter-spacing:-.025em;margin:0 0 1rem}
+      .seo-prerender h2{font-family:var(--font-display);font-size:1.65rem;font-weight:500;letter-spacing:-.015em;margin:2.2rem 0 .8rem}
       .seo-prerender p,.seo-prerender li{color:var(--text-muted);line-height:1.7}
-      .seo-prerender a{color:var(--accent-blue)}
+      .seo-prerender a{color:var(--accent-rust)}
       .seo-prerender .seo-role{font-weight:600;color:var(--text-primary)}
       .seo-prerender pre{background:var(--bg-terminal);border:1px solid var(--line-hairline);border-radius:6px;padding:1rem;overflow-x:auto}
       .seo-prerender code{font-family:var(--font-mono);font-size:.86em}
@@ -152,7 +152,7 @@ function renderMeta({
   }
 
   tags.push(
-    `<meta name="theme-color" content="#080B12" data-rh="true" />`,
+    `<meta name="theme-color" content="#fbf9f4" data-rh="true" />`,
     `<link rel="sitemap" type="application/xml" href="${escapeHtml(`${SITE_URL}/sitemap.xml`)}" data-rh="true" />`
   );
 

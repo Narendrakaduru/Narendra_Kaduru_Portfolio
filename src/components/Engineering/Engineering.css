@@ -6,9 +6,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.3rem;
   border: 1px solid var(--line-hairline);
-  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
   margin-bottom: 1.5rem;
 }
 
@@ -24,10 +26,12 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 0.45rem 0.75rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--line-hairline);
   background: var(--bg-terminal);
   border-radius: var(--radius-xs);
@@ -46,167 +50,436 @@
 
 .cicd-progress-bar {
   flex: 1;
-  height: 5px;
-  background: rgba(148, 163, 184, 0.14);
+  height: 4px;
+  background: rgba(25, 23, 20, 0.12);
   overflow: hidden;
   border-radius: 1px;
 }
 
 .cicd-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  background: var(--accent-rust);
   transition: width 0.35s ease;
 }
 
 .cicd-progress-fill--failed {
-  background: linear-gradient(90deg, var(--accent-amber), var(--accent-red));
+  background: var(--accent-red);
 }
 
 /* Pipeline Schematic Track */
 .cicd-track-desktop {
   position: relative;
   border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-sm);
   background: var(--bg-terminal);
-  padding: 1.5rem 1.25rem;
+  padding: 1.5rem 1.35rem;
   margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-card);
 }
 
 .cicd-stage-grid {
+  --stage-gap-x: 1.35rem;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1rem 0.85rem;
+  gap: 1.35rem var(--stage-gap-x);
   position: relative;
 }
 
 .cicd-stage-node {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   border: 1px solid var(--line-hairline);
-  background: rgba(13, 17, 27, 0.85);
-  padding: 0.85rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 0.8rem 0.95rem 0.88rem 1.05rem;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    transform 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.cicd-stage-node::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: transparent;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+/* Subtle chevron connectors between consecutive stages in each row. */
+.cicd-stage-node::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc((var(--stage-gap-x) / -2) - 0.22rem);
+  width: 0.42rem;
+  height: 0.42rem;
+  border-top: 1.5px solid var(--line-mid);
+  border-right: 1.5px solid var(--line-mid);
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.cicd-stage-node:nth-child(5n)::after {
+  display: none;
 }
 
 .cicd-stage-node:hover {
-  border-color: var(--line-blue);
-  background: rgba(17, 24, 39, 0.95);
+  border-color: var(--line-rust);
+  background: var(--bg-elevated);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px -16px rgba(25, 23, 20, 0.55);
 }
 
 .cicd-stage-node--running {
-  border-color: var(--accent-blue);
-  background: rgba(56, 189, 248, 0.08);
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+  border-color: var(--accent-rust);
+  background: rgba(161, 66, 36, 0.07);
+}
+
+.cicd-stage-node--running::before {
+  background: var(--accent-rust);
 }
 
 .cicd-stage-node--passed {
-  border-color: rgba(34, 197, 94, 0.45);
-  background: rgba(34, 197, 94, 0.05);
+  border-color: rgba(47, 107, 69, 0.45);
+  background: rgba(47, 107, 69, 0.05);
+}
+
+.cicd-stage-node--passed::before {
+  background: var(--accent-green);
 }
 
 .cicd-stage-node--failed {
-  border-color: rgba(239, 68, 68, 0.65);
-  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(165, 42, 31, 0.65);
+  background: rgba(165, 42, 31, 0.07);
+}
+
+.cicd-stage-node--failed::before {
+  background: var(--accent-red);
 }
 
 .cicd-stage-node--selected {
-  outline: 1px dashed rgba(56, 189, 248, 0.55);
-  outline-offset: 2px;
+  border-color: var(--accent-rust);
+  box-shadow:
+    0 0 0 1px var(--accent-rust),
+    0 10px 20px -18px rgba(25, 23, 20, 0.45);
 }
 
 .cicd-stage-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  margin-bottom: 0.45rem;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .cicd-stage-num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.32rem;
+}
+
+.cicd-stage-num-label {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--text-dim);
 }
 
-.cicd-stage-status {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.cicd-stage-num-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
-.cicd-stage-status--idle { color: var(--text-dim); }
-.cicd-stage-status--running { color: var(--accent-blue); }
-.cicd-stage-status--passed { color: var(--accent-green); }
-.cicd-stage-status--failed { color: var(--accent-red); }
+.cicd-stage-node--selected .cicd-stage-num-value {
+  color: var(--accent-rust);
+}
+
+.cicd-stage-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cicd-stage-status::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+.cicd-stage-status--idle {
+  color: var(--text-dim);
+}
+
+.cicd-stage-status--idle::before {
+  opacity: 0.55;
+}
+
+.cicd-stage-status--running {
+  color: var(--accent-rust);
+}
+
+.cicd-stage-status--running::before {
+  box-shadow: 0 0 0 3px rgba(161, 66, 36, 0.16);
+}
+
+.cicd-stage-status--passed {
+  color: var(--accent-green);
+}
+
+.cicd-stage-status--failed {
+  color: var(--accent-red);
+}
 
 .cicd-stage-title {
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  margin: 0 0 0.2rem;
+  margin: 0.35rem 0 0.35rem;
 }
 
 .cicd-stage-tools {
+  margin-top: auto;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.63rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
   color: var(--text-muted);
 }
 
 /* Split Lower Area: Terminal Logs + Stage Inspector */
 .cicd-console-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.15rem;
   align-items: stretch;
+}
+
+.cicd-console-grid .eng-terminal {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-terminal);
+  border-color: var(--line-hairline);
+}
+
+.cicd-console-grid .eng-terminal-bar {
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--line-hairline);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
 }
 
 .cicd-log-stream {
   height: 300px;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  padding: 1rem 1.1rem;
+  padding: 0.95rem 1.05rem 1.05rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.65;
+  font-size: 0.75rem;
+  line-height: 1.72;
+  background:
+    linear-gradient(90deg, rgba(25, 23, 20, 0.035) 1px, transparent 1px) 0 0 / 1.35rem 100%,
+    var(--bg-elevated);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-mid) transparent;
+}
+
+.cicd-log-stream::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cicd-log-stream::-webkit-scrollbar-thumb {
+  background: var(--line-mid);
+  border-radius: 999px;
 }
 
 .cicd-log-line {
-  display: flex;
-  gap: 0.65rem;
-  margin-bottom: 0.2rem;
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.1rem 0;
 }
 
 .cicd-log-time {
   color: var(--text-dim);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
-.cicd-log-level--info { color: var(--accent-blue); }
-.cicd-log-level--pass { color: var(--accent-green); }
-.cicd-log-level--warn { color: var(--accent-amber); }
-.cicd-log-level--err { color: var(--accent-red); }
+.cicd-log-line > span:last-child {
+  overflow-wrap: anywhere;
+}
+
+.cicd-log-level--info {
+  color: var(--accent-rust);
+}
+.cicd-log-level--pass {
+  color: var(--accent-green);
+}
+.cicd-log-level--warn {
+  color: var(--accent-amber);
+}
+.cicd-log-level--err {
+  color: var(--accent-red);
+}
 
 .cicd-inspector {
+  position: relative;
   border: 1px solid var(--line-hairline);
-  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow: hidden;
+}
+
+.cicd-inspector::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--accent-rust);
+}
+
+.cicd-inspector .eng-terminal-bar {
+  padding: 0.88rem 1.15rem 0.88rem 1.25rem;
+  background: transparent;
+  border-bottom: 1px solid var(--line-hairline);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+}
+
+.cicd-inspector-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.cicd-inspector-status::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cicd-inspector-status--idle {
+  color: var(--text-dim);
+}
+
+.cicd-inspector-status--running {
+  color: var(--accent-rust);
+}
+
+.cicd-inspector-status--passed {
+  color: var(--accent-green);
+}
+
+.cicd-inspector-status--failed {
+  color: var(--accent-red);
 }
 
 .cicd-inspector-body {
-  padding: 1.15rem;
+  padding: 1.25rem 1.2rem 1.35rem 1.3rem;
+}
+
+.cicd-inspector-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.cicd-inspector-summary {
+  margin: 0 0 1.15rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 .cicd-inspector-row {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 0.9fr) minmax(0, 1.3fr);
+  align-items: baseline;
   gap: 0.75rem;
-  padding: 0.55rem 0;
+  padding: 0.62rem 0;
   border-bottom: 1px solid var(--line-hairline);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.68rem;
+  line-height: 1.45;
 }
 
 .cicd-inspector-row:last-child {
   border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cicd-inspector-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.cicd-inspector-value {
+  text-align: right;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.cicd-inspector-value--artifact {
+  color: var(--accent-rust);
+}
+
+.cicd-inspector-note {
+  padding: 0.85rem 1.15rem 0.9rem 1.3rem;
+  border-top: 1px solid var(--line-hairline);
+  background: var(--bg-terminal);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  line-height: 1.55;
+  color: var(--text-dim);
 }
 
 .cicd-final-banner {
@@ -214,22 +487,24 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--line-green);
-  background: rgba(34, 197, 94, 0.06);
+  border-radius: var(--radius-sm);
+  background: rgba(47, 107, 69, 0.06);
+  overflow: hidden;
 }
 
 .cicd-final-banner--failed {
-  border-color: rgba(239, 68, 68, 0.55);
-  background: rgba(239, 68, 68, 0.07);
+  border-color: rgba(165, 42, 31, 0.55);
+  background: rgba(165, 42, 31, 0.07);
 }
 
 .cicd-final-cell {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1rem;
   border-right: 1px solid var(--line-hairline);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--accent-green);
@@ -253,7 +528,10 @@
 
 .sec-pipeline {
   border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .sec-stage-row {
@@ -261,7 +539,7 @@
   grid-template-columns: 48px 1fr auto;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.2rem;
+  padding: 1.05rem 1.25rem;
   border-bottom: 1px solid var(--line-hairline);
   transition: background-color 0.25s ease;
 }
@@ -271,20 +549,20 @@
 }
 
 .sec-stage-row--scanning {
-  background: rgba(56, 189, 248, 0.07);
+  background: rgba(161, 66, 36, 0.06);
 }
 
 .sec-stage-row--blocked {
-  background: rgba(239, 68, 68, 0.08);
+  background: rgba(165, 42, 31, 0.07);
 }
 
 .sec-stage-row--passed {
-  background: rgba(34, 197, 94, 0.04);
+  background: rgba(47, 107, 69, 0.045);
 }
 
 .sec-stage-idx {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: var(--text-dim);
 }
 
@@ -297,14 +575,16 @@
 
 .sec-stage-tool {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
 }
 
 .sec-gate-panel {
   border: 1px solid var(--line-hairline);
-  background: var(--bg-surface);
-  padding: 1.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem;
 }
 
 .sec-gate-status {
@@ -313,18 +593,19 @@
   gap: 0.85rem;
   padding: 1rem;
   border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-xs);
   background: var(--bg-terminal);
   margin-bottom: 1.25rem;
 }
 
 .sec-gate-status--blocked {
-  border-color: rgba(239, 68, 68, 0.6);
-  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(165, 42, 31, 0.6);
+  background: rgba(165, 42, 31, 0.07);
 }
 
 .sec-gate-status--approved {
-  border-color: rgba(34, 197, 94, 0.5);
-  background: rgba(34, 197, 94, 0.07);
+  border-color: rgba(47, 107, 69, 0.5);
+  background: rgba(47, 107, 69, 0.06);
 }
 
 .sec-severity-grid {
@@ -336,8 +617,9 @@
 
 .sec-severity-cell {
   border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-xs);
   background: var(--bg-terminal);
-  padding: 0.7rem 0.65rem;
+  padding: 0.75rem 0.65rem;
   text-align: center;
   font-family: var(--font-mono);
 }
@@ -349,15 +631,13 @@
 }
 
 .sec-severity-label {
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text-dim);
 }
 
 @media (max-width: 1024px) {
-  .cicd-stage-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .cicd-console-grid,
   .sec-layout {
     grid-template-columns: 1fr;
@@ -367,9 +647,112 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 960px) {
   .cicd-stage-grid {
-    grid-template-columns: 1fr;
+    --stage-gap-x: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cicd-stage-node::after {
+    display: none;
+  }
+  .cicd-stage-node:nth-child(odd)::after {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .cicd-track-desktop {
+    padding: 0.85rem 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+  .cicd-stage-grid {
+    --stage-gap-x: 0.8rem;
+    gap: 0.8rem var(--stage-gap-x);
+  }
+  .cicd-stage-node {
+    padding: 0.65rem 0.62rem 0.7rem 0.78rem;
+  }
+  .cicd-stage-node::after {
+    right: calc((var(--stage-gap-x) / -2) - 0.17rem);
+    width: 0.34rem;
+    height: 0.34rem;
+    border-width: 1px;
+  }
+  .cicd-stage-top {
+    gap: 0.25rem;
+    margin-bottom: 0.35rem;
+  }
+  .cicd-stage-num {
+    gap: 0.2rem;
+  }
+  .cicd-stage-num-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+  .cicd-stage-num-value {
+    font-size: 1.15rem;
+  }
+  .cicd-stage-status {
+    gap: 0.25rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+  .cicd-stage-status::before {
+    width: 4px;
+    height: 4px;
+  }
+  .cicd-stage-title {
+    margin: 0.25rem 0;
+    font-size: 0.98rem;
+  }
+  .cicd-stage-tools {
+    font-size: 0.58rem;
+    line-height: 1.4;
+  }
+  .cicd-console-grid {
+    gap: 0.9rem;
+  }
+  .cicd-console-grid .eng-terminal-bar {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.07em;
+  }
+  .cicd-log-stream {
+    height: 240px;
+    padding: 0.8rem 0.8rem 0.9rem;
+    font-size: 0.68rem;
+    line-height: 1.65;
+  }
+  .cicd-log-line {
+    grid-template-columns: 3.7rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .cicd-log-time {
+    font-size: 0.6rem;
+  }
+  .cicd-inspector .eng-terminal-bar {
+    padding: 0.75rem 0.85rem 0.75rem 1rem;
+    font-size: 0.56rem;
+  }
+  .cicd-inspector-body {
+    padding: 1rem 0.85rem 1.1rem 1rem;
+  }
+  .cicd-inspector-title {
+    font-size: 1.3rem;
+  }
+  .cicd-inspector-row {
+    grid-template-columns: minmax(5.8rem, 0.9fr) minmax(0, 1.25fr);
+    gap: 0.5rem;
+    font-size: 0.62rem;
+    padding: 0.55rem 0;
+  }
+  .cicd-inspector-label {
+    font-size: 0.53rem;
+    letter-spacing: 0.07em;
+  }
+  .cicd-inspector-note {
+    padding: 0.75rem 0.85rem 0.8rem 1rem;
+    font-size: 0.58rem;
   }
   .cicd-final-banner {
     grid-template-columns: 1fr;
@@ -386,13 +769,22 @@
   }
 }
 
+@media (max-width: 340px) {
+  .cicd-stage-grid {
+    grid-template-columns: 1fr;
+  }
+  .cicd-stage-node:nth-child(n)::after {
+    display: none;
+  }
+}
+
 /* Short viewports: compress the DevSecOps and Kubernetes demos to one
    screen, scoped by section id so the other engineering sections keep
    their spacing. */
 @media (max-height: 1120px) and (min-width: 1081px) {
   #devsecops,
   #kubernetes {
-    padding: 4.25rem 0 2.5rem;
+    padding-bottom: 2.5rem;
   }
   #devsecops .eng-section-header,
   #kubernetes .eng-section-header {
@@ -459,7 +851,7 @@
 @media (max-height: 950px) and (min-width: 1081px) {
   #devsecops,
   #kubernetes {
-    padding: 3.25rem 0 1.75rem;
+    padding-bottom: 1.75rem;
   }
   #devsecops .eng-section-header,
   #kubernetes .eng-section-header {
@@ -558,7 +950,7 @@
   #gitops,
   #automation,
   #observability {
-    padding: 4.25rem 0 2.5rem;
+    padding-bottom: 2.5rem;
   }
   #engineering .eng-section-header,
   #gitops .eng-section-header,
@@ -594,7 +986,7 @@
   #gitops,
   #automation,
   #observability {
-    padding: 3.25rem 0 1.75rem;
+    padding-bottom: 1.75rem;
   }
   #engineering .eng-section-header,
   #gitops .eng-section-header,
@@ -646,10 +1038,6 @@
 }
 
 @media (max-height: 800px) and (min-width: 1081px) {
-  #engineering .cicd-inspector {
-    max-height: 200px;
-    overflow-y: auto;
-  }
   #engineering .cicd-controls-bar,
   #gitops .cicd-controls-bar,
   #automation .cicd-controls-bar,

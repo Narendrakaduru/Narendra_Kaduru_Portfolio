@@ -60,7 +60,7 @@ const BlogSection = () => {
               </div>
 
               <div className="journal-read-time">
-                <BookOpen size={14} color="#38BDF8" aria-hidden="true" />
+                <BookOpen size={14} color="#a14224" aria-hidden="true" />
                 <span>{blog.read_time} min read</span>
               </div>
 

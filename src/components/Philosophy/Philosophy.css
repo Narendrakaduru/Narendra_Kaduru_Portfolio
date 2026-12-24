@@ -1,12 +1,9 @@
 .philosophy-section {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 60% 45% at 85% 25%, rgba(56, 189, 248, 0.06), transparent 70%),
-    radial-gradient(ellipse 45% 45% at 10% 80%, rgba(139, 92, 246, 0.05), transparent 70%),
-    var(--bg-surface);
+  background: var(--bg-surface);
   border-top: 1px solid var(--line-hairline);
-  padding: 6.5rem 0 5.5rem;
+  padding: var(--section-pad-top) 0 6rem;
 }
 
 .philosophy-top-grid {
@@ -14,45 +11,45 @@
   grid-template-columns: minmax(0, 1.3fr) auto;
   gap: 2rem;
   align-items: end;
-  margin-bottom: 3rem;
+  margin-bottom: 3.25rem;
 }
 
 .philosophy-lead {
   max-width: 860px;
-  font-size: clamp(1.6rem, 3.1vw, 2.65rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
   margin: 0;
 }
 
 .philosophy-lead-em {
-  background: linear-gradient(95deg, var(--accent-blue) 0%, #7dd3fc 50%, var(--accent-purple) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-rust);
 }
 
 .philosophy-counter-wrap {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.45rem;
+  gap: 0.5rem;
   font-family: var(--font-mono);
 }
 
 .philosophy-counter {
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--text-primary);
 }
 
 .philosophy-counter span {
   color: var(--text-dim);
   font-weight: 400;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
 }
 
 .philosophy-cycle-btn {
@@ -60,19 +57,22 @@
   align-items: center;
   gap: 0.4rem;
   background: transparent;
-  border: 1px solid var(--line-hairline);
+  border: 1px solid var(--line-mid);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 0.28rem 0.65rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.65rem;
   border-radius: var(--radius-xs);
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .philosophy-cycle-btn:hover {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
+  border-color: var(--accent-rust);
+  color: var(--accent-rust);
+  background: rgba(161, 66, 36, 0.05);
 }
 
 /* ===================== HORIZONTAL SIGNAL RAIL ===================== */
@@ -83,8 +83,9 @@
 
 .philosophy-rail-svg {
   width: 100%;
-  height: 28px;
+  height: 26px;
   display: block;
+  opacity: 0.85;
 }
 
 .philosophy-rail-tabs {
@@ -100,13 +101,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1rem;
   background: transparent;
   border: none;
   border-right: 1px solid var(--line-hairline);
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-align: left;
   cursor: pointer;
   transition: color 0.22s ease, background-color 0.22s ease;
@@ -118,12 +121,12 @@
 
 .philosophy-rail-tab:hover {
   color: var(--text-primary);
-  background: rgba(56, 189, 248, 0.03);
+  background: rgba(255, 253, 248, 0.5);
 }
 
 .philosophy-rail-tab--active {
-  color: var(--accent-blue);
-  background: rgba(56, 189, 248, 0.06);
+  color: var(--accent-rust);
+  background: rgba(255, 253, 248, 0.7);
 }
 
 .philosophy-rail-tab--active::before {
@@ -133,14 +136,14 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  background: var(--accent-rust);
 }
 
 /* ===================== EDITORIAL SPLIT STAGE ===================== */
 .philosophy-stage {
   display: grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.95fr);
-  gap: 2.5rem;
+  gap: 3rem;
   align-items: stretch;
 }
 
@@ -158,7 +161,7 @@
   grid-template-columns: 38px minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.9rem;
-  padding: 1.15rem 0.75rem 1.15rem 1rem;
+  padding: 1.2rem 0.85rem 1.2rem 1rem;
   border-bottom: 1px solid var(--line-hairline);
   background: transparent;
   border-left: none;
@@ -173,7 +176,7 @@
 
 .philosophy-row:hover,
 .philosophy-row--active {
-  background: rgba(56, 189, 248, 0.035);
+  background: rgba(255, 253, 248, 0.55);
 }
 
 .philosophy-row-bar {
@@ -181,8 +184,8 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+  width: 3px;
+  background: var(--accent-rust);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -194,14 +197,14 @@
 
 .philosophy-index {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   color: var(--text-dim);
   transition: color 0.2s ease;
 }
 
 .philosophy-row--active .philosophy-index {
-  color: var(--accent-blue);
+  color: var(--accent-rust);
 }
 
 .philosophy-phrase-mask {
@@ -211,17 +214,18 @@
 }
 
 .philosophy-phrase {
-  font-size: clamp(1.35rem, 2.35vw, 2.25rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.16;
-  color: #64748b;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.45vw, 2.35rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: #756c60;
   margin: 0;
-  transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.25s ease;
 }
 
 .philosophy-row:hover .philosophy-phrase {
-  color: #cbd5e1;
+  color: #3f3a33;
 }
 
 .philosophy-row--active .philosophy-phrase {
@@ -231,8 +235,9 @@
 
 .philosophy-tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.64rem;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-dim);
   white-space: nowrap;
   transition: color 0.2s ease;
@@ -245,11 +250,11 @@
 /* ===================== RIGHT EDITORIAL INSPECTOR ===================== */
 .philosophy-spotlight {
   border-left: 1px solid var(--line-hairline);
-  padding-left: 2.25rem;
+  padding-left: 2.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.35rem;
   min-width: 0;
 }
 
@@ -258,16 +263,20 @@
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--accent-blue);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-rust);
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--line-hairline);
 }
 
 .philosophy-diagram-box {
   border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
+  background: var(--bg-elevated);
   padding: 1rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
 }
 
 .philosophy-diagram-svg {
@@ -283,16 +292,18 @@
 }
 
 .philosophy-detail-title {
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 500;
   letter-spacing: -0.02em;
+  line-height: 1.15;
   color: var(--text-primary);
   margin: 0 0 0.6rem;
 }
 
 .philosophy-detail-copy {
-  font-size: 0.96rem;
-  line-height: 1.7;
+  font-size: 0.95rem;
+  line-height: 1.72;
   color: var(--text-muted);
   margin: 0 0 1.25rem;
 }
@@ -302,9 +313,9 @@
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 1rem;
-  border-top: 1px dashed var(--line-hairline);
+  border-top: 1px solid var(--line-hairline);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
 }
 
 .philosophy-practice-item {
@@ -316,6 +327,9 @@
 
 .philosophy-practice-item span:first-child {
   color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.64rem;
 }
 
 .philosophy-practice-item span:last-child {
@@ -327,9 +341,9 @@
 .philosophy-marquee-strip {
   margin-top: 3.5rem;
   overflow: hidden;
-  border-top: 1px dashed var(--line-hairline);
-  border-bottom: 1px dashed var(--line-hairline);
-  padding: 0.9rem 0;
+  border-top: 1px solid var(--line-hairline);
+  border-bottom: 1px solid var(--line-hairline);
+  padding: 0.95rem 0;
 }
 
 .philosophy-marquee-inner {
@@ -337,8 +351,9 @@
   gap: 2.5rem;
   width: max-content;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--text-dim);
   white-space: nowrap;
 }
@@ -359,7 +374,7 @@
 
 @media (max-width: 767px) {
   .philosophy-section {
-    padding: 4.5rem 0;
+    padding-bottom: 4.75rem;
   }
   .philosophy-top-grid {
     grid-template-columns: 1fr;
@@ -377,7 +392,7 @@
     border-bottom: 1px solid var(--line-hairline);
   }
   .philosophy-row {
-    grid-template-columns: 38px 1fr;
+    grid-template-columns: 34px 1fr;
     gap: 0.5rem 0.75rem;
     padding: 1.15rem 0.25rem;
   }
@@ -387,10 +402,10 @@
 }
 
 /* Short viewports: compress the section so it fits one screen, matching the
-   hero treatment. */
+   hero treatment. Keep enough top padding for the fixed 64px navbar. */
 @media (max-height: 1120px) and (min-width: 1025px) {
   .philosophy-section {
-    padding: 4.25rem 0 2.5rem;
+    padding-bottom: 2.5rem;
   }
   .philosophy-top-grid {
     margin-bottom: 1.75rem;
@@ -408,24 +423,24 @@
     padding: 0.7rem;
   }
   .philosophy-detail-title {
-    font-size: 1.2rem;
+    font-size: 1.35rem;
   }
   .philosophy-detail-copy {
     font-size: 0.88rem;
-    line-height: 1.5;
+    line-height: 1.55;
     margin-bottom: 0.8rem;
   }
 }
 
 @media (max-height: 950px) and (min-width: 1025px) {
   .philosophy-section {
-    padding: 3.25rem 0 1.75rem;
+    padding-bottom: 1.75rem;
   }
   .philosophy-top-grid {
     margin-bottom: 1rem;
   }
   .philosophy-lead {
-    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
   }
   .philosophy-rail {
     margin-bottom: 1rem;
@@ -446,4 +461,3 @@
     overflow: hidden;
   }
 }
-

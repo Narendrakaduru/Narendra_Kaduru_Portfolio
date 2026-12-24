@@ -239,14 +239,13 @@ const GitOpsWorkflow = () => {
 
   const packetX = GITOPS_STEPS[stepIdx]?.x ?? 630;
   const lineColor =
-    phase === "drift" ? "#F59E0B" : phase === "syncing" ? "#38BDF8" : "#22C55E";
+    phase === "drift" ? "#85510f" : phase === "syncing" ? "#a14224" : "#2f6b45";
 
   return (
     <section
       className="eng-section eng-section--surface"
       id="gitops"
       aria-labelledby="gitops-heading"
-      style={{ paddingTop: "4.5rem", paddingBottom: "4.5rem" }}
     >
       <div className="eng-shell">
         <div className="eng-section-header" style={{ marginBottom: "1.75rem" }}>
@@ -311,7 +310,7 @@ const GitOpsWorkflow = () => {
               </strong>
             </span>
             <span>
-              HEALTH: <strong style={{ color: "#22C55E" }}>HEALTHY</strong>
+              HEALTH: <strong style={{ color: "#2f6b45" }}>HEALTHY</strong>
             </span>
           </div>
         </div>
@@ -333,7 +332,7 @@ const GitOpsWorkflow = () => {
                     y1="38"
                     x2="630"
                     y2="38"
-                    stroke="rgba(148,163,184,0.18)"
+                    stroke="rgba(25,23,20,0.18)"
                     strokeWidth="2"
                     strokeDasharray="4 4"
                   />
@@ -350,7 +349,7 @@ const GitOpsWorkflow = () => {
                   <path
                     d="M 630 52 C 630 84, 450 84, 450 52"
                     fill="none"
-                    stroke={phase === "drift" ? "#F59E0B" : "rgba(56, 189, 248, 0.4)"}
+                    stroke={phase === "drift" ? "#85510f" : "rgba(161,66,36, 0.4)"}
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                   />
@@ -358,7 +357,7 @@ const GitOpsWorkflow = () => {
                     x="540"
                     y="89"
                     textAnchor="middle"
-                    fill={phase === "drift" ? "#F59E0B" : "var(--text-dim)"}
+                    fill={phase === "drift" ? "#85510f" : "var(--text-dim)"}
                     fontSize="8.2"
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -369,7 +368,7 @@ const GitOpsWorkflow = () => {
                     transform={`translate(${packetX}, 38)`}
                     style={{ transition: "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)" }}
                   >
-                    <circle r="10" fill={phase === "drift" ? "rgba(245,158,11,0.16)" : "rgba(56,189,248,0.16)"} />
+                    <circle r="10" fill={phase === "drift" ? "rgba(133,81,15,0.16)" : "rgba(161,66,36,0.16)"} />
                     <circle r="4" fill={lineColor} />
                   </g>
 
@@ -384,15 +383,15 @@ const GitOpsWorkflow = () => {
                           width="112"
                           height="40"
                           rx="3"
-                          fill="#090D16"
-                          stroke={active ? lineColor : reached ? "#22C55E" : "rgba(148,163,184,0.28)"}
+                          fill="#fffdf8"
+                          stroke={active ? lineColor : reached ? "#2f6b45" : "rgba(25,23,20,0.28)"}
                           strokeWidth={active ? "1.6" : "1.1"}
                         />
                         <text
                           x="0"
                           y="-3"
                           textAnchor="middle"
-                          fill="#F1F5F9"
+                          fill="#191714"
                           fontSize="10.2"
                           fontWeight="600"
                           fontFamily="Inter, sans-serif"
@@ -403,7 +402,7 @@ const GitOpsWorkflow = () => {
                           x="0"
                           y="11"
                           textAnchor="middle"
-                          fill={active ? lineColor : reached ? "#22C55E" : "#94A3B8"}
+                          fill={active ? lineColor : reached ? "#2f6b45" : "#6b645a"}
                           fontSize="8"
                           fontFamily="JetBrains Mono, monospace"
                         >
@@ -440,14 +439,14 @@ const GitOpsWorkflow = () => {
                         }}
                       >
                         <span>0{idx + 1}</span>
-                        <span style={{ color: isCurrent ? lineColor : isDone ? "#22C55E" : "var(--text-dim)" }}>
+                        <span style={{ color: isCurrent ? lineColor : isDone ? "#2f6b45" : "var(--text-dim)" }}>
                           {isCurrent ? (phase === "drift" ? "DRIFT" : "SYNCING") : isDone ? "SYNCED" : "WAIT"}
                         </span>
                       </div>
-                      <div style={{ fontSize: "0.86rem", fontWeight: 600, color: "#F1F5F9" }}>
+                      <div style={{ fontSize: "0.86rem", fontWeight: 600, color: "#191714" }}>
                         {node.title}
                       </div>
-                      <div style={{ fontSize: "0.74rem", color: "#94A3B8" }}>{node.detail}</div>
+                      <div style={{ fontSize: "0.74rem", color: "#6b645a" }}>{node.detail}</div>
                     </div>
                   );
                 })}
@@ -456,7 +455,7 @@ const GitOpsWorkflow = () => {
               <div className="gitops-resources-strip">
                 {K8S_RESOURCES.map((res) => (
                   <div className="gitops-resource-cell" key={res.name}>
-                    <span style={{ color: "#CBD5E1", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    <span style={{ color: "#3f3a33", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       <span style={{ color: "var(--text-dim)" }}>{res.kind}/</span>
                       {res.name}
                     </span>
@@ -464,10 +463,10 @@ const GitOpsWorkflow = () => {
                       style={{
                         color:
                           phase === "synced"
-                            ? "#22C55E"
+                            ? "#2f6b45"
                             : phase === "drift" && res.kind === "Deployment"
-                            ? "#F59E0B"
-                            : "#38BDF8",
+                            ? "#85510f"
+                            : "#a14224",
                         flexShrink: 0,
                       }}
                     >
@@ -492,41 +491,41 @@ const GitOpsWorkflow = () => {
               </div>
               <div className="gitops-diff-grid">
                 <div className="gitops-diff-col">
-                  <div style={{ color: "#94A3B8", marginBottom: "0.35rem", fontSize: "0.66rem" }}>
+                  <div style={{ color: "#6b645a", marginBottom: "0.35rem", fontSize: "0.66rem" }}>
                     LIVE CLUSTER STATE
                   </div>
                   <div style={{ color: "var(--text-dim)" }}>
                     replicaCount:{" "}
-                    <span style={{ color: liveState.replicas !== targetVersion.replicas ? "#F59E0B" : "#CBD5E1" }}>
+                    <span style={{ color: liveState.replicas !== targetVersion.replicas ? "#85510f" : "#3f3a33" }}>
                       {liveState.replicas}
                     </span>
                   </div>
                   <div style={{ color: "var(--text-dim)" }}>
                     image.tag:{" "}
-                    <span style={{ color: liveState.tag !== targetVersion.tag ? "#EF4444" : "#CBD5E1" }}>
+                    <span style={{ color: liveState.tag !== targetVersion.tag ? "#a52a1f" : "#3f3a33" }}>
                       &quot;{liveState.tag}&quot;
                     </span>
                   </div>
                   <div style={{ color: "var(--text-dim)" }}>
                     syncStatus:{" "}
-                    <span style={{ color: liveState.status === "Synced" ? "#22C55E" : "#F59E0B" }}>
+                    <span style={{ color: liveState.status === "Synced" ? "#2f6b45" : "#85510f" }}>
                       {liveState.status}
                     </span>
                   </div>
                 </div>
 
                 <div className="gitops-diff-col">
-                  <div style={{ color: "#94A3B8", marginBottom: "0.35rem", fontSize: "0.66rem" }}>
+                  <div style={{ color: "#6b645a", marginBottom: "0.35rem", fontSize: "0.66rem" }}>
                     GIT HEAD ({targetVersion.rev})
                   </div>
-                  <div style={{ color: "#CBD5E1" }}>
-                    replicaCount: <span style={{ color: "#22C55E" }}>{targetVersion.replicas}</span>
+                  <div style={{ color: "#3f3a33" }}>
+                    replicaCount: <span style={{ color: "#2f6b45" }}>{targetVersion.replicas}</span>
                   </div>
-                  <div style={{ color: "#CBD5E1" }}>
-                    image.tag: <span style={{ color: "#22C55E" }}>&quot;{targetVersion.tag}&quot;</span>
+                  <div style={{ color: "#3f3a33" }}>
+                    image.tag: <span style={{ color: "#2f6b45" }}>&quot;{targetVersion.tag}&quot;</span>
                   </div>
-                  <div style={{ color: "#CBD5E1" }}>
-                    desiredState: <span style={{ color: "#22C55E" }}>Synced · Healthy</span>
+                  <div style={{ color: "#3f3a33" }}>
+                    desiredState: <span style={{ color: "#2f6b45" }}>Synced · Healthy</span>
                   </div>
                 </div>
               </div>
@@ -554,7 +553,7 @@ const GitOpsWorkflow = () => {
             </div>
 
             <div ref={logContainerRef} className="eng-terminal-body gitops-log-body">
-              <div style={{ color: "#38BDF8", marginBottom: "0.55rem" }}>
+              <div style={{ color: "#a14224", marginBottom: "0.55rem" }}>
                 $ {activeCmd}
               </div>
               {logs.map((line, i) => (
@@ -567,17 +566,17 @@ const GitOpsWorkflow = () => {
                       line.includes("Ready") ||
                       line.includes("Active") ||
                       line.startsWith("+")
-                        ? "#22C55E"
+                        ? "#2f6b45"
                         : line.includes("OutOfSync") ||
                           line.includes("DRIFT") ||
                           line.includes("Drift") ||
                           line.includes("Rollback")
-                        ? "#F59E0B"
+                        ? "#85510f"
                         : line.startsWith("-")
-                        ? "#EF4444"
+                        ? "#a52a1f"
                         : line.includes("[HELM]") || line.includes("[GIT]")
-                        ? "#94A3B8"
-                        : "#CBD5E1",
+                        ? "#6b645a"
+                        : "#3f3a33",
                     marginBottom: "0.26rem",
                     whiteSpace: "pre-wrap",
                   }}

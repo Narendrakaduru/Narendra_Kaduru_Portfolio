@@ -31,8 +31,8 @@ const NETWORKS = [
     id: "x",
     label: "X (Twitter)",
     icon: "bi-twitter-x",
-    accent: "#E7E9EA",
-    glow: "rgba(231, 233, 234, 0.12)",
+    accent: "#191714",
+    glow: "rgba(25,23,20, 0.10)",
     build: (url, title) =>
       `https://x.com/intent/post?text=${encodeURIComponent(
         title
@@ -82,8 +82,8 @@ const NETWORKS = [
     id: "email",
     label: "Email",
     icon: "bi-envelope",
-    accent: "#F59E0B",
-    glow: "rgba(245, 158, 11, 0.14)",
+    accent: "#85510f",
+    glow: "rgba(133,81,15, 0.14)",
     build: (url, title, description) =>
       `mailto:?subject=${encodeURIComponent(
         title

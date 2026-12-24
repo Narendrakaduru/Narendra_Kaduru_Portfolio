@@ -76,7 +76,7 @@ const Seo = ({
         </>
       )}
 
-      <meta name="theme-color" content="#080B12" />
+      <meta name="theme-color" content="#fbf9f4" />
       <link rel="sitemap" type="application/xml" href={`${SITE_URL}/sitemap.xml`} />
     </Helmet>
   );

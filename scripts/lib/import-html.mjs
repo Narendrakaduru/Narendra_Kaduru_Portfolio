@@ -13,12 +13,62 @@ import remarkGfm from "remark-gfm";
  *   stray line breaks inside paragraphs;
  * - raw newlines outside <pre> are collapsed to spaces: importers treat them as
  *   paragraph breaks;
- * - fenced code blocks are passed through untouched, newlines and all;
+ * - code blocks are written in Medium's own <pre> shape: bare <pre> with <br>
+ *   line breaks (Medium flattens <pre><code> to a single line), figure spaces
+ *   for indentation and alignment, a word joiner before each expanded tab, and
+ *   &nbsp; for empty lines so the block is not split in two;
  * - root-relative links/images become absolute so they resolve from any host.
  */
 
 const PRE_BLOCK = /(<pre[\s\S]*?<\/pre>)/gi;
-const SITE_ORIGIN = /^https?:\/\//i;
+const CODE_BLOCK =
+  /<pre><code(?: class="language-[^"]*")?>([\s\S]*?)<\/code><\/pre>/g;
+const FIGURE_SPACE = "\u2007";
+const WORD_JOINER = "\u2060";
+const HTML_ENTITIES = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#x27;": "'",
+  "&#39;": "'",
+  "&nbsp;": "\u00a0",
+};
+
+function decodeHtmlEntities(value) {
+  return value.replace(
+    /&(?:amp|lt|gt|quot|#x27|#39|nbsp);/g,
+    (entity) => HTML_ENTITIES[entity]
+  );
+}
+
+function escapeCodeHtml(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/**
+ * Medium's importer keeps code blocks whole only in this shape. Collapsible
+ * spaces become figure spaces so runs of indentation and aligned comments
+ * survive, tabs become a word joiner plus four figure spaces, and empty lines
+ * become &nbsp; so they do not split the block. No trailing <br>.
+ */
+export function toMediumPreBlock(code) {
+  const lines = String(code ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\n+$/, "")
+    .split("\n");
+
+  const body = lines
+    .map((line) => {
+      if (line === "") return "&nbsp;";
+      return escapeCodeHtml(line)
+        .replace(/\t/g, `${WORD_JOINER}${FIGURE_SPACE.repeat(4)}`)
+        .replace(/ /g, FIGURE_SPACE);
+    })
+    .join("<br>");
+
+  return `<pre>${body}</pre>`;
+}
 
 export function normalizeMarkdown(markdown) {
   const lines = String(markdown ?? "")
@@ -80,7 +130,8 @@ export function cleanImportHtml(html, { siteUrl } = {}) {
     .join("")
     .trim();
 
-  return absolutizeHtml(cleaned, siteUrl);
+  // Medium leaves an empty code box when whitespace follows a closing </pre>.
+  return absolutizeHtml(cleaned, siteUrl).replace(/<\/pre>\s+(?=<)/g, "</pre>");
 }
 
 export function renderImportableMarkdown(markdown, { siteUrl } = {}) {
@@ -93,7 +144,7 @@ export function renderImportableMarkdown(markdown, { siteUrl } = {}) {
       { remarkPlugins: [remarkGfm] },
       normalized
     )
-  );
+  ).replace(CODE_BLOCK, (_, code) => toMediumPreBlock(decodeHtmlEntities(code)));
 
   return cleanImportHtml(html, { siteUrl });
 }
