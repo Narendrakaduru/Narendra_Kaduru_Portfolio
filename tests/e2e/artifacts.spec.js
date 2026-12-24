@@ -45,6 +45,27 @@ test.describe("generated deployment artifacts", () => {
     expect(html).toContain("Page not found");
   });
 
+  test("home critical path avoids third-party fonts and heavy 3D/animation chunks", async ({
+    request,
+  }) => {
+    const response = await request.get("/");
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+
+    expect(html).not.toContain("fonts.googleapis.com");
+    expect(html).toContain('href="/fonts/inter.woff2"');
+    expect(html).not.toMatch(
+      /rel="modulepreload"[^>]*href="\/assets\/(three|motion)-/
+    );
+
+    const entry = html.match(
+      /<script type="module" crossorigin src="(\/assets\/[^"]+\.js)"/
+    )?.[1];
+    expect(entry, "home should ship a module entry").toBeTruthy();
+    const js = await (await request.get(entry)).text();
+    expect(js).not.toMatch(/from"\.\/(three|motion)-/);
+  });
+
   test("redirects map clean URLs to static files without an SPA catch-all", async ({
     request,
   }) => {

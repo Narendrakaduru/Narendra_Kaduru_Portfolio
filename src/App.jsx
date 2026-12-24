@@ -6,12 +6,11 @@ import {
   useNavigationType,
 } from "react-router-dom";
 import { HelmetProvider } from "@dr.pogodin/react-helmet";
-import { MotionConfig } from "motion/react";
 import usePageTracking from "./hooks/usePageTracking";
 import AnalyticsConsent from "./components/AnalyticsConsent";
+import Home from "./components/Home/Home";
 import { prefersReducedMotion } from "./design/designDNA";
 
-const Home = lazy(() => import("./components/Home/Home"));
 const BlogList = lazy(() => import("./components/Blog/BlogList"));
 const BlogPost = lazy(() => import("./components/Blog/BlogPost"));
 const NotFound = lazy(() => import("./components/NotFound/NotFound"));
@@ -218,23 +217,21 @@ function RouteFallback() {
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <HelmetProvider>
-        <AnalyticsConsent />
-        <PageTracker />
-        <ScrollManager />
-        <RouteFocus />
+    <HelmetProvider>
+      <AnalyticsConsent />
+      <PageTracker />
+      <ScrollManager />
+      <RouteFocus />
 
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/blogs" element={<BlogList />} />
-            <Route path="/blog/:id" element={<BlogPost />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </HelmetProvider>
-    </MotionConfig>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/blogs" element={<BlogList />} />
+          <Route path="/blog/:id" element={<BlogPost />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </HelmetProvider>
   );
 }
 

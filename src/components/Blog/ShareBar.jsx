@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Link2, Share2, Smartphone } from "lucide-react";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import { copyToClipboard } from "../../utils/clipboard";
 
 const SHARE_COPY_EVENT = "nk:share-copied";

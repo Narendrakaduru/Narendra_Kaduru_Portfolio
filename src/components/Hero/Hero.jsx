@@ -1,13 +1,22 @@
 import { Fragment, Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion as Motion } from "motion/react";
 import { ArrowRight, Download, Pause, Play, RotateCcw, Terminal } from "lucide-react";
-import portraitPhoto from "../../assets/Narendra_Portrait_web.png";
+import portraitAvif96 from "../../assets/portrait/portrait-96.avif";
+import portraitAvif160 from "../../assets/portrait/portrait-160.avif";
+import portraitAvif224 from "../../assets/portrait/portrait-224.avif";
+import portraitAvif320 from "../../assets/portrait/portrait-320.avif";
+import portraitWebp96 from "../../assets/portrait/portrait-96.webp";
+import portraitWebp160 from "../../assets/portrait/portrait-160.webp";
+import portraitWebp224 from "../../assets/portrait/portrait-224.webp";
+import portraitWebp320 from "../../assets/portrait/portrait-320.webp";
+import portraitPng from "../../assets/portrait/portrait-224.png";
 import { trackEvent } from "../../lib/analytics";
 import { DecryptText } from "../Motion/OpticalPrimitives";
 import "./Hero.css";
 
 const HeroThreeCanvas = lazy(() => import("./HeroThreeCanvas"));
+const PORTRAIT_SIZES =
+  "(max-width: 640px) 78px, (max-height: 1000px) and (min-width: 1121px) 92px, 112px";
 
 const PIPELINE_NODES = [
   { id: "developer", label: "Developer", sub: "git commit", x: 85, y: 78, row: 0 },
@@ -47,6 +56,38 @@ const Hero = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [buildPct, setBuildPct] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+
+  // The decorative WebGL backdrop is not part of the initial render path:
+  // three.js is ~135 KiB and its render loop competes with first paint. Load it
+  // on the visitor's first interaction, or after the page has had time to settle.
+  useEffect(() => {
+    let timer = null;
+    const activate = () => setCanvasReady(true);
+    const onActivity = () => {
+      window.clearTimeout(timer);
+      activate();
+    };
+    const schedule = () => {
+      timer = window.setTimeout(activate, 5500);
+    };
+
+    const events = ["pointerdown", "touchstart", "wheel", "keydown"];
+    events.forEach((event) =>
+      window.addEventListener(event, onActivity, { passive: true, once: true })
+    );
+    if (document.readyState === "complete") {
+      schedule();
+    } else {
+      window.addEventListener("load", schedule, { once: true });
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", schedule);
+      events.forEach((event) => window.removeEventListener(event, onActivity));
+    };
+  }, []);
 
   useEffect(() => {
     if (isPaused) return undefined;
@@ -103,30 +144,39 @@ const Hero = () => {
 
   return (
     <section className="hero-command eng-grid-bg" id="home">
-      <Suspense fallback={null}>
-        <HeroThreeCanvas activeStage={activeIndex} />
-      </Suspense>
+      {canvasReady && (
+        <Suspense fallback={null}>
+          <HeroThreeCanvas activeStage={activeIndex} />
+        </Suspense>
+      )}
       <div className="eng-shell">
         <div className="hero-grid">
           {/* Left Side: Portrait + Identity + Headline */}
-          <Motion.div
-            className="hero-intro"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="hero-intro">
             <div className="hero-profile-lockup">
               <div className="hero-portrait-frame">
-                <img
-                  src={portraitPhoto}
-                  alt="Narendra Kaduru"
-                  className="hero-portrait-img"
-                  width="720"
-                  height="738"
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet={`${portraitAvif96} 96w, ${portraitAvif160} 160w, ${portraitAvif224} 224w, ${portraitAvif320} 320w`}
+                    sizes={PORTRAIT_SIZES}
+                  />
+                  <source
+                    type="image/webp"
+                    srcSet={`${portraitWebp96} 96w, ${portraitWebp160} 160w, ${portraitWebp224} 224w, ${portraitWebp320} 320w`}
+                    sizes={PORTRAIT_SIZES}
+                  />
+                  <img
+                    src={portraitPng}
+                    alt="Narendra Kaduru"
+                    className="hero-portrait-img"
+                    width="720"
+                    height="738"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </picture>
               </div>
 
               <div className="hero-identity">
@@ -211,15 +261,10 @@ const Hero = () => {
                 <span className="hero-telemetry-value">Kubernetes · Helm · Ansible</span>
               </div>
             </div>
-          </Motion.div>
+          </div>
 
           {/* Right Side: Custom Animated SVG Delivery Pipeline */}
-          <Motion.div
-            className="hero-schematic"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="hero-schematic">
             <div className="hero-schematic-header">
               <div className="hero-schematic-title">
                 <Terminal size={13} color="#a14224" />
@@ -467,7 +512,7 @@ const Hero = () => {
                 </div>
               </div>
             </div>
-          </Motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -21,6 +21,12 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Keep Vite's dynamic-import preload helper with the entry's vendor
+          // chunk instead of letting it drag the lazy `motion` chunk into the
+          // initial page's modulepreload list.
+          if (id.includes('vite/preload-helper')) {
+            return 'react-vendor';
+          }
           if (
             id.includes('node_modules/react/') ||
             id.includes('node_modules/react-dom/') ||

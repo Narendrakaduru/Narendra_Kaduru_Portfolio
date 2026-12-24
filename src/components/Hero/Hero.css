@@ -38,6 +38,22 @@
 
 .hero-intro {
   min-width: 0;
+  animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-schematic {
+  animation: hero-rise 0.75s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Transform-only entrance: the hero text is never hidden with opacity: 0,
+   so the browser can paint the LCP candidate on the first frame. */
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: none;
+  }
 }
 
 /* Editorial author plate: framed portrait beside a ruled identity block. */
@@ -64,6 +80,12 @@
     5px 5px 0 -1px var(--bg-void),
     6px 6px 0 0 var(--line-rust),
     var(--shadow-card);
+}
+
+.hero-portrait-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-portrait-img {

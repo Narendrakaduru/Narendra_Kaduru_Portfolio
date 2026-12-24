@@ -356,6 +356,16 @@
   text-transform: uppercase;
   color: var(--text-dim);
   white-space: nowrap;
+  animation: philosophy-marquee 42s linear infinite;
+}
+
+@keyframes philosophy-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 @media (max-width: 1024px) {

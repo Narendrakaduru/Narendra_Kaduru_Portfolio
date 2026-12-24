@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { motion as Motion, useInView } from "motion/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Pause, Play } from "lucide-react";
 import "./Philosophy.css";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const PILLARS = [
   {
@@ -173,13 +168,9 @@ function PillarDiagram({ index }) {
 }
 
 const Philosophy = () => {
-  const sectionRef = useRef(null);
-  const marqueeRef = useRef(null);
-  const trackRef = useRef(null);
-  const trackInView = useInView(trackRef, { once: true, amount: 0.2 });
+  const railRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoCycle, setAutoCycle] = useState(true);
-  const railRefs = useRef([]);
 
   useEffect(() => {
     if (!autoCycle) return undefined;
@@ -196,32 +187,6 @@ const Philosophy = () => {
 
     return () => clearInterval(id);
   }, [autoCycle]);
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) return undefined;
-
-    const ctx = gsap.context(() => {
-      if (marqueeRef.current) {
-        gsap.to(marqueeRef.current, {
-          xPercent: -25,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const activePillar = PILLARS[activeIndex];
   const activeRailX = 60 + activeIndex * 120;
@@ -261,7 +226,6 @@ const Philosophy = () => {
 
   return (
     <section
-      ref={sectionRef}
       className="philosophy-section"
       id="philosophy"
       aria-labelledby="philosophy-heading"
@@ -368,7 +332,7 @@ const Philosophy = () => {
 
         {/* Editorial Split Stage */}
         <div className="philosophy-stage">
-          <div className="philosophy-track" ref={trackRef}>
+          <div className="philosophy-track">
             {PILLARS.map((item, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -389,18 +353,7 @@ const Philosophy = () => {
                   <span className="philosophy-row-bar" aria-hidden="true" />
                   <span className="philosophy-index">{item.index}</span>
                   <div className="philosophy-phrase-mask">
-                    <Motion.p
-                      className="philosophy-phrase"
-                      initial={{ y: "100%", opacity: 0 }}
-                      animate={trackInView ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
-                      transition={{
-                        duration: 0.55,
-                        delay: idx * 0.06,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    >
-                      {item.phrase}
-                    </Motion.p>
+                    <p className="philosophy-phrase">{item.phrase}</p>
                   </div>
                   <span className="philosophy-tag">{item.tag}</span>
                 </button>
@@ -444,7 +397,7 @@ const Philosophy = () => {
         </div>
 
         <div className="philosophy-marquee-strip" aria-hidden="true">
-          <div className="philosophy-marquee-inner" ref={marqueeRef}>
+          <div className="philosophy-marquee-inner">
             {[...TERMS, ...TERMS].map((term, i) => (
               <span key={i}>
                 {term} <span style={{ color: "#a14224" }}>·</span>
