@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
 import { blogRoutes } from "../fixtures/blog-routes.js";
 import { SITE_URL } from "../../src/config/site.js";
 
@@ -41,6 +43,27 @@ test.describe("generated deployment artifacts", () => {
 
     expect(html).toMatch(/<meta name="robots" content="noindex, nofollow"/);
     expect(html).toContain("Page not found");
+  });
+
+  test("home critical path avoids third-party fonts and heavy 3D/animation chunks", async ({
+    request,
+  }) => {
+    const response = await request.get("/");
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+
+    expect(html).not.toContain("fonts.googleapis.com");
+    expect(html).toContain('href="/fonts/inter.woff2"');
+    expect(html).not.toMatch(
+      /rel="modulepreload"[^>]*href="\/assets\/(three|motion)-/
+    );
+
+    const entry = html.match(
+      /<script type="module" crossorigin src="(\/assets\/[^"]+\.js)"/
+    )?.[1];
+    expect(entry, "home should ship a module entry").toBeTruthy();
+    const js = await (await request.get(entry)).text();
+    expect(js).not.toMatch(/from"\.\/(three|motion)-/);
   });
 
   test("redirects map clean URLs to static files without an SPA catch-all", async ({
@@ -122,6 +145,46 @@ test.describe("generated deployment artifacts", () => {
         description.length,
         `${post.slug}: description is ${description.length} chars (max 160) - Google truncates it, shorten the excerpt in posts.js`
       ).toBeLessThanOrEqual(160);
+    }
+  });
+
+  test("article static HTML prerenders the full markdown body", async ({
+    request,
+  }) => {
+    for (const post of blogRoutes) {
+      const response = await request.get(post.staticPath);
+      expect(response.status(), `${post.slug} should serve a static page`).toBe(200);
+      const html = await response.text();
+
+      const start = html.indexOf('<div class="seo-prerender">');
+      expect(start, `${post.slug} should prerender an article body`).toBeGreaterThan(-1);
+      const end = html.indexOf("</div>", start);
+      const body = html.slice(start, end === -1 ? undefined : end);
+
+      expect(body, `${post.slug} should prerender an article`).toContain("<article>");
+      expect(body, `${post.slug} should prerender a heading`).toContain("<h1>");
+      expect(body, `${post.slug} should include the cover`).toContain(
+        `<img src="${post.image}"`
+      );
+      // Standard semantic HTML: no importer-only spacing characters.
+      expect(body, `${post.slug} should use ordinary spaces`).not.toMatch(
+        /[\u2007\u2060]/
+      );
+
+      const markdown = fs.readFileSync(
+        path.join(process.cwd(), "public", "blogs", `${post.slug}.md`),
+        "utf8"
+      ).replace(/\r\n?/g, "\n");
+      if (/^(```|~~~)/m.test(markdown)) {
+        expect(body, `${post.slug} should keep its code blocks`).toMatch(
+          /<pre><code[\s\S]*?<\/code><\/pre>/
+        );
+      }
+      if (/^\|.*\|[ \t]*$/m.test(markdown)) {
+        expect(body, `${post.slug} should keep its tables`).toMatch(/<table\b/);
+      }
+
+      expect(body).not.toMatch(/\b(?:src|href)="\/(?!\/)/);
     }
   });
 });

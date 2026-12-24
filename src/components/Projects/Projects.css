@@ -4,28 +4,30 @@
 
 .case-entry {
   border-bottom: 1px solid var(--line-hairline);
-  padding: 2.5rem 0;
+  padding: 2.75rem 0;
 }
 
 .case-header-row {
   display: grid;
-  grid-template-columns: 90px 1fr auto;
-  gap: 1.5rem;
+  grid-template-columns: 80px 1fr auto;
+  gap: 1.75rem;
   align-items: baseline;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .case-index {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
-  color: var(--accent-blue);
+  color: var(--accent-rust);
 }
 
 .case-title {
-  font-size: clamp(1.45rem, 2.6vw, 2.15rem);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  font-weight: 500;
   letter-spacing: -0.025em;
+  line-height: 1.08;
   color: var(--text-primary);
   margin: 0;
 }
@@ -34,7 +36,7 @@
    Keep it visually dominant over the entry titles. */
 @media (max-height: 950px) and (min-width: 1081px) {
   .case-title {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 }
 
@@ -42,62 +44,68 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .case-live-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: var(--accent-green);
   text-decoration: none;
-  padding: 0.45rem 0.85rem;
+  padding: 0.48rem 0.8rem;
   border: 1px solid var(--line-green);
+  border-radius: var(--radius-xs);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .case-live-link:hover {
   background: var(--accent-green);
-  color: #05080f;
+  color: #fffdf8;
 }
 
 .case-repo-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--accent-blue);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-rust);
   text-decoration: none;
-  padding: 0.45rem 0.85rem;
-  border: 1px solid var(--line-blue);
+  padding: 0.48rem 0.8rem;
+  border: 1px solid var(--line-rust);
+  border-radius: var(--radius-xs);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .case-repo-link:hover {
-  background: var(--accent-blue);
-  color: #05080f;
+  background: var(--accent-rust);
+  color: #fffdf8;
 }
 
 .case-body-grid {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
-  gap: 2rem;
-  padding-left: calc(90px + 1.5rem);
+  gap: 2.25rem;
+  padding-left: calc(80px + 1.75rem);
 }
 
 .case-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem 1.75rem;
+  gap: 1.25rem 1.75rem;
 }
 
 .case-fact-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-dim);
@@ -105,20 +113,21 @@
 }
 
 .case-fact-text {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
   margin: 0;
-  line-height: 1.6;
+  line-height: 1.68;
 }
 
 .case-workflow-strip {
   grid-column: 1 / -1;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  line-height: 1.6;
   color: var(--accent-green);
-  padding: 0.6rem 0.85rem;
+  padding: 0.7rem 0.9rem;
   border-left: 2px solid var(--accent-green);
-  background: rgba(34, 197, 94, 0.04);
+  background: rgba(47, 107, 69, 0.055);
 }
 
 .case-tech-row {
@@ -142,5 +151,8 @@
 @media (max-width: 640px) {
   .case-facts {
     grid-template-columns: 1fr;
+  }
+  .case-entry {
+    padding: 2.25rem 0;
   }
 }

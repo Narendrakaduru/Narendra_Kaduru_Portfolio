@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
-import atomDark from "react-syntax-highlighter/dist/esm/styles/prism/atom-dark";
+import oneLight from "react-syntax-highlighter/dist/esm/styles/prism/one-light";
 import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
 import yaml from "react-syntax-highlighter/dist/esm/languages/prism/yaml";
 import javascript from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
@@ -13,7 +13,36 @@ import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
 import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
 import hcl from "react-syntax-highlighter/dist/esm/languages/prism/hcl";
 import groovy from "react-syntax-highlighter/dist/esm/languages/prism/groovy";
+import { Check, Copy } from "lucide-react";
 import { copyToClipboard } from "../../utils/clipboard";
+
+// One-light base mapped onto the site palette for a cohesive, WCAG AA light
+// code theme.
+const CODE_COLOR_OVERRIDES = {
+  "hsl(230, 8%, 24%)": "#22201c",
+  "hsl(230, 4%, 64%)": "#6b645a",
+  "hsl(35, 99%, 36%)": "#85510f",
+  "hsl(301, 63%, 40%)": "#a14224",
+  "hsl(5, 74%, 59%)": "#a52a1f",
+  "hsl(119, 34%, 47%)": "#2f6b45",
+  "hsl(221, 87%, 60%)": "#a14224",
+  "hsl(198, 99%, 37%)": "#7f321b",
+  "hsl(344, 84%, 43%)": "#a52a1f",
+};
+
+const lightCodeTheme = Object.fromEntries(
+  Object.entries(oneLight).map(([selector, style]) => {
+    if (
+      style &&
+      typeof style === "object" &&
+      typeof style.color === "string" &&
+      CODE_COLOR_OVERRIDES[style.color]
+    ) {
+      return [selector, { ...style, color: CODE_COLOR_OVERRIDES[style.color] }];
+    }
+    return [selector, style];
+  })
+);
 
 const LANGUAGES = {
   bash,
@@ -85,14 +114,26 @@ const CodeBlock = ({ language, value }) => {
   return (
     <div className="code-block">
       <div className="code-block-header">
-        <span className="code-block-lang">{displayLanguage}</span>
+        <span className="code-block-meta">
+          <span className="code-block-dots" aria-hidden="true">
+            <span className="code-block-dot code-block-dot--red" />
+            <span className="code-block-dot code-block-dot--amber" />
+            <span className="code-block-dot code-block-dot--green" />
+          </span>
+          <span className="code-block-lang">{displayLanguage}</span>
+        </span>
         <button
           type="button"
           className={`code-block-copy${copied ? " is-copied" : ""}`}
           onClick={handleCopy}
           aria-label={copied ? "Code copied" : "Copy code"}
         >
-          {copied ? "COPIED" : "COPY"}
+          {copied ? (
+            <Check size={12} aria-hidden="true" />
+          ) : (
+            <Copy size={12} aria-hidden="true" />
+          )}
+          <span>{copied ? "COPIED" : "COPY"}</span>
         </button>
       </div>
 
@@ -103,15 +144,25 @@ const CodeBlock = ({ language, value }) => {
       ) : (
         <SyntaxHighlighter
           language={resolvedLanguage}
-          style={atomDark}
+          style={lightCodeTheme}
           tabIndex={0}
           customStyle={{
             margin: 0,
-            padding: "1rem",
+            padding: "1.25rem 1.35rem",
             background: "transparent",
             fontFamily: "var(--font-mono)",
-            fontSize: "0.82rem",
+            fontSize: "0.84rem",
+            lineHeight: 1.75,
             overflowX: "auto",
+          }}
+          codeTagProps={{
+            style: {
+              fontFamily: "var(--font-mono)",
+              fontSize: "inherit",
+              lineHeight: "inherit",
+              background: "transparent",
+              textShadow: "none",
+            },
           }}
         >
           {cleanedValue}

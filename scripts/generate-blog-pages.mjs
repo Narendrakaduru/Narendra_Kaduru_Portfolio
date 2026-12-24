@@ -44,6 +44,19 @@ const escapeXml = (value) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 
+// Static prerendered pages for crawlers: standard markdown HTML with
+// root-relative links and images resolved to the canonical origin.
+const absolutizeUrls = (html) =>
+  html.replace(
+    /\b(src|href)="(\/(?!\/)[^"]*)"/g,
+    (_, attribute, urlPath) => `${attribute}="${SITE_URL}${urlPath}"`
+  );
+
+const renderArticleMarkdown = (markdown) =>
+  renderToStaticMarkup(
+    createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, markdown)
+  );
+
 function toIsoDate(value) {
   const raw = String(value ?? "").trim();
   if (!raw) return null;
@@ -57,10 +70,10 @@ function toIsoDate(value) {
 const PRERENDER_STYLES = `
     <style id="seo-prerender-style">
       .seo-prerender{max-width:860px;margin:0 auto;padding:3rem 1.5rem 5rem}
-      .seo-prerender h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 1rem}
-      .seo-prerender h2{font-size:1.35rem;margin:2.2rem 0 .8rem}
+      .seo-prerender h1{font-family:var(--font-display);font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:500;line-height:1.05;letter-spacing:-.025em;margin:0 0 1rem}
+      .seo-prerender h2{font-family:var(--font-display);font-size:1.65rem;font-weight:500;letter-spacing:-.015em;margin:2.2rem 0 .8rem}
       .seo-prerender p,.seo-prerender li{color:var(--text-muted);line-height:1.7}
-      .seo-prerender a{color:var(--accent-blue)}
+      .seo-prerender a{color:var(--accent-rust)}
       .seo-prerender .seo-role{font-weight:600;color:var(--text-primary)}
       .seo-prerender pre{background:var(--bg-terminal);border:1px solid var(--line-hairline);border-radius:6px;padding:1rem;overflow-x:auto}
       .seo-prerender code{font-family:var(--font-mono);font-size:.86em}
@@ -155,7 +168,7 @@ function renderMeta({
   }
 
   tags.push(
-    `<meta name="theme-color" content="#080B12" data-rh="true" />`,
+    `<meta name="theme-color" content="#fbf9f4" data-rh="true" />`,
     `<link rel="sitemap" type="application/xml" href="${escapeHtml(`${SITE_URL}/sitemap.xml`)}" data-rh="true" />`
   );
 
@@ -226,17 +239,6 @@ function markdownFile(slug) {
   return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
 }
 
-function renderMarkdown(markdown) {
-  if (!markdown.trim()) return "";
-  return renderToStaticMarkup(
-    createElement(
-      ReactMarkdown,
-      { remarkPlugins: [remarkGfm] },
-      markdown
-    )
-  );
-}
-
 function renderRelated(post) {
   const related = getRelatedPosts(post);
   if (related.length === 0) return "";
@@ -256,12 +258,12 @@ function renderRelated(post) {
 
 function renderPostBody(post) {
   const markdown = markdownFile(post.slug);
-  const article = renderMarkdown(markdown);
+  const article = renderArticleMarkdown(markdown);
   const image = post.image
     ? `<p><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="1200" height="630" /></p>`
     : "";
 
-  return `
+  const body = `
     <div class="seo-prerender">
       <p><a href="${BLOG_INDEX_PATH}">&larr; Back to Engineering Journal</a></p>
       <p class="seo-meta">${escapeHtml(post.tag)} &middot; <time datetime="${post.publishedAt || ""}">${escapeHtml(post.date)}</time> &middot; ${escapeHtml(post.read_time)} min read</p>
@@ -272,6 +274,8 @@ function renderPostBody(post) {
       </article>
       ${renderRelated(post)}
     </div>`;
+
+  return absolutizeUrls(body);
 }
 
 function renderBlogIndexBody() {

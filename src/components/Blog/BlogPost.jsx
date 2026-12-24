@@ -273,7 +273,7 @@ const BlogPost = () => {
               <span className="journal-tag">{post.tag}</span>
               <time dateTime={publishedTime}>{post.date}</time>
               <span className="blog-post-readtime">
-                <BookOpen size={13} color="#38BDF8" aria-hidden="true" />
+                <BookOpen size={13} color="#a14224" aria-hidden="true" />
                 {post.read_time} min read
               </span>
             </div>

@@ -3,14 +3,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--line-hairline);
   border-bottom: 1px solid var(--line-hairline);
-  margin-bottom: 3.5rem;
+  margin-bottom: 3.75rem;
 }
 
 .exp-chapter {
   position: relative;
-  padding: 2rem 1.75rem 2rem 0;
+  padding: 2.25rem 1.75rem 2.25rem 1.75rem;
   border-right: 1px solid var(--line-hairline);
-  padding-left: 1.75rem;
 }
 
 .exp-chapter:first-child {
@@ -26,44 +25,47 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-blue);
-  margin-bottom: 0.85rem;
+  color: var(--accent-rust);
+  margin-bottom: 0.9rem;
 }
 
 .exp-chapter-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--accent-blue);
+  background: var(--accent-rust);
 }
 
 .exp-chapter-dot--current {
   background: var(--accent-green);
-  box-shadow: 0 0 10px var(--accent-green);
+  box-shadow: 0 0 0 3px rgba(47, 107, 69, 0.14);
 }
 
 .exp-role-title {
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
   letter-spacing: -0.02em;
+  line-height: 1.15;
   color: var(--text-primary);
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.35rem;
 }
 
 .exp-org {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--accent-purple);
-  margin-bottom: 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--accent-rust);
+  margin-bottom: 0.9rem;
 }
 
 .exp-narrative {
   font-size: 0.92rem;
   color: var(--text-muted);
-  line-height: 1.65;
+  line-height: 1.72;
   margin: 0 0 1rem;
 }
 
@@ -76,10 +78,10 @@
 /* Contributions Storytelling Band */
 .exp-contrib-heading {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-blue);
+  color: var(--accent-rust);
   margin-bottom: 1.25rem;
 }
 
@@ -89,40 +91,46 @@
 
 .exp-contrib-row {
   display: grid;
-  grid-template-columns: 72px 1.1fr 1.6fr auto;
+  grid-template-columns: 64px 1.1fr 1.6fr auto;
   gap: 1.5rem;
   align-items: baseline;
-  padding: 1.35rem 0;
+  padding: 1.45rem 0;
   border-bottom: 1px solid var(--line-hairline);
   transition: background-color 0.2s ease;
 }
 
 .exp-contrib-row:hover {
-  background: rgba(56, 189, 248, 0.025);
+  background: rgba(161, 66, 36, 0.025);
 }
 
 .exp-contrib-num {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--text-dim);
 }
 
 .exp-contrib-title {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
   color: var(--text-primary);
   margin: 0;
 }
 
 .exp-contrib-desc {
   font-size: 0.92rem;
+  line-height: 1.7;
   color: var(--text-muted);
   margin: 0;
 }
 
 .exp-contrib-scope {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: var(--accent-green);
   white-space: nowrap;
 }
@@ -144,7 +152,7 @@
   .exp-chapter {
     border-right: none;
     border-bottom: 1px solid var(--line-hairline);
-    padding: 1.6rem 0;
+    padding: 1.75rem 0;
   }
   .exp-chapter:last-child {
     border-bottom: none;

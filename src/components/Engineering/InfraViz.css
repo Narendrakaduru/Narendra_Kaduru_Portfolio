@@ -4,15 +4,18 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
   margin-bottom: 1.5rem;
 }
 
 .k8s-status-cell {
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
   border-right: 1px solid var(--line-hairline);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -38,6 +41,7 @@
 
 .k8s-cluster-canvas {
   border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-sm);
   background: var(--bg-terminal);
   padding: 1.25rem;
   display: flex;
@@ -54,8 +58,9 @@
 
 .k8s-plane-box {
   border: 1px solid var(--line-hairline);
-  background: rgba(13, 17, 27, 0.9);
-  padding: 0.85rem 1rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-elevated);
+  padding: 0.9rem 1rem;
 }
 
 .k8s-plane-title {
@@ -63,10 +68,10 @@
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.64rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-blue);
+  color: var(--accent-rust);
   margin-bottom: 0.55rem;
 }
 
@@ -78,16 +83,18 @@
 
 .k8s-chip {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
-  padding: 0.25rem 0.5rem;
+  font-size: 0.65rem;
+  padding: 0.28rem 0.55rem;
   border: 1px solid var(--line-hairline);
-  background: rgba(8, 11, 18, 0.9);
+  border-radius: var(--radius-xs);
+  background: var(--bg-elevated);
   color: var(--text-muted);
 }
 
 .k8s-chip--active {
-  border-color: rgba(56, 189, 248, 0.4);
-  color: var(--accent-blue);
+  border-color: rgba(161, 66, 36, 0.45);
+  background: rgba(161, 66, 36, 0.06);
+  color: var(--accent-rust);
 }
 
 .k8s-nodes-grid {
@@ -98,7 +105,8 @@
 
 .k8s-worker-node {
   border: 1px solid var(--line-hairline);
-  background: rgba(13, 17, 27, 0.88);
+  border-radius: var(--radius-xs);
+  background: var(--bg-elevated);
   padding: 0.85rem;
   min-width: 0;
 }
@@ -108,7 +116,7 @@
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   padding-bottom: 0.5rem;
   margin-bottom: 0.6rem;
   border-bottom: 1px solid var(--line-hairline);
@@ -126,26 +134,27 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.35rem;
-  padding: 0.4rem 0.55rem;
+  padding: 0.42rem 0.55rem;
   border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-xs);
   background: var(--bg-void);
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.65rem;
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .k8s-pod-item--running {
-  border-color: rgba(34, 197, 94, 0.4);
+  border-color: rgba(47, 107, 69, 0.4);
 }
 
 .k8s-pod-item--creating {
-  border-color: rgba(56, 189, 248, 0.5);
-  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(161, 66, 36, 0.5);
+  background: rgba(161, 66, 36, 0.07);
 }
 
 .k8s-pod-item--failed {
-  border-color: rgba(239, 68, 68, 0.65);
-  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(165, 42, 31, 0.65);
+  background: rgba(165, 42, 31, 0.08);
 }
 
 .k8s-cmd-pills {
@@ -154,15 +163,16 @@
   gap: 0.4rem;
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--line-hairline);
-  background: rgba(13, 17, 27, 0.7);
+  background: var(--bg-terminal);
 }
 
 .k8s-cmd-pill {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
-  padding: 0.28rem 0.55rem;
+  font-size: 0.65rem;
+  padding: 0.3rem 0.58rem;
   border: 1px solid var(--line-hairline);
-  background: var(--bg-void);
+  border-radius: var(--radius-xs);
+  background: var(--bg-elevated);
   color: var(--text-muted);
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
@@ -170,19 +180,19 @@
 
 .k8s-cmd-pill:hover,
 .k8s-cmd-pill--active {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
+  border-color: var(--accent-rust);
+  color: var(--accent-rust);
 }
 
 .k8s-terminal-input-row {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 1rem;
+  padding: 0.65rem 1rem;
   border-top: 1px solid var(--line-hairline);
-  background: rgba(13, 17, 27, 0.85);
+  background: var(--bg-terminal);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
 }
 
 .k8s-terminal-input {
@@ -191,7 +201,7 @@
   border: none;
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
 }
 
 /* ===================== GITOPS ===================== */
@@ -211,8 +221,10 @@
 
 .gitops-schematic-panel {
   border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .gitops-svg-wrap {
@@ -233,7 +245,7 @@
 }
 
 .gitops-node {
-  padding: 0.7rem 0.85rem;
+  padding: 0.75rem 0.85rem;
   border-right: 1px solid var(--line-hairline);
   position: relative;
   transition: background-color 0.25s ease;
@@ -244,21 +256,21 @@
 }
 
 .gitops-node--active {
-  background: rgba(56, 189, 248, 0.06);
+  background: rgba(161, 66, 36, 0.06);
 }
 
 .gitops-node--drift {
-  background: rgba(245, 158, 11, 0.07);
+  background: rgba(133, 81, 15, 0.07);
 }
 
 .gitops-node--synced {
-  background: rgba(34, 197, 94, 0.035);
+  background: rgba(47, 107, 69, 0.045);
 }
 
 .gitops-resources-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: rgba(13, 17, 27, 0.72);
+  background: var(--bg-terminal);
 }
 
 .gitops-resource-cell {
@@ -269,7 +281,7 @@
   padding: 0.55rem 0.8rem;
   border-right: 1px solid var(--line-hairline);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
 }
 
 .gitops-resource-cell:last-child {
@@ -278,7 +290,10 @@
 
 .gitops-diff-panel {
   border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
 }
@@ -287,12 +302,12 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.6;
+  font-size: 0.68rem;
+  line-height: 1.68;
 }
 
 .gitops-diff-col {
-  padding: 0.75rem 0.95rem;
+  padding: 0.8rem 0.95rem;
 }
 
 .gitops-diff-col:first-child {
@@ -301,10 +316,11 @@
 
 .gitops-log-body {
   flex: 1;
-  font-size: 0.73rem;
+  font-size: 0.7rem;
   height: 360px;
   max-height: 360px;
   overflow-y: auto;
+  background: var(--bg-elevated);
 }
 
 /* ===================== ANSIBLE INFRA ===================== */
@@ -331,18 +347,21 @@
 
 .ansible-host {
   border: 1px solid var(--line-hairline);
-  background: var(--bg-terminal);
+  border-radius: var(--radius-xs);
+  background: var(--bg-elevated);
   padding: 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
 }
 
 .ansible-host--running {
-  border-color: var(--accent-blue);
+  border-color: var(--accent-rust);
+  background: rgba(161, 66, 36, 0.05);
 }
 
 .ansible-host--ok {
   border-color: var(--accent-green);
+  background: rgba(47, 107, 69, 0.05);
 }
 
 @media (max-width: 1080px) {

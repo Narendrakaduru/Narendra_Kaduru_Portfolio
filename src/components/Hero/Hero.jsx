@@ -1,13 +1,22 @@
 import { Fragment, Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion as Motion } from "motion/react";
 import { ArrowRight, Download, Pause, Play, RotateCcw, Terminal } from "lucide-react";
-import portraitPhoto from "../../assets/Narendra_Portrait_web.png";
+import portraitAvif96 from "../../assets/portrait/portrait-96.avif";
+import portraitAvif160 from "../../assets/portrait/portrait-160.avif";
+import portraitAvif224 from "../../assets/portrait/portrait-224.avif";
+import portraitAvif320 from "../../assets/portrait/portrait-320.avif";
+import portraitWebp96 from "../../assets/portrait/portrait-96.webp";
+import portraitWebp160 from "../../assets/portrait/portrait-160.webp";
+import portraitWebp224 from "../../assets/portrait/portrait-224.webp";
+import portraitWebp320 from "../../assets/portrait/portrait-320.webp";
+import portraitPng from "../../assets/portrait/portrait-224.png";
 import { trackEvent } from "../../lib/analytics";
 import { DecryptText } from "../Motion/OpticalPrimitives";
 import "./Hero.css";
 
 const HeroThreeCanvas = lazy(() => import("./HeroThreeCanvas"));
+const PORTRAIT_SIZES =
+  "(max-width: 640px) 78px, (max-height: 1000px) and (min-width: 1121px) 92px, 112px";
 
 const PIPELINE_NODES = [
   { id: "developer", label: "Developer", sub: "git commit", x: 85, y: 78, row: 0 },
@@ -47,6 +56,38 @@ const Hero = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [buildPct, setBuildPct] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+
+  // The decorative WebGL backdrop is not part of the initial render path:
+  // three.js is ~135 KiB and its render loop competes with first paint. Load it
+  // on the visitor's first interaction, or after the page has had time to settle.
+  useEffect(() => {
+    let timer = null;
+    const activate = () => setCanvasReady(true);
+    const onActivity = () => {
+      window.clearTimeout(timer);
+      activate();
+    };
+    const schedule = () => {
+      timer = window.setTimeout(activate, 5500);
+    };
+
+    const events = ["pointerdown", "touchstart", "wheel", "keydown"];
+    events.forEach((event) =>
+      window.addEventListener(event, onActivity, { passive: true, once: true })
+    );
+    if (document.readyState === "complete") {
+      schedule();
+    } else {
+      window.addEventListener("load", schedule, { once: true });
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", schedule);
+      events.forEach((event) => window.removeEventListener(event, onActivity));
+    };
+  }, []);
 
   useEffect(() => {
     if (isPaused) return undefined;
@@ -103,47 +144,60 @@ const Hero = () => {
 
   return (
     <section className="hero-command eng-grid-bg" id="home">
-      <Suspense fallback={null}>
-        <HeroThreeCanvas activeStage={activeIndex} />
-      </Suspense>
+      {canvasReady && (
+        <Suspense fallback={null}>
+          <HeroThreeCanvas activeStage={activeIndex} />
+        </Suspense>
+      )}
       <div className="eng-shell">
         <div className="hero-grid">
           {/* Left Side: Portrait + Identity + Headline */}
-          <Motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="hero-intro">
             <div className="hero-profile-lockup">
               <div className="hero-portrait-frame">
-                <img
-                  src={portraitPhoto}
-                  alt="Narendra Kaduru"
-                  className="hero-portrait-img"
-                  width="720"
-                  height="738"
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet={`${portraitAvif96} 96w, ${portraitAvif160} 160w, ${portraitAvif224} 224w, ${portraitAvif320} 320w`}
+                    sizes={PORTRAIT_SIZES}
+                  />
+                  <source
+                    type="image/webp"
+                    srcSet={`${portraitWebp96} 96w, ${portraitWebp160} 160w, ${portraitWebp224} 224w, ${portraitWebp320} 320w`}
+                    sizes={PORTRAIT_SIZES}
+                  />
+                  <img
+                    src={portraitPng}
+                    alt="Narendra Kaduru"
+                    className="hero-portrait-img"
+                    width="720"
+                    height="738"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </picture>
               </div>
 
               <div className="hero-identity">
                 <div className="hero-eyebrow">
                   <span className="hero-eyebrow-dot" aria-hidden="true" />
                   <span>
-                    <DecryptText text="DevOps & Cloud Engineer" />
+                    <DecryptText text="Senior Software Engineer" />
                   </span>
                 </div>
-                <p className="hero-name">Narendra Kaduru</p>
                 <p className="hero-role">
-                  Senior Software Engineer | DevOps | Cloud | DevSecOps
+                  VisionsDream Cloud · Platform &amp; Delivery Engineering
+                </p>
+                <p className="hero-availability">
+                  <span className="hero-availability-mark" aria-hidden="true" />
+                  Available for senior DevOps &amp; platform roles
                 </p>
               </div>
             </div>
 
             <h1 className="hero-headline">
-              Narendra Kaduru{" "}
+              <span className="hero-headline-name">Narendra Kaduru</span>{" "}
               <span className="hero-headline-accent">
                 DevOps, Cloud &amp; DevSecOps Engineer.
               </span>
@@ -207,18 +261,13 @@ const Hero = () => {
                 <span className="hero-telemetry-value">Kubernetes · Helm · Ansible</span>
               </div>
             </div>
-          </Motion.div>
+          </div>
 
           {/* Right Side: Custom Animated SVG Delivery Pipeline */}
-          <Motion.div
-            className="hero-schematic"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="hero-schematic">
             <div className="hero-schematic-header">
               <div className="hero-schematic-title">
-                <Terminal size={13} color="#38BDF8" />
+                <Terminal size={13} color="#a14224" />
                 <span>Release Pipeline</span>
                 <span className="eng-sim-badge">Interactive Demo</span>
               </div>
@@ -252,9 +301,9 @@ const Hero = () => {
               >
                 <defs>
                   <linearGradient id="heroTraceActive" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#38BDF8" />
-                    <stop offset="55%" stopColor="#8B5CF6" />
-                    <stop offset="100%" stopColor="#22C55E" />
+                    <stop offset="0%" stopColor="#85510f" />
+                    <stop offset="55%" stopColor="#a14224" />
+                    <stop offset="100%" stopColor="#2f6b45" />
                   </linearGradient>
                   <filter id="heroGlow" x="-30%" y="-30%" width="160%" height="160%">
                     <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -265,20 +314,20 @@ const Hero = () => {
                   </filter>
                 </defs>
 
-                <text x="20" y="24" fill="#94A3B8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+                <text x="20" y="24" fill="#6b645a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
                   01–04 · Source &amp; Build
                 </text>
-                <text x="20" y="164" fill="#94A3B8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+                <text x="20" y="164" fill="#6b645a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
                   05–08 · Quality, Security &amp; Packaging
                 </text>
-                <text x="20" y="304" fill="#94A3B8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+                <text x="20" y="304" fill="#6b645a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
                   09–11 · GitOps &amp; Production
                 </text>
 
                 <path
                   d={TRACE_PATH}
                   fill="none"
-                  stroke="rgba(148, 163, 184, 0.18)"
+                  stroke="rgba(25,23,20, 0.18)"
                   strokeWidth="2"
                   strokeDasharray="4 4"
                 />
@@ -297,23 +346,23 @@ const Hero = () => {
                   transform={`translate(${packetPos.x}, ${packetPos.y})`}
                   style={{ transition: "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)" }}
                 >
-                  <circle r="11" fill="rgba(56, 189, 248, 0.14)" />
-                  <circle r="4.5" fill="#38BDF8" filter="url(#heroGlow)" />
+                  <circle r="11" fill="rgba(161,66,36, 0.14)" />
+                  <circle r="4.5" fill="#a14224" filter="url(#heroGlow)" />
                 </g>
 
                 {PIPELINE_NODES.map((node, idx) => {
                   const isDone = idx < activeIndex || (idx === 10 && activeIndex === 10);
                   const isCurrent = idx === activeIndex;
                   const strokeColor = isDone
-                    ? "#22C55E"
+                    ? "#2f6b45"
                     : isCurrent
-                    ? "#38BDF8"
-                    : "rgba(148, 163, 184, 0.25)";
+                    ? "#a14224"
+                    : "rgba(25,23,20, 0.25)";
                   const fillColor = isCurrent
-                    ? "#111A2E"
+                    ? "#f6ebe4"
                     : isDone
-                    ? "#0A1718"
-                    : "#0A0E18";
+                    ? "#ecf1e9"
+                    : "#f3eee4";
                   // Keep the accessible name in sync with the text that is
                   // actually painted (axe requires visible text in the name).
                   const nodeNumber = String(idx + 1).padStart(2, "0");
@@ -350,7 +399,7 @@ const Hero = () => {
                             height="58"
                             rx="4"
                             fill="none"
-                            stroke="#38BDF8"
+                            stroke="#a14224"
                             strokeWidth="1"
                             opacity="0.45"
                           />
@@ -371,7 +420,7 @@ const Hero = () => {
                           cx="-41"
                           cy="-12"
                           r="3"
-                          fill={isDone ? "#22C55E" : isCurrent ? "#38BDF8" : "#475569"}
+                          fill={isDone ? "#2f6b45" : isCurrent ? "#a14224" : "#d8d0c2"}
                         />
 
                         {node.id === "kubernetes" && (
@@ -384,7 +433,7 @@ const Hero = () => {
                                 width="5"
                                 height="5"
                                 rx="1"
-                                fill={p < podCount ? "#22C55E" : "#334155"}
+                                fill={p < podCount ? "#2f6b45" : "#b3aa9c"}
                               />
                             ))}
                           </g>
@@ -397,7 +446,7 @@ const Hero = () => {
                         x={node.x + 44}
                         y={node.y - 10}
                         textAnchor="end"
-                        fill="#94A3B8"
+                        fill="#6b645a"
                         fontSize="8.5"
                         fontFamily="JetBrains Mono, monospace"
                         aria-hidden="true"
@@ -409,7 +458,7 @@ const Hero = () => {
                       <text
                         x={node.x - 42}
                         y={node.y + 5}
-                        fill="#F1F5F9"
+                        fill="#191714"
                         fontSize="11"
                         fontWeight="600"
                         fontFamily="Inter, sans-serif"
@@ -422,7 +471,7 @@ const Hero = () => {
                       <text
                         x={node.x - 42}
                         y={node.y + 18}
-                        fill={isDone ? "#22C55E" : isCurrent ? "#38BDF8" : "#94A3B8"}
+                        fill={isDone ? "#2f6b45" : isCurrent ? "#a14224" : "#6b645a"}
                         fontSize="8.5"
                         fontFamily="JetBrains Mono, monospace"
                         aria-hidden="true"
@@ -441,7 +490,7 @@ const Hero = () => {
                 <div className="hero-stage-readout-top">
                   <span>{String(activeIndex + 1).padStart(2, "0")}/11</span>
                   <span>{activeNode.label}</span>
-                  <span style={{ color: activeIndex === 10 ? "#22C55E" : "#38BDF8" }}>
+                  <span style={{ color: activeIndex === 10 ? "#2f6b45" : "#a14224" }}>
                     {activeIndex === 10 ? "Live" : "Running"}
                   </span>
                 </div>
@@ -463,7 +512,7 @@ const Hero = () => {
                 </div>
               </div>
             </div>
-          </Motion.div>
+          </div>
         </div>
       </div>
     </section>

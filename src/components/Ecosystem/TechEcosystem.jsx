@@ -9,7 +9,7 @@ const DOMAINS = [
     label: "Version Control",
     x: 110,
     y: 80,
-    color: "#38BDF8",
+    color: "#a14224",
     tools: ["Git", "GitHub", "GitLab"],
     role: "Source of truth for application code, infrastructure playbooks, and declarative GitOps manifests.",
     connectsTo: ["cicd", "config", "gitops"],
@@ -19,7 +19,7 @@ const DOMAINS = [
     label: "CI/CD",
     x: 310,
     y: 80,
-    color: "#38BDF8",
+    color: "#a14224",
     tools: ["Jenkins", "GitHub Actions", "GitLab CI", "Maven", "JFrog Artifactory"],
     role: "Automated build, test, and artifact promotion orchestration across unified delivery pipelines.",
     connectsTo: ["devsecops", "containers", "db", "config"],
@@ -29,7 +29,7 @@ const DOMAINS = [
     label: "DevSecOps",
     x: 520,
     y: 80,
-    color: "#8B5CF6",
+    color: "#85510f",
     tools: ["SonarQube", "Fortify", "Black Duck", "Bandit", "Docker Scout", "Authentik"],
     role: "Automated SAST, SCA, dependency vulnerability gates, and code quality checks before release.",
     connectsTo: ["containers", "cicd"],
@@ -39,7 +39,7 @@ const DOMAINS = [
     label: "Containers",
     x: 110,
     y: 215,
-    color: "#38BDF8",
+    color: "#a14224",
     tools: ["Docker", "Portainer"],
     role: "Immutable multi-stage container builds ensuring parity from local development to production.",
     connectsTo: ["orchestration", "gitops"],
@@ -49,7 +49,7 @@ const DOMAINS = [
     label: "GitOps",
     x: 310,
     y: 215,
-    color: "#22C55E",
+    color: "#2f6b45",
     tools: ["Argo CD", "Helm"],
     role: "Declarative Helm chart releases continuously reconciled into Kubernetes by Argo CD.",
     connectsTo: ["orchestration"],
@@ -59,7 +59,7 @@ const DOMAINS = [
     label: "Orchestration",
     x: 520,
     y: 215,
-    color: "#22C55E",
+    color: "#2f6b45",
     tools: ["Kubernetes"],
     role: "Self-healing container scheduling, rolling deployments, Ingress routing, and HPA autoscaling.",
     connectsTo: ["monitoring", "cloud"],
@@ -69,7 +69,7 @@ const DOMAINS = [
     label: "Config Mgmt",
     x: 110,
     y: 350,
-    color: "#F59E0B",
+    color: "#85510f",
     tools: ["Ansible", "Molecule", "Semaphore"],
     role: "Idempotent playbook execution for server hardening, provisioning, and deployment automation.",
     connectsTo: ["cloud", "db"],
@@ -79,7 +79,7 @@ const DOMAINS = [
     label: "Cloud & Infra",
     x: 310,
     y: 350,
-    color: "#38BDF8",
+    color: "#a14224",
     tools: ["AWS", "Terraform", "Packer", "Vagrant", "Linux", "Windows", "Nginx", "Tomcat", "IIS"],
     role: "Reproducible cloud, VM, and web-server runtime topologies across hybrid environments.",
     connectsTo: ["monitoring"],
@@ -89,7 +89,7 @@ const DOMAINS = [
     label: "Monitoring",
     x: 520,
     y: 350,
-    color: "#22C55E",
+    color: "#2f6b45",
     tools: ["Prometheus", "Grafana"],
     role: "Time-series metrics scraping, host telemetry, alert routing, and operational dashboards.",
     connectsTo: [],
@@ -99,7 +99,7 @@ const DOMAINS = [
     label: "Databases",
     x: 210,
     y: 445,
-    color: "#8B5CF6",
+    color: "#85510f",
     tools: ["Flyway"],
     role: "Automated, versioned SQL schema migrations integrated directly into release pipelines.",
     connectsTo: ["cloud"],
@@ -109,7 +109,7 @@ const DOMAINS = [
     label: "Scripting & Docs",
     x: 430,
     y: 445,
-    color: "#94A3B8",
+    color: "#6b645a",
     tools: ["Shell Scripting (Bash)", "PowerShell", "Python", "Groovy", "JavaScript", "YAML", "Markdown", "Sphinx"],
     role: "Pipeline shared libraries, operational CLI tooling, automation glue, and technical documentation.",
     connectsTo: ["cicd", "config"],
@@ -220,7 +220,7 @@ const TechEcosystem = () => {
         <div className="eco-layout">
           {/* Interactive 3D Three.js Constellation */}
           <div className="eco-canvas" style={{ padding: 0, border: "none", background: "transparent" }}>
-            <Suspense fallback={<div style={{ height: "440px", background: "#060910" }} />}>
+            <Suspense fallback={<div style={{ height: "440px", background: "#f6f1e8" }} />}>
               <EcosystemThreeGraph
                 domains={DOMAINS}
                 edges={EDGES}
@@ -257,7 +257,7 @@ const TechEcosystem = () => {
               {activeDomain.label}
             </h3>
 
-            <p style={{ fontSize: "0.9rem", color: "#94A3B8", margin: 0 }}>
+            <p style={{ fontSize: "0.9rem", color: "#6b645a", margin: 0 }}>
               {activeDomain.role}
             </p>
 
@@ -306,7 +306,7 @@ const TechEcosystem = () => {
                 return (
                   <div className="eco-conn-row" key={`${e.from}-${e.to}`}>
                     <span>{e.from === activeDomainId ? "Feeds into →" : "Triggered by ←"}</span>
-                    <span style={{ color: "#38BDF8" }}>{peer.label}</span>
+                    <span style={{ color: "#a14224" }}>{peer.label}</span>
                   </div>
                 );
               })}
@@ -315,14 +315,14 @@ const TechEcosystem = () => {
                   style={{
                     marginTop: "0.85rem",
                     padding: "0.6rem 0.75rem",
-                    background: "rgba(56, 189, 248, 0.06)",
-                    border: "1px solid rgba(56, 189, 248, 0.25)",
+                    background: "rgba(161,66,36, 0.06)",
+                    border: "1px solid rgba(161,66,36, 0.25)",
                     fontFamily: "var(--font-mono)",
                     fontSize: "0.73rem",
-                    color: "#F1F5F9",
+                    color: "#191714",
                   }}
                 >
-                  Active focus: <strong style={{ color: "#38BDF8" }}>{hoveredTool}</strong>
+                  Active focus: <strong style={{ color: "#a14224" }}>{hoveredTool}</strong>
                 </div>
               )}
             </div>

@@ -163,7 +163,7 @@ const DevSecOpsGate = () => {
             style={{
               fontFamily: "var(--font-mono)",
               fontSize: "0.75rem",
-              color: isBlocked ? "#EF4444" : isApproved ? "#22C55E" : "#38BDF8",
+              color: isBlocked ? "#a52a1f" : isApproved ? "#2f6b45" : "#a14224",
             }}
           >
             MODE: {scenario.label.toUpperCase()}
@@ -198,11 +198,11 @@ const DevSecOpsGate = () => {
                 : "PENDING";
 
               const badgeColor = isCurrent
-                ? "#38BDF8"
+                ? "#a14224"
                 : isBlockedHere
-                ? "#EF4444"
+                ? "#a52a1f"
                 : isPassed
-                ? "#22C55E"
+                ? "#2f6b45"
                 : "var(--text-dim)";
 
               return (
@@ -244,9 +244,9 @@ const DevSecOpsGate = () => {
               }`}
             >
               {isBlocked ? (
-                <Lock size={22} color="#EF4444" />
+                <Lock size={22} color="#a52a1f" />
               ) : (
-                <ShieldCheck size={22} color={isApproved ? "#22C55E" : "#38BDF8"} />
+                <ShieldCheck size={22} color={isApproved ? "#2f6b45" : "#a14224"} />
               )}
               <div>
                 <div
@@ -254,7 +254,7 @@ const DevSecOpsGate = () => {
                     fontFamily: "var(--font-mono)",
                     fontSize: "0.76rem",
                     fontWeight: 700,
-                    color: isBlocked ? "#EF4444" : isApproved ? "#22C55E" : "#38BDF8",
+                    color: isBlocked ? "#a52a1f" : isApproved ? "#2f6b45" : "#a14224",
                   }}
                 >
                   {isScanning
@@ -263,7 +263,7 @@ const DevSecOpsGate = () => {
                     ? "RELEASE GATE: BLOCKED"
                     : "RELEASE GATE: APPROVED"}
                 </div>
-                <div style={{ fontSize: "0.82rem", color: "#94A3B8" }}>
+                <div style={{ fontSize: "0.82rem", color: "#6b645a" }}>
                   {isBlocked
                     ? "Critical vulnerability detected in dependency tree. Deployment prevented."
                     : isApproved
@@ -277,7 +277,7 @@ const DevSecOpsGate = () => {
               <div className="sec-severity-cell">
                 <span
                   className="sec-severity-count"
-                  style={{ color: scenario.severities.critical > 0 ? "#EF4444" : "#22C55E" }}
+                  style={{ color: scenario.severities.critical > 0 ? "#a52a1f" : "#2f6b45" }}
                 >
                   {scenario.severities.critical}
                 </span>
@@ -286,20 +286,20 @@ const DevSecOpsGate = () => {
               <div className="sec-severity-cell">
                 <span
                   className="sec-severity-count"
-                  style={{ color: scenario.severities.high > 0 ? "#F59E0B" : "#22C55E" }}
+                  style={{ color: scenario.severities.high > 0 ? "#85510f" : "#2f6b45" }}
                 >
                   {scenario.severities.high}
                 </span>
                 <span className="sec-severity-label">HIGH</span>
               </div>
               <div className="sec-severity-cell">
-                <span className="sec-severity-count" style={{ color: "#38BDF8" }}>
+                <span className="sec-severity-count" style={{ color: "#a14224" }}>
                   {scenario.severities.medium}
                 </span>
                 <span className="sec-severity-label">MEDIUM</span>
               </div>
               <div className="sec-severity-cell">
-                <span className="sec-severity-count" style={{ color: "#94A3B8" }}>
+                <span className="sec-severity-count" style={{ color: "#6b645a" }}>
                   {scenario.severities.low}
                 </span>
                 <span className="sec-severity-label">LOW</span>
@@ -318,10 +318,10 @@ const DevSecOpsGate = () => {
                     style={{
                       color:
                         line.includes("BLOCKED") || line.includes("CRITICAL")
-                          ? "#EF4444"
+                          ? "#a52a1f"
                           : line.includes("APPROVED") || line.includes("PASSED")
-                          ? "#22C55E"
-                          : "#CBD5E1",
+                          ? "#2f6b45"
+                          : "#3f3a33",
                       marginBottom: "0.25rem",
                     }}
                   >

@@ -65,7 +65,7 @@ const EcosystemThreeGraph = ({ domains, edges, activeDomainId, onSelectDomain })
     // Subtle orbital ring
     const ringGeo = new THREE.RingGeometry(3.8, 3.83, 64);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x1e293b,
+      color: 0xc9bfae,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.45,
@@ -238,7 +238,7 @@ const EcosystemThreeGraph = ({ domains, edges, activeDomainId, onSelectDomain })
           }
           mat.opacity += ((isLinked ? 0.85 : 0.14) - mat.opacity) * 0.12;
           mat.color.setHex(
-            isLinked ? DESIGN_DNA.webgl.blueHex : 0x334155
+            isLinked ? DESIGN_DNA.webgl.blueHex : 0xc9bfae
           );
         });
 
@@ -341,7 +341,7 @@ const EcosystemThreeGraph = ({ domains, edges, activeDomainId, onSelectDomain })
         <span>
           {hoveredDomain ? `Select: ${hoveredDomain}` : "3D Ecosystem Constellation"}
         </span>
-        <span style={{ color: "#38BDF8" }}>Drag to rotate · Click node to inspect</span>
+        <span style={{ color: "#a14224" }}>Drag to rotate · Click node to inspect</span>
       </div>
     </div>
   );

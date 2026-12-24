@@ -42,7 +42,7 @@ const ObservabilityThreeCanvas = ({ scenario = "nominal", streaming = true }) =>
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    const grid = new THREE.GridHelper(16, 20, 0x1e293b, 0x0f172a);
+    const grid = new THREE.GridHelper(16, 20, 0xc9bfae, 0xd8d0c2);
     grid.position.y = -0.8;
     grid.material.transparent = true;
     grid.material.opacity = 0.55;
@@ -197,7 +197,7 @@ const ObservabilityThreeCanvas = ({ scenario = "nominal", streaming = true }) =>
       <div className="webgl-hud-overlay" />
       <div className="webgl-badge-bar">
         <span>3D Signal Plane · Host / Kubernetes / Application Traces</span>
-        <span style={{ color: "#38BDF8" }}>Move pointer to inspect depth</span>
+        <span style={{ color: "#a14224" }}>Move pointer to inspect depth</span>
       </div>
     </div>
   );

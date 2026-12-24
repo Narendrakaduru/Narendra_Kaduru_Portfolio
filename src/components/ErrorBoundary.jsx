@@ -26,8 +26,8 @@ class ErrorBoundary extends Component {
           display: "grid",
           placeItems: "center",
           padding: "2rem",
-          background: "#080B12",
-          color: "#F1F5F9",
+          background: "#fffdf8",
+          color: "#191714",
           fontFamily:
             '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
         }}
@@ -41,7 +41,7 @@ class ErrorBoundary extends Component {
               fontSize: "0.72rem",
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "#38BDF8",
+              color: "#a14224",
             }}
           >
             Runtime fault
@@ -56,7 +56,7 @@ class ErrorBoundary extends Component {
           >
             Something failed to render.
           </h1>
-          <p style={{ margin: "0 0 1.5rem", color: "#94A3B8", lineHeight: 1.7 }}>
+          <p style={{ margin: "0 0 1.5rem", color: "#6b645a", lineHeight: 1.7 }}>
             The page hit an unexpected error. Reloading usually restores the
             latest working build.
           </p>
@@ -66,9 +66,9 @@ class ErrorBoundary extends Component {
               onClick={() => window.location.reload()}
               style={{
                 padding: "0.72rem 1.35rem",
-                border: "1px solid #38BDF8",
-                background: "#38BDF8",
-                color: "#05080F",
+                border: "1px solid #a14224",
+                background: "#a14224",
+                color: "#fffdf8",
                 fontFamily:
                   '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
                 fontSize: "0.8rem",
@@ -81,8 +81,8 @@ class ErrorBoundary extends Component {
               href="/"
               style={{
                 padding: "0.72rem 1.35rem",
-                border: "1px solid rgba(148, 163, 184, 0.24)",
-                color: "#F1F5F9",
+                border: "1px solid rgba(25,23,20, 0.24)",
+                color: "#191714",
                 fontFamily:
                   '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
                 fontSize: "0.8rem",

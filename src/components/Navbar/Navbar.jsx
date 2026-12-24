@@ -111,8 +111,8 @@ const Navbar = () => {
             <svg viewBox="0 0 64 64" className="eng-brand-svg" focusable="false">
               <defs>
                 <linearGradient id="nkK" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#8B5CF6" />
-                  <stop offset="100%" stopColor="#38BDF8" />
+                  <stop offset="0%" stopColor="#a14224" />
+                  <stop offset="100%" stopColor="#191714" />
                 </linearGradient>
               </defs>
               {/* Terminal badge frame */}
@@ -122,15 +122,15 @@ const Navbar = () => {
                 width="59"
                 height="59"
                 rx="15"
-                fill="#0D111B"
-                stroke="#334155"
+                fill="#f3eee4"
+                stroke="#b3aa9c"
                 strokeWidth="2.5"
               />
               {/* Prompt >_ */}
               <path
                 d="M12 10L19 14.5L12 19"
                 fill="none"
-                stroke="#22C55E"
+                stroke="#2f6b45"
                 strokeWidth="3.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -138,15 +138,15 @@ const Navbar = () => {
               <path
                 d="M22 19H32"
                 fill="none"
-                stroke="#22C55E"
+                stroke="#2f6b45"
                 strokeWidth="3.5"
                 strokeLinecap="round"
               />
-              {/* NK monogram: N in light ink, K in a blue-violet gradient */}
+              {/* NK monogram: N in dark ink, K in a blue-violet gradient */}
               <path
                 d="M15 54V28L33 54V28"
                 fill="none"
-                stroke="#F1F5F9"
+                stroke="#191714"
                 strokeWidth="8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
