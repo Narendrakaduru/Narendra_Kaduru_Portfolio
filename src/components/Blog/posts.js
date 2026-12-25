@@ -353,6 +353,16 @@ const posts = [
     excerpt: "Jenkins vs GitLab CI: Jenkins never says no, GitLab says no often. What each system's defaults cost you, and how to make Jenkins boring on purpose.",
     tag: "DevOps"
   },
+  {
+    id: 36,
+    slug: "aws-amplify-gen-2-vs-gen-3",
+    title: "AWS Amplify in 2026: Gen 2 vs Gen 3",
+    image: "/blogs/images/aws-amplify-gen-2-vs-gen-3.png",
+    date: "December 25, 2026",
+    read_time: "11",
+    excerpt: "AWS Amplify is now three products. A practical DevOps guide to Gen 1 end of life, Gen 2 TypeScript backends, and the new Gen 3 CLI.",
+    tag: "DevOps"
+  },
 
 ];
 
