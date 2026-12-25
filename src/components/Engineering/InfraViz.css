@@ -204,6 +204,26 @@
   font-size: 0.72rem;
 }
 
+.k8s-terminal-submit {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--line-rust);
+  border-radius: var(--radius-xs);
+  background: var(--bg-elevated);
+  color: var(--accent-rust);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.k8s-terminal-submit:hover {
+  background: var(--accent-rust);
+  color: var(--text-on-ink);
+}
+
 /* ===================== GITOPS ===================== */
 .gitops-workspace-grid {
   display: grid;

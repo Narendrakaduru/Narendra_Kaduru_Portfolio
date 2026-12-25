@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { RefreshCw, Server, Terminal, Zap } from "lucide-react";
+import { CornerDownLeft, RefreshCw, Server, Terminal, Zap } from "lucide-react";
 import "./InfraViz.css";
 
 const K8sThreeTopology = lazy(() => import("./K8sThreeTopology"));
@@ -495,6 +495,14 @@ const KubernetesCluster = () => {
                   placeholder="Type a kubectl or helm command (e.g. help)..."
                   aria-label="Simulated kubectl command input"
                 />
+                <button
+                  type="submit"
+                  className="k8s-terminal-submit"
+                  aria-label="Run command"
+                  title="Run command"
+                >
+                  <CornerDownLeft size={13} aria-hidden="true" />
+                </button>
               </form>
             </div>
           </div>
