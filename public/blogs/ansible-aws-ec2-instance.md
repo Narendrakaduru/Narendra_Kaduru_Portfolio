@@ -6,7 +6,7 @@ Automating cloud resources is a core DevOps skill, and Ansible makes it simple w
 
 ## Requirements
 
--   Ansible (≥ 2.9) → [Install Ansible](https://narendrakaduru.online/blog/install-ansible-using-pip)
+-   Ansible (≥ 2.9) → [Install Ansible](/blog/install-ansible-using-pip/)
 -   `amazon.aws` collection → `ansible-galaxy collection install amazon.aws`
 -   AWS CLI configured (`aws configure`) with access + secret key
 -   IAM user with EC2 permissions
