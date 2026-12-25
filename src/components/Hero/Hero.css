@@ -405,7 +405,8 @@
 }
 
 .hero-svg g[role="button"]:focus-visible {
-  outline: none;
+  outline: 2px solid var(--accent-rust);
+  outline-offset: 3px;
   filter: drop-shadow(0 0 5px rgba(161, 66, 36, 0.75));
 }
 
