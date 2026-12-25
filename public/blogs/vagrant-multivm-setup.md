@@ -95,7 +95,7 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-For the scripts refer [github](https://github.com/Narendrakaduru/vagrant-vb-infra.git)
+For the scripts refer [github](https://github.com/Narendrakaduru/vagrant-vb-infra)
 
 This way you can spin up all machines at once with:
 
