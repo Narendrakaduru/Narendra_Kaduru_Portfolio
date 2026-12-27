@@ -22,7 +22,7 @@ ansible/docker_container
 
 ## Requirements
 
-✅ Ansible installed (≥ 2.9) → [Install Ansible](https://narendrakaduru.online/blog/install-ansible-using-pip)\
+✅ Ansible installed (≥ 2.9) → [Install Ansible](/blog/install-ansible-using-pip/)\
 ✅ community.docker collection (`ansible-galaxy collection install community.docker`)\
 ✅ Docker installed on target hosts\
 ✅ Access to Docker Hub (for build & push)

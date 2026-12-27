@@ -106,7 +106,7 @@ If you are staying on Jenkins - and plenty of teams have to - the job is not "us
 4. **Pin and test upgrades.** A staging Jenkins that runs the same jobs with the proposed plugin versions before production sees them.
 5. **Treat the pipeline as code with tests.** Library functions deserve unit tests as much as application code.
 
-Do that well and Jenkins stops being an adventure. It becomes a platform with sharp edges that you have filed down on purpose. It is the same shift I wrote about in [The Next DevOps Skill Isn't a Tool](/blog/devops-beyond-tooling): the value moves from operating the machinery to designing the constraints around it.
+Do that well and Jenkins stops being an adventure. It becomes a platform with sharp edges that you have filed down on purpose. It is the same shift I wrote about in [The Next DevOps Skill Isn't a Tool](/blog/devops-beyond-tooling/): the value moves from operating the machinery to designing the constraints around it.
 
 ## Make GitLab flexible where it matters
 

@@ -34,7 +34,7 @@ Keep the dumb pipeline for everything deterministic. Add the agent only where ju
 
 ## MCP in plain English: tools, not a shell
 
-This is where [MCP](https://modelcontextprotocol.io) earns its keep. Instead of handing the agent raw access, you expose a small set of named tools, each with a defined input and output:
+This is where [MCP](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) earns its keep. Instead of handing the agent raw access, you expose a small set of named tools, each with a defined input and output:
 
 - `get_failed_stage_logs(build_id)`: returns the last 200 lines, nothing else
 - `list_recent_commits(since)`: who changed what
@@ -178,7 +178,7 @@ So no, I would not let an agent auto-merge to production. I would not let it rol
 
 ## The takeaway
 
-[The next DevOps skill isn't a tool](/blog/devops-beyond-tooling). It is designing the boundary between what a machine may investigate and what a human must decide.
+[The next DevOps skill isn't a tool](/blog/devops-beyond-tooling/). It is designing the boundary between what a machine may investigate and what a human must decide.
 
 Give the agent tools, not a terminal. Make the tools small, scoped, and logged. Let it do the archaeology. Keep the merge button human.
 
