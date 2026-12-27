@@ -21,24 +21,24 @@
     "test:lighthouse": "lhci autorun"
   },
   "dependencies": {
-    "@dr.pogodin/react-helmet": "^3.3.3",
+    "@dr.pogodin/react-helmet": "^3.3.4",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "copy-to-clipboard": "^3.3.3",
     "emailjs-com": "^3.2.0",
     "gsap": "^3.15.1",
-    "lucide-react": "^1.93.0",
+    "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
     "react-router": "^7.18.7",
-    "react-router-dom": "^7.18.7",
+    "react-router-dom": "^7.18.8",
     "react-router-hash-link": "^2.4.3",
     "react-syntax-highlighter": "^15.6.1",
     "remark-gfm": "^4.0.1",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
