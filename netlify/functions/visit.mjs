@@ -94,8 +94,26 @@ export function extractGeo(geo) {
   };
 }
 
+export function formatIstTimestamp(date = new Date()) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(date)
+      .map((part) => [part.type, part.value])
+  );
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second} IST`;
+}
+
 export function buildVisitRow({
-  timestamp = new Date().toISOString(),
+  timestamp = formatIstTimestamp(),
   path,
   referrer = "",
   ip = "",
@@ -374,7 +392,7 @@ export default async function handler(req, context = {}) {
   );
 
   const row = buildVisitRow({
-    timestamp: new Date().toISOString(),
+    timestamp: formatIstTimestamp(),
     path: pagePath,
     referrer,
     ip,
