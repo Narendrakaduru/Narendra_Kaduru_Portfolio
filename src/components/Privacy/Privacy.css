@@ -1,0 +1,25 @@
+.privacy-page {
+  min-height: 100vh;
+  padding: 8rem 0 5rem;
+  background: var(--bg-void);
+  color: var(--text-primary);
+}
+
+.privacy-content {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.privacy-content table {
+  min-width: 640px;
+}
+
+@media (max-width: 640px) {
+  .privacy-page {
+    padding: 6rem 0 3.5rem;
+  }
+
+  .privacy-content {
+    padding: 2rem 1.25rem;
+  }
+}

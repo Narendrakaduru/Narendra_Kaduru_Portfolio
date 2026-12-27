@@ -14,11 +14,27 @@ test.describe("generated deployment artifacts", () => {
 
     expect(xml).toContain(`<loc>${SITE_URL}/</loc>`);
     expect(xml).toContain(`<loc>${SITE_URL}/blogs/</loc>`);
+    expect(xml).toContain(`<loc>${SITE_URL}/privacy/</loc>`);
     for (const post of blogRoutes) {
       expect(xml, `${post.slug} should be in the sitemap`).toContain(
         `<loc>${post.url}</loc>`
       );
     }
+  });
+
+  test("the static privacy page exposes policy metadata and full content", async ({
+    request,
+  }) => {
+    const response = await request.get("/privacy/");
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+
+    expect(html).toContain("<title data-rh=\"true\">Privacy Policy | Narendra Kaduru</title>");
+    expect(html).toContain(`<link rel="canonical" href="${SITE_URL}/privacy/"`);
+    expect(html).toContain("<h1>Privacy Policy</h1>");
+    expect(html).toContain("Visit statistics");
+    expect(html).toContain("nk-analytics-consent");
+    expect(html).toContain("Google Sheets API");
   });
 
   test("robots.txt allows the site and points at the sitemap", async ({
@@ -75,6 +91,7 @@ test.describe("generated deployment artifacts", () => {
 
     expect(body).not.toMatch(/\/\*\s+\/index\.html/);
     expect(body).toContain("/blogs");
+    expect(body).toContain("/privacy");
     for (const post of blogRoutes) {
       expect(body, `${post.slug} should have a redirect`).toContain(post.path);
     }

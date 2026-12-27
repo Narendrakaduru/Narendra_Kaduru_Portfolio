@@ -7,6 +7,7 @@ const PAGES = [
   { name: "home", path: "/", ready: "#home" },
   { name: "journal index", path: "/blogs", ready: ".journal-page" },
   { name: "blog article", path: blogRoutes[0].path, ready: ".post-container" },
+  { name: "privacy policy", path: "/privacy/", ready: ".privacy-content" },
   { name: "not found", path: "/this-route-does-not-exist", ready: ".not-found-page" },
 ];
 
