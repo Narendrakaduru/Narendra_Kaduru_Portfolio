@@ -180,8 +180,14 @@ test.describe("generated deployment artifacts", () => {
 
       expect(body, `${post.slug} should prerender an article`).toContain("<article>");
       expect(body, `${post.slug} should prerender a heading`).toContain("<h1>");
+      // Images stay root-relative so preview builds fetch them locally instead
+      // of downloading duplicates from the live production origin.
+      const coverPath = new URL(post.image).pathname;
       expect(body, `${post.slug} should include the cover`).toContain(
-        `<img src="${post.image}"`
+        `<img src="${coverPath}"`
+      );
+      expect(body, `${post.slug} should not load images cross-origin`).not.toMatch(
+        /<img\b[^>]*\bsrc="https?:\/\//
       );
       // Standard semantic HTML: no importer-only spacing characters.
       expect(body, `${post.slug} should use ordinary spaces`).not.toMatch(
@@ -201,7 +207,7 @@ test.describe("generated deployment artifacts", () => {
         expect(body, `${post.slug} should keep its tables`).toMatch(/<table\b/);
       }
 
-      expect(body).not.toMatch(/\b(?:src|href)="\/(?!\/)/);
+      expect(body).not.toMatch(/\bhref="\/(?!\/)/);
     }
   });
 });

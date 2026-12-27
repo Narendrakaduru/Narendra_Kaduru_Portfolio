@@ -50,12 +50,13 @@ const escapeXml = (value) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 
-// Static prerendered pages for crawlers: standard markdown HTML with
-// root-relative links and images resolved to the canonical origin.
+// Static prerendered pages for crawlers: root-relative links resolved to the
+// canonical origin. Images stay root-relative so preview builds and production
+// load the same asset instead of fetching the live site cross-origin.
 const absolutizeUrls = (html) =>
   html.replace(
-    /\b(src|href)="(\/(?!\/)[^"]*)"/g,
-    (_, attribute, urlPath) => `${attribute}="${SITE_URL}${urlPath}"`
+    /\bhref="(\/(?!\/)[^"]*)"/g,
+    (_, urlPath) => `href="${SITE_URL}${urlPath}"`
   );
 
 const renderArticleMarkdown = (markdown) =>
