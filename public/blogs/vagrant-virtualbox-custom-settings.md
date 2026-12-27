@@ -53,7 +53,7 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-![virtualbox memory](/blogs/images/virtualbox-memory.png)
+![virtualbox memory](/blogs/images/2025/08/20/vagrant-virtualbox-custom-settings/virtualbox-memory.png)
 
 ## Step 4: Configure VirtualBox CPU
 
@@ -69,7 +69,7 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-![virtualbox cpu](/blogs/images/virtualbox-cpu.png)
+![virtualbox cpu](/blogs/images/2025/08/20/vagrant-virtualbox-custom-settings/virtualbox-cpu.png)
 
 ## Step 5: Configure VM Name
 
@@ -85,7 +85,7 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-![virtualbox name](/blogs/images/virtualbox-name.png)
+![virtualbox name](/blogs/images/2025/08/20/vagrant-virtualbox-custom-settings/virtualbox-name.png)
 
 Let’s talk about how I named my VM, *Vagrant-VLDOCSRV091*, in another blog post.
 
