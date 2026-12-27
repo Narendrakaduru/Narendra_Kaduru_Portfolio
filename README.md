@@ -150,7 +150,9 @@ To enable it on the live site:
 2. Create a **service account** and download one JSON key for it. The key is a secret; never commit it.
 3. Create a spreadsheet in Narendra's Google Drive, add a tab named `Visits` (or set `GOOGLE_SHEETS_TAB`), and add this header row in `A1`:
 
-   `Timestamp (UTC) | Page | Referrer | IP Address | Country | Region | City | Browser | OS | Device | Browser Language | Browser Timezone | Geo Timezone | User Agent`
+   `Timestamp (IST) | Page | Referrer | IP Address | Country | Region | City | Browser | OS | Device | Browser Language | Browser Timezone | Geo Timezone | User Agent`
+
+   Timestamps are written in India Standard Time as `YYYY-MM-DD HH:MM:SS IST`.
 
 4. Share the spreadsheet with the service account email as **Editor** and copy the spreadsheet ID from its URL.
 5. In Netlify: **Site configuration -> Environment variables**, set:

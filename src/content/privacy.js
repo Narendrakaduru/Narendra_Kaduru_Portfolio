@@ -28,7 +28,7 @@ Visit statistics are optional and load only after you click **Allow** in the vis
 
 When you allow visit statistics, the site records:
 
-- **First-party visit log:** your IP address; the approximate location Netlify derives from it (country, region, city and timezone); the page path you opened; the referring URL if your browser sends one; your user-agent string and the browser, operating system and device type parsed from it; your browser language and timezone; and the request time in UTC.
+- **First-party visit log:** your IP address; the approximate location Netlify derives from it (country, region, city and timezone); the page path you opened; the referring URL if your browser sends one; your user-agent string and the browser, operating system and device type parsed from it; your browser language and timezone; and the request time in India Standard Time (IST).
 - **Google Analytics 4:** the page address, referring page, browser and device information, and an IP address that Google uses to derive a rough location.
 
 A Netlify Function writes the first-party log as a new row in a private spreadsheet in my Google Drive through the Google Sheets API. The spreadsheet is owned by me, and Google LLC provides the storage. I use this log only to understand which pages are read, where readers come from and which devices they use. I do not use it for advertising, profiling or automated decision-making, and I do not sell it. I review the spreadsheet periodically and delete visit rows older than 12 months, unless a security incident requires keeping a specific row longer.

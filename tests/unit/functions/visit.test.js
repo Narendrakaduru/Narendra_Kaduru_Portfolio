@@ -5,6 +5,7 @@ import handler, {
   buildVisitRow,
   config,
   createServiceAccountJwt,
+  formatIstTimestamp,
   normalizeClientIp,
   parseUserAgent,
   resetVisitCaches,
@@ -186,6 +187,18 @@ describe("visit analytics function", () => {
     });
   });
 
+  it("formats timestamps in IST across the UTC day boundary", () => {
+    expect(formatIstTimestamp(new Date("2026-12-27T18:29:59Z"))).toBe(
+      "2026-12-27 23:59:59 IST"
+    );
+    expect(formatIstTimestamp(new Date("2026-12-27T18:30:00Z"))).toBe(
+      "2026-12-28 00:00:00 IST"
+    );
+    expect(formatIstTimestamp(new Date("2026-12-27T20:14:58Z"))).toBe(
+      "2026-12-28 01:44:58 IST"
+    );
+  });
+
   it("builds a row from server-side IP and geo data", () => {
     const row = buildVisitRow({
       timestamp: "2026-12-27T10:00:00.000Z",
@@ -253,7 +266,9 @@ describe("visit analytics function", () => {
     expect(payload.values).toHaveLength(1);
     const row = payload.values[0];
     expect(row).toHaveLength(14);
-    expect(row[0]).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(row[0]).toMatch(
+      /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} IST$/
+    );
     expect(row[1]).toBe("/blog/devops-mcp-servers-pick-by-job/");
     expect(row[2]).toBe("https://news.example.org/article");
     // The client's body.ip is deliberately ignored.
