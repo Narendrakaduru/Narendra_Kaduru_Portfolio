@@ -62,7 +62,7 @@ The point is not to replace the cloud. It is to move the cheap, repetitive check
 
 Conceptually it is the same shape as the real thing: a request router in front of service implementations, with state behind them. Floci splits it into three layers.
 
-![Floci request flow: front door, service engines, state and lifecycle](/blogs/images/floci-architecture.png)
+![Floci request flow: front door, service engines, state and lifecycle](/blogs/images/2026/12/16/floci-local-aws-emulator/floci-architecture.png)
 
 | Layer | What it does |
 | --- | --- |

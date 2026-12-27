@@ -21,7 +21,7 @@ describe("Seo", () => {
       title: "Test Article | Narendra Kaduru",
       description: "A useful description of the test article.",
       path: "/blog/test-article",
-      image: "/blogs/images/test-article.png",
+      image: "/blogs/images/2026/12/27/test-article/cover.png",
       imageAlt: "Test article cover",
     });
 
@@ -37,7 +37,7 @@ describe("Seo", () => {
     expect(meta('meta[property="og:title"]')).toBe("Test Article | Narendra Kaduru");
     expect(meta('meta[property="og:url"]')).toBe(`${SITE_URL}/blog/test-article`);
     expect(meta('meta[property="og:image"]')).toBe(
-      `${SITE_URL}/blogs/images/test-article.png`
+      `${SITE_URL}/blogs/images/2026/12/27/test-article/cover.png`
     );
     expect(meta('meta[property="og:type"]')).toBe("website");
     expect(meta('meta[property="og:image:alt"]')).toBe("Test article cover");
@@ -45,7 +45,7 @@ describe("Seo", () => {
     expect(meta('meta[name="twitter:card"]')).toBe("summary_large_image");
     expect(meta('meta[name="twitter:title"]')).toBe("Test Article | Narendra Kaduru");
     expect(meta('meta[name="twitter:image"]')).toBe(
-      `${SITE_URL}/blogs/images/test-article.png`
+      `${SITE_URL}/blogs/images/2026/12/27/test-article/cover.png`
     );
   });
 

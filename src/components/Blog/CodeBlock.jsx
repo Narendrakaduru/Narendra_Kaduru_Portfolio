@@ -13,6 +13,7 @@ import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
 import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
 import hcl from "react-syntax-highlighter/dist/esm/languages/prism/hcl";
 import groovy from "react-syntax-highlighter/dist/esm/languages/prism/groovy";
+import toml from "react-syntax-highlighter/dist/esm/languages/prism/toml";
 import { Check, Copy } from "lucide-react";
 import { copyToClipboard } from "../../utils/clipboard";
 
@@ -57,6 +58,7 @@ const LANGUAGES = {
   json,
   hcl,
   groovy,
+  toml,
 };
 
 for (const [name, definition] of Object.entries(LANGUAGES)) {
