@@ -116,12 +116,15 @@ const Footer = () => {
 
           <div className="eng-footer-bottom-right">
             <span className="eng-footer-loc">Andhra Pradesh, India</span>
+            <Link to="/privacy/" className="eng-footer-consent-btn">
+              Privacy
+            </Link>
             <button
               type="button"
               onClick={resetAnalyticsConsent}
               className="eng-footer-consent-btn"
             >
-              Analytics settings
+              Cookie settings
             </button>
             <button
               type="button"
