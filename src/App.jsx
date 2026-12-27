@@ -13,6 +13,7 @@ import { prefersReducedMotion } from "./design/designDNA";
 
 const BlogList = lazy(() => import("./components/Blog/BlogList"));
 const BlogPost = lazy(() => import("./components/Blog/BlogPost"));
+const Privacy = lazy(() => import("./components/Privacy/Privacy"));
 const NotFound = lazy(() => import("./components/NotFound/NotFound"));
 
 function hashId(hash) {
@@ -228,6 +229,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/blogs" element={<BlogList />} />
           <Route path="/blog/:id" element={<BlogPost />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

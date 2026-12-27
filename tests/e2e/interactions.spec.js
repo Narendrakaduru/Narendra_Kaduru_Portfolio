@@ -78,61 +78,98 @@ test.describe("analytics consent", () => {
         body: "",
       })
     );
+    await page.route("**/api/visit", (route) =>
+      route.fulfill({ status: 204, body: "" })
+    );
   });
 
-  test("loads Google Analytics only after accepting, and remembers it", async ({
+  test("loads analytics and logs a visit only after allowing, and remembers it", async ({
     page,
   }) => {
     const gaRequests = [];
+    const visitRequests = [];
     page.on("request", (request) => {
       if (isGoogleTagManagerRequest(request.url())) {
         gaRequests.push(request.url());
+      }
+      if (new URL(request.url()).pathname === "/api/visit") {
+        visitRequests.push({
+          method: request.method(),
+          body: request.postDataJSON(),
+        });
       }
     });
 
     await page.goto("/");
     const banner = page.locator(".analytics-consent");
     await expect(banner).toBeVisible();
+    await expect(banner).toContainText("Visit statistics");
     expect(gaRequests).toHaveLength(0);
+    expect(visitRequests).toHaveLength(0);
 
-    await banner.getByRole("button", { name: "Accept", exact: true }).click();
+    await banner.getByRole("button", { name: "Allow", exact: true }).click();
     await expect(banner).toHaveCount(0);
     await expect.poll(() => gaRequests.length).toBeGreaterThan(0);
+    await expect.poll(() => visitRequests.length).toBe(1);
+    expect(visitRequests[0]).toMatchObject({ method: "POST" });
+    expect(visitRequests[0].body).toMatchObject({ path: "/" });
+    expect(visitRequests[0].body).not.toHaveProperty("ip");
     expect(
       await page.evaluate(() => localStorage.getItem("nk-analytics-consent"))
     ).toBe("granted");
 
     const beforeReload = gaRequests.length;
+    const visitsBeforeReload = visitRequests.length;
     await page.reload();
     await expect(page.locator(".analytics-consent")).toHaveCount(0);
     await expect.poll(() => gaRequests.length).toBeGreaterThan(beforeReload);
+    await expect
+      .poll(() => visitRequests.length)
+      .toBeGreaterThan(visitsBeforeReload);
   });
 
-  test("declining keeps analytics off and the footer can reopen the choice", async ({
+  test("declining keeps analytics and visits off, and the footer can reopen the choice", async ({
     page,
   }) => {
     const gaRequests = [];
+    const visitRequests = [];
     page.on("request", (request) => {
       if (isGoogleTagManagerRequest(request.url())) {
         gaRequests.push(request.url());
+      }
+      if (new URL(request.url()).pathname === "/api/visit") {
+        visitRequests.push(request.url());
       }
     });
 
     await page.goto("/");
     await page
       .locator(".analytics-consent")
-      .getByRole("button", { name: "Decline", exact: true })
+      .getByRole("button", { name: "No, thanks", exact: true })
       .click();
     expect(
       await page.evaluate(() => localStorage.getItem("nk-analytics-consent"))
     ).toBe("denied");
 
     await page.locator(".eng-footer").scrollIntoViewIfNeeded();
-    await page.getByRole("button", { name: "Analytics settings" }).click();
+    await page.getByRole("button", { name: "Cookie settings" }).click();
 
     const banner = page.locator(".analytics-consent");
     await expect(banner).toBeVisible();
     await expect(banner.getByRole("button").first()).toBeFocused();
     expect(gaRequests).toHaveLength(0);
+    expect(visitRequests).toHaveLength(0);
+  });
+
+  test("links the consent card and footer to the privacy policy", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.locator(".analytics-consent").getByRole("link", { name: "Details" }).click();
+    await expect(page).toHaveURL(/\/privacy\/$/);
+    await expect(page.locator(".privacy-content h1")).toHaveText("Privacy Policy");
+    await expect(
+      page.getByRole("link", { name: "Privacy", exact: true })
+    ).toBeVisible();
   });
 });

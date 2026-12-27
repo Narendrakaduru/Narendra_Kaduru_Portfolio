@@ -22,6 +22,8 @@ Rather than a static resume grid, this portfolio presents DevOps delivery workfl
 - **Observability** (`src/components/Engineering/ObservabilitySection.jsx`) - simulated Prometheus/Grafana telemetry with scenario controls.
 - **Experience, ecosystem, and projects** - career timeline, interactive technology graph, and engineering case studies.
 - **Technical blog** (`src/components/Blog/`, `public/blogs/`) - searchable markdown journal at `/blogs` and `/blog/:id`, with syntax highlighting, copy-to-clipboard, and sharing.
+- **Consent-gated visit statistics** - the "Visit statistics" card controls both Google Analytics 4 and a first-party visit log written to a private Google Sheet through a Netlify Function.
+- **Privacy policy** (`src/components/Privacy/`, `src/content/privacy.js`) - original policy at `/privacy/`, linked from the consent card and the footer.
 - **Contact** (`src/components/Contact/`) - direct channels and an EmailJS contact form with spam checks.
 
 ---
@@ -31,8 +33,8 @@ Rather than a static resume grid, this portfolio presents DevOps delivery workfl
 - **Core:** React 19, Vite 7, React Router DOM 7, `react-router-hash-link`
 - **Motion & Icons:** Motion (`motion/react`), GSAP (`ScrollTrigger`), Lucide React
 - **Blog & Markdown:** `react-markdown`, `remark-gfm`, `react-syntax-highlighter`
-- **SEO, Analytics & Contact:** `@dr.pogodin/react-helmet`, consent-gated Google Analytics (`gtag.js`), `emailjs-com`
-- **Hosting:** Netlify (static), optional non-root Nginx container
+- **SEO, Analytics & Contact:** `@dr.pogodin/react-helmet`, consent-gated Google Analytics (`gtag.js`), Netlify Functions v2 with `node:crypto` and the Google Sheets REST API, `emailjs-com`
+- **Hosting:** Netlify (static + one function), optional non-root Nginx container for static-only self-hosting
 
 Bootstrap CSS/JS and Popper are no longer imported. The repository still lists Bootstrap, Bootstrap Icons, and Popper in `package.json`; only the Bootstrap Icons font is used, for the brand glyphs in the article share bar. Removing the unused packages is a separate dependency-cleanup change.
 
@@ -47,23 +49,28 @@ my-portfolio/
 │   ├── resume/                # Downloadable resume
 │   ├── favicon.svg
 │   └── preview.png            # 1200x630 social preview image
+├── netlify/
+│   └── functions/visit.mjs    # POST /api/visit: server-side IP/geo -> Google Sheets
 ├── scripts/
-│   ├── generate-blog-pages.mjs # Static blog meta pages, 404, robots, sitemap
+│   ├── generate-blog-pages.mjs # Static blog/privacy pages, 404, robots, sitemap
 │   └── verify-blogs.mjs       # Metadata and blog asset integrity check
 ├── src/
-│   ├── components/            # Blog, Contact, Ecosystem, Engineering, Hero, ...
+│   ├── components/            # Blog, Contact, Ecosystem, Engineering, Hero, Privacy, ...
 │   ├── config/site.js         # Canonical site URL, meta, analytics/EmailJS IDs
+│   ├── content/privacy.js     # Privacy policy markdown and metadata
 │   ├── design/designDNA.js    # Shared visual and motion tokens
 │   ├── hooks/usePageTracking.js
-│   ├── lib/analytics.js       # Consent storage, GA loader, page_view tracking
+│   ├── lib/analytics.js       # Consent storage, GA loader, page_view + visit logging
 │   ├── utils/                 # Clipboard and date helpers
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
+├── tests/                     # Vitest unit/component + Playwright E2E suites
 ├── index.html
 ├── netlify.toml
 ├── nginx.conf
 ├── Dockerfile
+├── .env.example               # Names of the visit-log environment variables
 ├── package.json
 └── vite.config.js
 ```
@@ -123,11 +130,45 @@ The QA framework is split into fast unit tests and production-build browser test
 
 ## SEO, 404s, and Analytics
 
-- The build emits a static HTML shell for `/blogs` and every `/blog/:slug`, so crawlers receive page-specific title, canonical, Open Graph, and Twitter metadata before React hydrates.
+- The build emits a static HTML shell for `/blogs`, `/privacy/`, and every `/blog/:slug`, so crawlers receive page-specific title, canonical, Open Graph, and Twitter metadata before React hydrates. The privacy page also prerenders its full policy text.
 - Unknown routes return `dist/404.html` with a real 404 status on Netlify and Nginx. There is intentionally no SPA `/* -> /index.html 200` catch-all.
-- `robots.txt` and `sitemap.xml` are generated from `src/components/Blog/posts.js`.
+- `robots.txt` and `sitemap.xml` include the home page, journal, privacy policy, and every article; `sitemap.xml` is generated from `src/components/Blog/posts.js` and the privacy constants.
 - Markdown sources are served with `X-Robots-Tag: noindex, nofollow`.
-- Google Analytics is not requested until the visitor accepts the consent banner. Consent is stored in `localStorage`, page views are sent on client-side route changes, and the footer exposes an "Analytics settings" reset control.
+- Nothing is sent to Google Analytics or `/api/visit` until the visitor clicks **Allow** on the "Visit statistics" card. Before a choice is made, no GA script is loaded and the gtag stub is not created. Declining or withdrawing sets `window["ga-disable-G-ZJ4CDK2YX9"] = true`.
+- Consent is stored in `localStorage` as `nk-analytics-consent` (`"granted"` or `"denied"`). The card links to `/privacy/` for details, and the footer exposes both **Privacy** and **Cookie settings**. Reopening **Cookie settings** clears the stored choice, disables GA, deletes this site's `_ga` / `_ga_*` cookies, and shows the card again.
+- After consent, route changes send one GA4 `page_view` and at most one same-origin `POST /api/visit` per path. Query strings stay out of the first-party log, and duplicate paths are skipped.
+- GA is configured with `send_page_view: false`, `allow_google_signals: false`, and `allow_ad_personalization_signals: false`.
+- The consent card and the footer are styled for keyboard focus; the privacy policy covers hosting logs, both analytics services, cookies/localStorage, contact email, retention, and user rights.
+
+### First-party visit log setup (Netlify)
+
+`netlify/functions/visit.mjs` is a Netlify Functions v2 handler exposed at `/api/visit` through `config.path`. It accepts only `POST`, checks same-origin requests, validates a small JSON body, skips bots and honeypot submissions, rate-limits by IP (`20` requests per `60` seconds), and reads the visitor IP and approximate geo data from Netlify (`context.ip`, `context.geo`) rather than trusting the client body. It signs a Google service-account JWT with `node:crypto`, caches the access token per warm instance, and appends one row with the Sheets API using `valueInputOption=RAW` and `insertDataOption=INSERT_ROWS`.
+
+To enable it on the live site:
+
+1. In Google Cloud, create (or pick) a project and enable the **Google Sheets API**.
+2. Create a **service account** and download one JSON key for it. The key is a secret; never commit it.
+3. Create a spreadsheet in Narendra's Google Drive, add a tab named `Visits` (or set `GOOGLE_SHEETS_TAB`), and add this header row in `A1`:
+
+   `Timestamp (IST) | Page | Referrer | IP Address | Country | Region | City | Browser | OS | Device | Browser Language | Browser Timezone | Geo Timezone | User Agent`
+
+   Timestamps are written in India Standard Time as `YYYY-MM-DD HH:MM:SS IST`.
+
+4. Share the spreadsheet with the service account email as **Editor** and copy the spreadsheet ID from its URL.
+5. In Netlify: **Site configuration -> Environment variables**, set:
+
+   | Variable | Required | Value |
+   | --- | --- | --- |
+   | `GOOGLE_SHEETS_SPREADSHEET_ID` | Yes | ID from the spreadsheet URL |
+   | `GOOGLE_SHEETS_TAB` | No | Tab name, defaults to `Visits` |
+   | `GOOGLE_SERVICE_ACCOUNT_EMAIL` | Yes | `...@....iam.gserviceaccount.com` from the JSON key |
+   | `GOOGLE_PRIVATE_KEY` | Yes | `private_key` from the JSON key; literal `\n` escapes are accepted |
+
+6. Redeploy. Netlify provides `URL` / `DEPLOY_PRIME_URL` automatically for origin checks.
+
+For local function testing, copy `.env.example` to `.env`, fill in the values, and run the site with Netlify CLI (`npx netlify dev`) so `/api/visit` is served. Plain `npm run dev` serves only the frontend; the visit POST fails silently and does not affect page rendering. If the variables are missing, the function responds with `503 not_configured` and logs one warning per warm instance.
+
+The Docker/Nginx image is static-only: GA works there, but `/api/visit` has no function host, so first-party visit logging is unavailable unless the site is served through Netlify. See `src/content/privacy.js` for the visitor-facing policy and update its "Last updated" date whenever behaviour or providers change.
 
 ---
 
@@ -139,6 +180,7 @@ Configured by `netlify.toml`.
 
 - **Build command:** `npm ci && npm run verify:blogs && npm run build`
 - **Publish directory:** `dist`
+- **Functions:** `netlify/functions/visit.mjs` (`config.path = /api/visit`), with the Google Sheets environment variables above
 - **Security headers:** CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, Referrer Policy, Permissions Policy
 - **Caching:** immutable for `/assets/*`, revalidation for HTML, one hour for markdown sources
 - **Node version:** 22

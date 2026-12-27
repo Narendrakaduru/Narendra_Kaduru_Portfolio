@@ -21,7 +21,7 @@ export async function getNavItems(page) {
 
 /** Dismisses the analytics banner so it cannot cover footer controls. */
 export async function dismissConsent(page) {
-  const decline = page.getByRole("button", { name: "Decline", exact: true });
+  const decline = page.getByRole("button", { name: "No, thanks", exact: true });
   if ((await decline.count()) > 0) await decline.first().click();
 }
 

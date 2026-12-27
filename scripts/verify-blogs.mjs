@@ -9,6 +9,28 @@ const problems = [];
 const seenIds = new Set();
 const seenSlugs = new Set();
 
+// Convention: every post owns /blogs/images/YYYY/MM/DD/<slug>/ so a post's
+// cover and inline images stay together instead of piling up in one folder.
+function postImageDir(post) {
+  if (!post.publishedAt) return null;
+  const [year, month, day] = post.publishedAt.slice(0, 10).split("-");
+  return `/blogs/images/${year}/${month}/${day}/${post.slug}`;
+}
+
+function walkImageFiles(dir, baseDir = dir) {
+  if (!fs.existsSync(dir)) return [];
+  const files = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...walkImageFiles(fullPath, baseDir));
+    } else if (entry.isFile()) {
+      files.push(path.relative(baseDir, fullPath).split(path.sep).join("/"));
+    }
+  }
+  return files;
+}
+
 for (const post of blogs) {
   if (!post.id || seenIds.has(post.id)) {
     problems.push(`Duplicate or missing id: ${post.id} (${post.slug || "no slug"})`);
@@ -57,11 +79,10 @@ for (const post of blogs) {
   if (!post.image) {
     problems.push(`Missing cover image path for ${post.slug || "(no slug)"}`);
   } else {
-    // Convention: the cover is named after the slug so assets and posts stay
-    // easy to pair up.
-    if (post.image !== `/blogs/images/${post.slug}.png`) {
+    const imageDirUrl = postImageDir(post);
+    if (imageDirUrl && post.image !== `${imageDirUrl}/cover.png`) {
       problems.push(
-        `Cover for ${post.slug} should be /blogs/images/${post.slug}.png (got ${post.image})`
+        `Cover for ${post.slug} should be ${imageDirUrl}/cover.png (got ${post.image})`
       );
     }
     const cleanRel = post.image.replace(/^\/+/, "");
@@ -83,19 +104,34 @@ for (const file of markdownFiles) {
   }
 }
 
-// Orphan images: anything in images/ that neither a cover nor a markdown body
-// references. Embedded screenshots are referenced from the markdown itself.
+// Orphan images: anything under images/ that neither a cover nor a markdown
+// body references. Embedded screenshots must live in the owning post's folder.
+const postBySlug = new Map(blogs.map((post) => [post.slug, post]));
 const referencedImages = new Set(
-  blogs.map((post) => path.basename(post.image || ""))
+  blogs
+    .filter((post) => post.image)
+    .map((post) => post.image.replace(/^\/+/, ""))
 );
 for (const file of markdownFiles) {
+  const slug = file.replace(/\.md$/, "");
   const markdown = fs.readFileSync(path.join(blogDir, file), "utf8");
+  const post = postBySlug.get(slug);
+  const expectedDir = post ? postImageDir(post) : null;
   for (const match of markdown.matchAll(/\/blogs\/images\/([^)\s"']+)/g)) {
-    referencedImages.add(match[1]);
+    const rel = `blogs/images/${match[1]}`;
+    referencedImages.add(rel);
+    if (expectedDir && !match[0].startsWith(`${expectedDir}/`)) {
+      problems.push(
+        `Image in public/blogs/${file} should live under ${expectedDir}/ (got ${match[0]})`
+      );
+    }
+    if (!fs.existsSync(path.join(rootDir, "public", rel))) {
+      problems.push(`Missing markdown image: public/${rel}`);
+    }
   }
 }
-for (const file of fs.readdirSync(imageDir)) {
-  if (!referencedImages.has(file)) {
+for (const file of walkImageFiles(imageDir)) {
+  if (!referencedImages.has(`blogs/images/${file}`)) {
     problems.push(
       `Orphan image: public/blogs/images/${file} is not used by a post or markdown body`
     );

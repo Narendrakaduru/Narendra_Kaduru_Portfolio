@@ -14,6 +14,9 @@
 [build.environment]
   NODE_VERSION = "22"
 
+[functions]
+  directory = "netlify/functions"
+
 # Static routes (/, /blogs, /blog/:slug, /404.html, robots.txt, sitemap.xml) are
 # emitted by the build. There is deliberately no SPA catch-all here: unknown
 # paths must return a real 404 instead of a 200 soft-404 application shell.
@@ -40,6 +43,11 @@
 
 [[headers]]
   for = "/blog/*/index.html"
+  [headers.values]
+  Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/privacy/index.html"
   [headers.values]
   Cache-Control = "public, max-age=0, must-revalidate"
 

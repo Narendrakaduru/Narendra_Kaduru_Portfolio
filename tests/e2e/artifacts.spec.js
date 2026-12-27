@@ -14,11 +14,27 @@ test.describe("generated deployment artifacts", () => {
 
     expect(xml).toContain(`<loc>${SITE_URL}/</loc>`);
     expect(xml).toContain(`<loc>${SITE_URL}/blogs/</loc>`);
+    expect(xml).toContain(`<loc>${SITE_URL}/privacy/</loc>`);
     for (const post of blogRoutes) {
       expect(xml, `${post.slug} should be in the sitemap`).toContain(
         `<loc>${post.url}</loc>`
       );
     }
+  });
+
+  test("the static privacy page exposes policy metadata and full content", async ({
+    request,
+  }) => {
+    const response = await request.get("/privacy/");
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+
+    expect(html).toContain("<title data-rh=\"true\">Privacy Policy | Narendra Kaduru</title>");
+    expect(html).toContain(`<link rel="canonical" href="${SITE_URL}/privacy/"`);
+    expect(html).toContain("<h1>Privacy Policy</h1>");
+    expect(html).toContain("Visit statistics");
+    expect(html).toContain("nk-analytics-consent");
+    expect(html).toContain("Google Sheets API");
   });
 
   test("robots.txt allows the site and points at the sitemap", async ({
@@ -75,6 +91,7 @@ test.describe("generated deployment artifacts", () => {
 
     expect(body).not.toMatch(/\/\*\s+\/index\.html/);
     expect(body).toContain("/blogs");
+    expect(body).toContain("/privacy");
     for (const post of blogRoutes) {
       expect(body, `${post.slug} should have a redirect`).toContain(post.path);
     }
@@ -163,8 +180,14 @@ test.describe("generated deployment artifacts", () => {
 
       expect(body, `${post.slug} should prerender an article`).toContain("<article>");
       expect(body, `${post.slug} should prerender a heading`).toContain("<h1>");
+      // Images stay root-relative so preview builds fetch them locally instead
+      // of downloading duplicates from the live production origin.
+      const coverPath = new URL(post.image).pathname;
       expect(body, `${post.slug} should include the cover`).toContain(
-        `<img src="${post.image}"`
+        `<img src="${coverPath}"`
+      );
+      expect(body, `${post.slug} should not load images cross-origin`).not.toMatch(
+        /<img\b[^>]*\bsrc="https?:\/\//
       );
       // Standard semantic HTML: no importer-only spacing characters.
       expect(body, `${post.slug} should use ordinary spaces`).not.toMatch(
@@ -184,7 +207,7 @@ test.describe("generated deployment artifacts", () => {
         expect(body, `${post.slug} should keep its tables`).toMatch(/<table\b/);
       }
 
-      expect(body).not.toMatch(/\b(?:src|href)="\/(?!\/)/);
+      expect(body).not.toMatch(/\bhref="\/(?!\/)/);
     }
   });
 });
