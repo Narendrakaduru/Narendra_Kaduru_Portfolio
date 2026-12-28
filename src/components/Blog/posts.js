@@ -373,7 +373,16 @@ const posts = [
     excerpt: "Ten DevOps MCP servers grouped by job, with the guardrails that matter: scoped identities, read-only defaults, denied Secrets and smaller tool lists.",
     tag: "DevOps"
   },
-
+  {
+    id: 38,
+    slug: "rustyfiles-a-faster-calmer-file-manager",
+    title: "Rustyfiles: A Faster, Calmer File Manager",
+    image: "/blogs/images/2026/12/28/rustyfiles-a-faster-calmer-file-manager/cover.png",
+    date: "December 28, 2026",
+    read_time: "15",
+    excerpt: "Rustyfiles is a free, MIT-licensed file manager with add-ons for downloads, cloud drives, tasks and terminals. How it avoids Explorer freezes.",
+    tag: "General"
+  },
 ];
 
 // Normalize source data once so every consumer gets the same types.
