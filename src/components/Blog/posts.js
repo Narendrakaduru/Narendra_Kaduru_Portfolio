@@ -393,6 +393,16 @@ const posts = [
     excerpt: "Kiri is a free, Apache-2.0 Docker-compatible runtime in beta on Windows. Test plan, limits and verdict: can it replace Docker Desktop?",
     tag: "DevOps"
   },
+  {
+    id: 40,
+    slug: "docker-sandboxes-ai-agents",
+    title: "Docker Sandboxes: A VM for AI Agents",
+    image: "/blogs/images/2026/12/31/docker-sandboxes-ai-agents/cover.png",
+    date: "December 31, 2026",
+    read_time: "13",
+    excerpt: "Docker Sandboxes put each AI coding agent in a microVM with its own kernel, Docker engine and network rules. How it works, and how to try it on Windows.",
+    tag: "DevOps"
+  },
 ];
 
 // Normalize source data once so every consumer gets the same types.
